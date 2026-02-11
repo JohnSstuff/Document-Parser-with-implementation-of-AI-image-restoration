@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <!-- Connects to css stylesheet -->
+        <link rel="stylesheet" href="savedDocuementsPage.css">
+        <!-- Connects to JavaScript file -->
+        <script src="savedDocuementsPage.js"></script>
+        <title>Saved Documents</title>
+
+
+        <!-- link for magnifying glass from "Font Awesome" -->
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    </head>
+
+    <body>
+        <!-- This section will contain the Upper header bar -->
+        <section class="UpperHeaderBar">
+            
+            <!-- Home Page Btn -->
+            <div class="homepageBtn">
+                <!-- REMBER TO CREATE A CSS ACTIVE CLASS AS THIS WILL MANAGE IF THE BUTTON IS HIGHLIGHTED OR NOT -->
+                <!-- Check HREF when home pages are uploaded -->
+                <a class="ActiveButton" href="#HomePage">Back</a> 
+            </div>
+
+            <!-- Page Header -->
+            <h1 class="HeaderTitle"> Your Saved Documents </h1>
+            
+
+            <div class="Logo">
+                <!-- Logo for the page -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/960px-Smiley.svg.png" alt="Logo for the page" title="This is the logo for the page">
+            </div>
+        </section>
+        
+        <!-- This section will contain the lower header bar -->
+        <section class="LowerHeaderBar">
+
+            <div class="SearchBarContainer">
+
+                <!-- Search Bar -->
+                <input type="text" id="SearchBar" placeholder="Search Documents" title="Type in the name of the document(s) you are looking for">
+                <button id="SearchButton" type="button"> 
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Filter Button -->
+                <button id="FilterButton" class="FilterButton" type="button"> 
+                    <i class="fa-solid fa-filter"></i>
+                </button>
+
+                <!-- Dropdown Panel for Filter Btn Options -->
+                <div id="FilterDropdown" class="FilterDropdown">
+
+                    <label><input type="checkbox" value="Word"> Word</label>
+                    <label><input type="checkbox" value="PDF"> PDF</label>
+                    <label><input type="checkbox" value="PowerPoint"> PowerPoint</label>
+                    <label><input type="checkbox" value="Excel"> Excel</label>
+
+                </div>
+            </div>
+            
+            <!-- Div for uploading Documents on the saved documents page -->
+            <div class="UploadDocuments">
+
+                <span class="UploadPrompt">Select files to upload</span>
+                
+
+                <input type="file" id="SelectFileSavedDocPage" name="UploadFile"  multiple hidden>
+                
+                <label for="SelectFileSavedDocPage" class="UploadSelectedFiles">Choose Files</label>
+
+                <span id="fileNameDisplay">No files selected</span>
+                
+                <button id="UploadButtonSavedDocPage" type="button" title="Click here to upload a new document from this page">Upload</button>
+                <!-- <input type="submit" id="UploadButtonSavedDocPage" value="Upload" title="Click here to upload a new document from this page"> -->
+            </div>
+        </section>
+
+        <section class="DocumentsSection">    
+
+            <!-- This div will display all of the saved documents -->
+            <div class="SavedDocuments">
+                <h1> Uploaded/Saved Documents</h1>
+
+
+            </div>
+
+        </section>
+    
+    </body>
+        
+</html>

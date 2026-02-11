@@ -1,0 +1,188 @@
+/* ----------------- Upper Header Bar Section Styles ----------------- */
+
+.UpperHeaderBar{
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+}
+/* Back/Home Btn Div */
+.homepageBtn {
+    margin-right: auto;
+}
+
+.HeaderTitle {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.Logo {
+    margin-left: auto;
+}
+
+.Logo img {
+    height: 40px;
+    width: auto;
+}
+
+
+/* ----------------- End of Upper Header Bar Styles ----------------- */
+
+/* ----------------- Lower Header Bar Styles ----------------- */
+.LowerHeaderBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 15px 20px;
+
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}                
+
+
+/* Search Bar and filter bar Div */
+
+.SearchBarContainer, .UploadDocuments {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+
+    background-color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+/* Card hover Lift */
+.SearchBarContainer:hover, .UploadDocuments:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+
+#SearchBar {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+#SearchButton {
+    padding: 8px 12px;
+    border: none;
+    background-color: #f0f0f0;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#SearchButton:hover {
+    background-color: #357bd8;
+}
+
+#FilterButton {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: antiquewhite;
+    color: black;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#FilterButton:hover {
+    background-color: #e0b75c;
+    transform: translateY(-1px);
+}
+ 
+.FilterDropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+
+    background-color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 160px;
+    z-index: 1000;
+}
+
+.FilterDropdown label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.FilterDropdown.show {
+    display: flex;
+}
+
+
+
+/* Upload Files Div Styles */
+
+.UploadSelectedFiles {
+    padding: 8px 14px;
+    background-color: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.UploadSelectedFiles:hover {
+    background-color: #357bd8;
+    transform: translateY(-1px);
+}
+
+.UploadPrompt {
+    font-size: 14px;
+    color: #555;
+}
+
+#fileNameDisplay {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ----------------- End of Lower Header Bar Styles ----------------- */
+
+
+
+
+/* ----------------- Responsive Page Styles ----------------- */
+
+@media (max-width: 768px) {
+    .LowerHeaderBar, .UpperHeaderBar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .SearchBarContainer,
+    .UploadDocuments {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #SearchBar {
+        flex: 1;
+        min-width: 150px;
+    }
+}
