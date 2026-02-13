@@ -1,16 +1,41 @@
+/* Ask for help here, was reccomended to stop padding causing unexpected overflow issues */
+    * {
+    box-sizing: border-box;
+}
+
+/* Helps make the page more responcive to multiple different types of sized screens */
+html, body {
+    height: 100vh;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.UpperHeaderBar,
+.LowerHeaderBar,
+.Footer {
+    flex-shrink: 0;
+}
+
 /* ----------------- Upper Header Bar Section Styles ----------------- */
 
+/* Sets the height and positioning of the upper header bar */
 .UpperHeaderBar{
     position: relative;
     display: flex;
     align-items: center;
     padding: 10px 20px;
+
+    /* min-height: 10vh; */
 }
 /* Back/Home Btn Div */
 .homepageBtn {
     margin-right: auto;
 }
-
+/* Sets the style for the header text */
 .HeaderTitle {
     position: absolute;
     left: 50%;
@@ -18,11 +43,11 @@
     font-size: 24px;
     font-weight: bold;
 }
-
+/* Manages the logo location */
 .Logo {
     margin-left: auto;
 }
-
+/* Manages the logo image dimentions */
 .Logo img {
     height: 40px;
     width: auto;
@@ -31,7 +56,11 @@
 
 /* ----------------- End of Upper Header Bar Styles ----------------- */
 
+
+
 /* ----------------- Lower Header Bar Styles ----------------- */
+
+/* Sets the overall style and height of the lower header bar */
 .LowerHeaderBar {
     display: flex;
     justify-content: center;
@@ -41,11 +70,12 @@
 
     background-color: #f0f0f0;
     border-radius: 8px;
+
+    /* min-height: 10vh; */
 }                
 
 
-/* Search Bar and filter bar Div */
-
+/* #########Search Bar and filter bar Div########## */
 .SearchBarContainer, .UploadDocuments {
     display: flex;
     align-items: center;
@@ -66,14 +96,14 @@
     transform: translateY(-2px);
 }
 
-
+/* Sets the text style for the search bar */
 #SearchBar {
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 6px;
     outline: none;
 }
-
+/* Sets the style for the search button (The magnifying glass) */
 #SearchButton {
     padding: 8px 12px;
     border: none;
@@ -82,11 +112,12 @@
     cursor: pointer;
     border-radius: 6px;
 }
-
+/* Makes the button hover and change colour */
 #SearchButton:hover {
     background-color: #357bd8;
+    transform: translateY(-1px);
 }
-
+/* Sets the style for the filter button */
 #FilterButton {
     padding: 8px 12px;
     border: none;
@@ -96,12 +127,12 @@
     cursor: pointer;
     transition: all 0.25s ease;
 }
-
+/* Makes the filter button hover and change colour */
 #FilterButton:hover {
     background-color: #e0b75c;
     transform: translateY(-1px);
 }
- 
+/* Sets the style for the filter button and the dropdown it will create when clicked */
 .FilterDropdown {
     position: absolute;
     top: 120%;
@@ -119,7 +150,7 @@
     min-width: 160px;
     z-index: 1000;
 }
-
+/* Sets the style for the label that will show when the filter button is pressed */
 .FilterDropdown label {
     display: flex;
     align-items: center;
@@ -127,16 +158,17 @@
     cursor: pointer;
     font-size: 14px;
 }
-
+/* Makes the label show when the filter button is pressed */
 .FilterDropdown.show {
     display: flex;
 }
 
 
 
-/* Upload Files Div Styles */
+/* ###########Upload Files Div Styles############# */
 
-.UploadSelectedFiles {
+/* Sets the stle for  the choose files button */
+.ChooseFilesBtn {
     padding: 8px 14px;
     background-color: #4a90e2;
     color: white;
@@ -145,17 +177,17 @@
     font-weight: 500;
     transition: all 0.25s ease;
 }
-
-.UploadSelectedFiles:hover {
+/* Changes the colour and makes the button lift when hovered on */
+.ChooseFilesBtn:hover {
     background-color: #357bd8;
     transform: translateY(-1px);
 }
-
+/* Stylises the text that prompts a user to choose files to upload */
 .UploadPrompt {
     font-size: 14px;
     color: #555;
 }
-
+/* Sets the style for the text that displays how many files have been selected to be uploaded */
 #fileNameDisplay {
     font-size: 14px;
     color: #555;
@@ -165,13 +197,180 @@
 
 
 
+/* ----------------- Documents Section Styles ----------------- */
+
+/* Sets the style for the documents section */
+.DocumentsSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+
+    background-color: #61e388;
+    border-radius: 8px;
+
+    flex: 1;
+    min-height: 0; /*Fix for scrollbar dissapearing*/
+    overflow: hidden;
+
+    /* height: 75vh; */
+}
+
+/* Sets the stle for the SavedDocuments label */
+.SavedDocuments {
+    background-color: antiquewhite;
+    width: 100%;
+    max-width: 1000px;
+    height: 100%;
+    min-height: 0;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* Sets the style for the header label */
+.SavedDocumentsHeader {
+    padding: 15px 20px;
+    background-color: #f0f0f0;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Scrollable documents list */
+.DocumentList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;/*To prevent content from being hidden behind the scrollbar */
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); */
+    gap: 15px;
+
+    
+}
+/* Adds an empty state version for documents list when nothing exists */
+.EmptyDocumentList {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    margin-top: 50px;
+}
+.EmptyDocumentList i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    display: block;
+}
+/* Sets the style for the uploaded document items */
+.DocumentItem {
+    align-items: center;
+    background-color: wheat;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+/* Makes the document item box lift when hovered over */
+.DocumentItem:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+/* Sets the size of the document icon */
+.DocumentIcon {
+    font-size: 32px;
+}
+/* Sets the style for the document name */
+.DocumentName {
+    font-size: 16px;
+    word-break: break-word;
+}
+/* Sets the location of the document action buttons */
+.DocumentActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+/* Makes the document action buttons visible when hovering over a document item */
+.DocumentItem:hover .DocumentActions {
+    opacity: 1;
+}
+/* Sets the style for the document action buttons */
+.DocumentActions button {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    transition: all 0.25s ease;
+}
+/* Changes the background color of the action buttons when hovered over */
+.DocumentActions button:hover {
+    background-color: #ddd;
+}
+
+/* Sets the style for the scrollbar within the saved documents label */
+.DocumentList::-webkit-scrollbar {
+    width: 8px;
+}
+.DocumentList::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 8px;
+}
+.DocumentList::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 8px;
+}
+.DocumentList::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+/* ----------------- End of Documents Section Styles ----------------- */
+
+
+
+/* ----------------- Footer Section Styles ----------------- */
+
+.Footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+
+    background-color: #f0f0f0;
+    border-radius: 8px;
+
+    /* min-height: 5vh; */
+}
+
+
+/* ----------------- End of Footer Section Styles ----------------- */
+
+
 
 /* ----------------- Responsive Page Styles ----------------- */
 
+/* Sets the max width for every section */
 @media (max-width: 768px) {
-    .LowerHeaderBar, .UpperHeaderBar {
+    .LowerHeaderBar, .UpperHeaderBar, .DocumentsSection, .Footer {
         flex-direction: column;
         align-items: stretch;
+        text-align: center;
     }
 
     .SearchBarContainer,
@@ -185,4 +384,7 @@
         flex: 1;
         min-width: 150px;
     }
+
+    
+
 }
