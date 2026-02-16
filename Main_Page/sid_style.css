@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e9eef5, #d4e0ec);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    background-color: white;
+    width: 95%;
+    max-width: 1400px;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.header h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #2c3e50;
+    letter-spacing: 1px;
+}
+
+/* TOP BUTTONS */
+.top-buttons button {
+    background-color: #4da3ff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin-left: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.top-buttons button:hover {
+    background-color: #2f8ef7;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    display: flex;
+    gap: 40px;
+}
+
+.left-section {
+    flex: 3;
+}
+
+/* MAIN LARGE BOX */
+.parse-box {
+    background: linear-gradient(135deg, #4da3ff, #2f8ef7);
+    color: white;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(77, 163, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* BOTTOM ROW */
+.bottom-row {
+    display: flex;
+    gap: 40px;
+}
+
+/* SAVED BOX */
+.saved-box {
+    background-color: #f5f9ff;
+    border: 2px solid #4da3ff;
+    width: 50%;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.saved-box:hover {
+    background-color: #eaf3ff;
+}
+
+/* SMALL BOXES */
+.right-small-boxes {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.small-box {
+    background-color: #f5f9ff;
+    border: 2px solid #4da3ff;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.small-box:hover {
+    background-color: #eaf3ff;
+}
+
+/* === MAIN REVIEW PANEL === */
+.reviews {
+    flex: 1;
+    background-color: #f8fafc; /* light panel */
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    font-size: 26px;
+    font-weight: 700;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* match container */
+    position: relative;
+    color: #2c3e50;
+}
+
+/* === AI ASSISTANT BUBBLE === */
+.ai-assistant {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 250px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    border-radius: 20px;
+    padding: 20px 25px;
+    font-weight: 600;
+    font-size: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* same as main panel */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Tail for AI Assistant Bubble */
+.ai-assistant::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    right: -15px; /* tail points outward to the right */
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 15px solid #ffffff; /* same as bubble */
+}
+
+
+/* NAV HOVER EFFECT */
+.nav {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav:hover {
+    transform: translateY(-4px);
+}
