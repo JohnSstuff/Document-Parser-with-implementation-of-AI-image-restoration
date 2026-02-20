@@ -1,16 +1,84 @@
-.headers {
-    font-family: sans-serif;
-    color: white;
+/* ===== PAGE ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#a9bdd7;
 }
 
-.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+/*  TOP BAR  */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px;
 }
-body {
-    
-    background-color: black;
-    text-align: center;
+
+.title{
+  font-size:48px;
+  margin:0;
 }
+
+.backBtn{
+  background:#9fd3c7;
+  border:2px solid #333;
+  padding:10px 20px;
+  border-radius:50px;
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+}
+
+.navBox{
+  background:#9fd3c7;
+  border:2px solid #333;
+  padding:12px 18px;
+  border-radius:10px;
+}
+
+.navBox a{
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+  margin:0 10px;
+}
+
+.navBox a:hover{
+  text-decoration:underline;
+}
+
+/* ===== MAIN AREA ===== */
+.wrap{
+  max-width:900px;
+  margin:40px auto;
+}
+
+.accountBox{
+  background:#9fd3c7;
+  border:2px solid #333;
+  border-radius:12px;
+  padding:40px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.label{
+  background:#e6e6e6;
+  padding:10px 15px;
+  border-radius:6px;
+  width:120px;
+  text-align:center;
+  margin-right:20px;
+  border:1px solid #aaa;
+}
+
+input{
+  flex:1;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #777;
+}
+
