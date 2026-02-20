@@ -17,88 +17,149 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 
+// JS that dispays a count of the number of seletced files next to the upload button
+const chosenFiles = document.getElementById("SelectFileSavedDocPage");
+const fileCountDisplay = document.getElementById("fileNameDisplay");
+
+chosenFiles.addEventListener("change", function() {
+    const numOfFiles = this.files.length;
+    // If there are no selcted files --- Defult State
+    if (numOfFiles === 0) {
+        fileCountDisplay.textContent = "No files selected";
+    }
+    // For one file it will display their name next to the text "selected"
+    else if (numOfFiles === 1) {
+        fileCountDisplay.textContent = this.files[0].name + " selected";
+    }
+    // When more than one file is selected, it will just show the number of files, not their name, plus "files selected"
+    else {
+        fileCountDisplay.textContent = numOfFiles + " files selected";
+    }
+});
 
 
-
-
-// Temp code from ChatGbt to test if the scrollbar, add documents and empty state are working. This will be removed once the backend is implemented and we can fetch real data from the database.
+// New code
+// Hanldes the documents section of the page - Includes:
 document.addEventListener("DOMContentLoaded", function () {
 
-    const documentList = document.querySelector(".DocumentList");
+    const listOfDocuments = document.querySelector(".DocumentList");
     const uploadBtn = document.getElementById("UploadButtonSavedDocPage");
-    const fileInput = document.getElementById("SelectFileSavedDocPage");
+    const inputAFile = document.getElementById("SelectFileSavedDocPage");
 
-    function getFileIcon(fileName) {
+    // Assigns an icon based off the filetype
+
+    function getIcon(fileName){
         const extension = fileName.split('.').pop().toLowerCase();
 
-        switch (extension) {
-            case 'pdf': return 'fa-file-pdf';
-            case 'doc':
-            case 'docx': return 'fa-file-word';
-            case 'xls':
-            case 'xlsx': return 'fa-file-excel';
-            case 'ppt':
-            case 'pptx': return 'fa-file-powerpoint';
-            default: return 'fa-file';
-        }
+        // Double check here on file types MAY CHANGE LATER WHEN ICONS ARE CHANGED/FILELIMITS ARE ADDED
+        const iconMap = {
+            pdf: "fa-file-pdf",
+            doc: "fa-file-word",
+            docx: "fa-file-word",
+            xls: "fa-file-excel",
+            xlsx: "fa-file-excel",
+            ppt: "fa-file-powerpoint",
+            pptx: "fa-file-powerpoint"
+
+        };
+
+        return iconMap[extension] || "fa-file";
     }
 
+    // Handles the empty state display for the documents section
+    function displayEmptyState() {
+        const emptyDoc = document.createElement("div");
+        emptyDoc.className = "EmptyDocumentList";
+        emptyDoc.innerHTML = "<p>No documents uploaded yet. Please use the upload button to add your documents here.</p>";
+        listOfDocuments.appendChild(emptyDoc);
+    }
+
+    // Gets rid of the empty state display when something is uploaded to the documents sectiom
     function removeEmptyState() {
-        const emptyState = document.querySelector(".EmptyDocumentList");
+        const emptyState = listOfDocuments.querySelector(".EmptyDocumentList");
         if (emptyState) emptyState.remove();
     }
-
-    function checkIfEmpty() {
-        const items = document.querySelectorAll(".DocumentItem");
+    
+    // Checks if the number of documents is equal to zero, and makes the empty state show if so
+    function checkEmpty() {
+        const items = listOfDocuments.querySelectorAll(".DocumentItem");
         if (items.length === 0) {
-            const emptyDiv = document.createElement("div");
-            emptyDiv.className = "EmptyDocumentList";
-            emptyDiv.innerHTML = `
-                <p>No documents uploaded yet. Please use the upload button to add your documents here.</p>
-            `;
-            documentList.appendChild(emptyDiv);
+            displayEmptyState();
         }
     }
 
-    function addDocument(fileName) {
 
-        removeEmptyState();
+    // This section will handle the documents and how they function
+
+    function createDocumentElement(fileName) {
 
         const doc = document.createElement("div");
         doc.className = "DocumentItem";
 
-        doc.innerHTML = `
+        //Reccomended by freind for future use when backend working
+        // doc.dataset.filename = fileName
+
+        // Sets the HTML for the file
+        doc.innerHTML =  `
             <div class="DocumentIcon">
-                <i class="fa-solid ${getFileIcon(fileName)}"></i>
+                <i class="fa-solid ${getIcon(fileName)}"></i>
             </div>
             <div class="DocumentInfo">
                 <span class="DocumentName">${fileName}</span>
             </div>
             <div class="DocumentActions">
-                <button class="DownloadButton">
+                <button class="DownloadButton" title="Download">
                     <i class="fa-solid fa-download"></i>
                 </button>
-                <button class="DeleteButton">
+                <button class="DeleteButton" title="Delete">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </div>
-        `;
+            `;
 
-        // Delete functionality
-        doc.querySelector(".DeleteButton").addEventListener("click", function () {
-            doc.remove();
-            checkIfEmpty();
-        });
-
-        documentList.appendChild(doc);
+            return doc;
     }
 
-    // Simulate Upload Button
-    uploadBtn.addEventListener("click", function () {
-        const files = fileInput.files;
+    // Adds the file
+    function addDocument(fileName) {
+        removeEmptyState();
+        const docElement = createDocumentElement(fileName);
+
+        docElement.dataset.fileName = fileName;
+
+        listOfDocuments.appendChild(docElement);
+    }
+
+    // This section will handle the events when a user selects a function (Download, delete etc)
+
+    listOfDocuments.addEventListener("click", function (e){
+
+        const documentItem = e.target.closest(".DocumentItem");
+        if (!documentItem) return;
+
+        // Delete button 
+        if (e.target.closest(".DeleteButton")){
+            documentItem.remove();
+            checkEmpty();
+        }
+
+        // Download button - NOT FULLY IMPLMENTED NEED HELP HERE
+        if (e.target.closest(".DownloadButton")){
+            const fileName = documentItem.dataset.fileName;
+            // Temp alert
+            alert(`You are downloading ${fileName} in spirt, not in reality`);
+        }
+    });
+
+    // This section will handle uploads
+
+    // Upload button is clicked with files selected
+    uploadBtn.addEventListener("click", function(){
+
+        const files = inputAFile.files;
 
         if (files.length === 0) {
-            alert("Please select files first.");
+            alert("No files selected, please select one or more files to upload.");
             return;
         }
 
@@ -106,10 +167,15 @@ document.addEventListener("DOMContentLoaded", function () {
             addDocument(files[i].name);
         }
 
-        fileInput.value = "";
+        alert("Files Successfully uploaded!");
+
+        inputAFile.value = "";
+
     });
 
-    // TEST: Add multiple documents automatically to test scrollbar
+    
+
+    // Test add files
     function addTestDocuments() {
         const testFiles = [
             "Report.pdf", "Budget.xlsx", "Presentation.pptx",
@@ -127,5 +193,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Uncomment this line to stress test scrolling
     addTestDocuments();
+
+    // Comment this out when checking the add test documents bit above
+    // checkEmpty();
 
 });

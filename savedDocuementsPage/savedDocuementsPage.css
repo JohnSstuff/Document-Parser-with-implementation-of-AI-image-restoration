@@ -28,9 +28,10 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 20px;
+    background-color: #64c4f8;
 
     position: relative;
-    z-index: 10;
+    z-index: 2;
 }
 /* Back/Home Btn Div */
 .homepageBtn {
@@ -43,6 +44,7 @@ body {
     transform: translateX(-50%);
     font-size: 24px;
     font-weight: bold;
+    text-align: center;
 }
 /* Manages the logo location */
 .Logo {
@@ -69,16 +71,17 @@ body {
     gap: 25px;
     padding: 15px 20px;
 
-    background-color: #f0f0f0;
-    border-radius: 8px;
+    background-color: #1ce4d3;
+    /* border-radius: 8px; */
 
     position: relative;
-    z-index: 10;
+    z-index: 2;
 }                
 
 
 /* #########Search Bar and filter bar Div########## */
-.SearchBarContainer, .UploadDocuments {
+/* Manages the search bar */
+.SearchBarContainer {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -90,10 +93,26 @@ body {
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     transition: all 0.25s ease;
+    z-index: 5;
+}
+/* Manages the upload bar - NOTE Both upload and search had to be seperated to fix the filter button */
+.UploadDocumentsContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+
+    background-color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+    z-index: 1;
 }
 
 /* Card hover Lift */
-.SearchBarContainer:hover, .UploadDocuments:hover {
+.SearchBarContainer:hover, .UploadDocumentsContainer:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
 }
@@ -150,7 +169,7 @@ body {
     gap: 8px;
 
     min-width: 160px;
-    z-index: 500;
+    z-index: 5000;
 }
 /* Sets the style for the label that will show when the filter button is pressed */
 .FilterDropdown label {
@@ -209,18 +228,18 @@ body {
     padding: 15px 20px;
 
     background-color: #61e388;
-    border-radius: 8px;
+    /* border-radius: 8px; */
 
     flex: 1;
     min-height: 0; /*Fix for scrollbar dissapearing*/
-    overflow: hidden;
+    overflow: visible;
 
     /* height: 75vh; */
 }
 
 /* Sets the stle for the SavedDocuments label */
 .SavedDocuments {
-    background-color: antiquewhite;
+    background-color: rgb(25, 236, 165);
     width: 100%;
     max-width: 1000px;
     height: 100%;
@@ -236,7 +255,7 @@ body {
 /* Sets the style for the header label */
 .SavedDocumentsHeader {
     padding: 15px 20px;
-    background-color: #f0f0f0;
+    background-color: #329d52;
     font-weight: bold;
     border-bottom: 1px solid #ccc;
     text-align: center;
@@ -281,6 +300,9 @@ body {
     flex-direction: column;
     gap: 10px;
     position: relative;
+
+    /* Check this, may be a better % method to use rather than a set px size? */
+    height: 150px;
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     transition: all 0.25s ease;
@@ -349,13 +371,13 @@ body {
 
 .Footer {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 10px;
     padding: 15px 20px;
 
     background-color: #f0f0f0;
-    border-radius: 8px;
+    /* border-radius: 8px; */
 
     /* min-height: 5vh; */
 }
@@ -369,14 +391,23 @@ body {
 
 /* Sets the max width for every section */
 @media (max-width: 768px) {
-    .LowerHeaderBar, .UpperHeaderBar, .DocumentsSection, .Footer {
+    .LowerHeaderBar, .DocumentsSection {
         flex-direction: column;
         align-items: stretch;
-        text-align: center;
+       
+    }
+    /* Ensures the Upper header bar does not break allignment when the page is made small  */
+    .UpperHeaderBar {
+        flex-wrap: nowrap;
+    }
+    /* Ensures the footer does not break allignment when the page is made small  */
+    .Footer {
+        flex-wrap: nowrap;
+        text-align: right;
     }
 
     .SearchBarContainer,
-    .UploadDocuments {
+    .UploadDocumentsContainer {
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
