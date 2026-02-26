@@ -23,6 +23,11 @@ body {
     flex-shrink: 0;
 }
 
+/* Global attribute for hiding everything */
+.hidden {
+    display: none !important;
+}
+
 
 /* ----------------- Header Bar Styles ----------------- */
 
@@ -432,10 +437,6 @@ body {
     font-size: 14px;
     z-index: 10;
 }
-/* Ensures the folder menu is hidden */
-.FolderMenu.hidden {
-    display: none;
-}
 /* Makes the options in the folder menu have a pointer */
 .FolderOption {
     padding: 8px 12px;
@@ -445,7 +446,7 @@ body {
 .FolderOption:hover {
     background: #eee;
 }
-.FolderItem.favorited i {
+.FolderItem.favorited .FolderIcon {
     color: gold;
 }
 
@@ -532,6 +533,12 @@ body {
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     transition: all 0.25s ease;
+
+    z-index: 1;
+}
+/* To help the document item menu to not be hidden behind other files */
+.DocumentItem.menu-open {
+    z-index: 1000;
 }
 /* Makes the document item box lift when hovered over */
 .DocumentItem:hover {
@@ -563,9 +570,15 @@ body {
     cursor: pointer;
     background: none;
     border: none;
-    padding: 0;
+    padding: 8px;
+    border-radius: 8px;
     z-index: 2;
 }
+
+
+ .KebabIcon:hover {
+    background: rgba(0, 0, 0, 0.12);
+ }
 /* Makes the fav icon hover */
 .FavIcon:hover {
     transform: scale(1.2);
@@ -621,6 +634,104 @@ body {
 }
 .DocumentList::-webkit-scrollbar-thumb:hover {
     background: #bbb;
+}
+/* Styles for the document kebab menu */
+.DocumentMenu {
+    position: absolute;
+    top: 40px;
+    right: 10px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    z-index: 20;
+}
+/* Sets the style for the document options */
+.DocOption {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+/* Highlight when hovered over */
+.DocOption:hover {
+    background: #eee;
+}
+
+
+/* ################ Alert Modal Styles ################ */
+/* Sets the style for the entire modal overlay */
+.ModalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Sets the style for the box the buttons and modal text will display in */
+.ModalBox {
+    background: white;
+    padding: 24px 28px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.2s ease;
+    border-top: 4px solid #d32f2f;
+}
+.ModalHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.DangerIcon {
+    color: #d32f2f;
+    font-size: 20px;
+}
+/* Style for modal header text */
+.ModalBox h3 {
+    margin: 0 0 10px 0;
+}
+/* Style for the modal paragraph text */
+.ModalBox p {
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    color: #555;
+}
+/* Alligns the modal actions buttons */
+.ModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+/* Style for cancel action button */
+.ModalCancel {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+/* Style for confirm action button */
+.ModalConfirm {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #d32f2f;
+    color: white;
+    cursor: pointer;
+}
+/* Hover effect for modal confirmation button */
+.ModalConfirm:hover {
+    background: #b71c1c;
+}
+/* Fade in effect! Very important for the modal box! */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
 }
 
 /* ----------------- End of Documents Section Styles ----------------- */
@@ -757,8 +868,6 @@ body {
     #SearchBar {
         flex: 1;
         min-width: 150px;
-    }
-
-    
+    }    
 
 }

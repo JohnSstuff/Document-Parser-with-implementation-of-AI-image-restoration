@@ -44,7 +44,7 @@ chosenFiles.addEventListener("change", function() {
 
 
 
-// Hanldes the documents section of the page - Includes: Files and Folders
+// Hanldes the documents section of the page - Includes: Files, Folders and popup modals
 document.addEventListener("DOMContentLoaded", function () {
 
     const listOfDocuments = document.querySelector(".DocumentList");
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         folder.innerHTML = `
             <div class="FolderInfo">
-                <i class="fa-solid fa-regular fa-folder"></i>
+                <i class="fa-solid fa-folder FolderIcon"></i>
                 <span class="FolderName">${folderName}</span>
             </div>
             <button class="FolderKebab" title="Folder Options">
@@ -118,6 +118,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    
+
     // Allows the user to rename the folder by double clicking on the text/title
 
     folderList.addEventListener("dblclick", function (e) {
@@ -167,6 +169,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const folderItem = e.target.closest(".FolderItem");
         if (!folderItem) return;
 
+         // Clicking on the folder makes it a fav
+        if (e.target.closest(".FolderIcon")) {
+            folderItem.classList.toggle("favorited");
+
+            if(folderItem.classList.contains("favorited")) {
+                folderList.prepend(folderItem);
+            }
+        }
+
         const menu = folderItem.querySelector(".FolderMenu");
 
         // Togges the menu open
@@ -186,9 +197,11 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             menu.classList.add("hidden");
         }
-        // Delete optipn
+        // Delete optipn (Connects to the modal function)
         if (e.target.classList.contains("delete")) {
-            folderItem.remove();
+            showConfirmModal("Are you sure you want to delete this folder?",
+            () => folderItem.remove()
+            );
         }
         // Fav option
         if (e.target.classList.contains("favorite")) {
@@ -200,6 +213,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             menu.classList.add("hidden");
         }
+
+        // To hide the options menu when the user clicks out of it
+        document.addEventListener("click", function (e) {
+            const isClickInsideFolderMenu = e.target.closest(".FolderMenu");
+            const isClickOnKebab = e.target.closest(".FolderKebab");
+
+            if(!isClickInsideFolderMenu && !isClickOnKebab) {
+                document.querySelectorAll(".FolderMenu").forEach(menu => {
+                    menu.classList.add("hidden");
+                });
+            }
+        });
 
     });
 
@@ -265,11 +290,24 @@ document.addEventListener("DOMContentLoaded", function () {
         // Sets the HTML for the file
         doc.innerHTML =  `
             <button class="FavIcon" title="Favorite this File">
-                <i class="fa-regular fa-heart" ></i>
+                <i class="fa-regular fa-heart HeartIcon"></i>
             </button>
             <button class="KebabIcon" title="All Options">
                 <i class="fa-solid fa-ellipsis-vertical"></i>
             </button>
+
+            <div class="DocumentMenu hidden">
+                <div class="DocOption preview">Preview</div>
+                <div class="DocOption download">Download</div>
+                <div class="DocOption rename">Rename</div>
+                <div class="DocOption favorite">Favorite</div>
+                <div class="DocOption delete">Delete</div>
+                <div class="DocOption restore">Restore</div>
+                <div class="DocOption convert">Convert</div>
+                <div class="DocOption memo">Add Memo</div>
+                <div class="DocOption info">File Info</div>
+            </div>
+
             <div class="DocumentIcon">
                 <i class="fa-solid ${getIcon(fileName)}"></i>
             </div>
@@ -302,6 +340,60 @@ document.addEventListener("DOMContentLoaded", function () {
         listOfDocuments.appendChild(docElement);
     }
 
+    // Makes the heart/fav icon turn red and moves the file to the top of the page
+    function toggleDocumentFavorite(documentItem) {
+        const heartIcon = documentItem.querySelector(".HeartIcon");
+
+        documentItem.classList.toggle("favorited");
+
+        if (documentItem.classList.contains("favorited")) {
+            heartIcon.classList.remove("fa-regular");
+            heartIcon.classList.add("fa-solid");
+            heartIcon.style.color = "red";
+
+            listOfDocuments.prepend(documentItem);
+        } else {
+            heartIcon.classList.remove("fa-solid");
+            heartIcon.classList.add("fa-regular");
+            heartIcon.style.color = "";
+        }
+    }
+
+    // Manages the rename function for the files (Whie keeping the file extention)
+    function enableDocumentRename(documentItem) {
+        const nameSpan = documentItem.querySelector(".DocumentName");
+        const fullName = nameSpan.textContent;
+
+        const lastDot = fullName.lastIndexOf(".");
+        const nameOnly = fullName.substring(0, lastDot);
+        const extension = fullName.substring(lastDot);
+
+        const input =document.createElement("input");
+        input.type = "text";
+        input.value = nameOnly;
+        input.className = "DocumentRenameInput";
+
+        nameSpan.replaceWith(input);
+        input.focus();
+        input.select();
+
+        function saveRename() {
+            const newName = input.value.trim() || nameOnly;
+            const span = document.createElement("span");
+            span.className = "DocumentName";
+            span.textContent = newName + extension;
+
+            documentItem.dataset.fileName = newName + extension;
+
+            input.replaceWith(span);
+        }
+
+        input.addEventListener("blur", saveRename);
+        input.addEventListener("keydown", e => {
+            if (e.key === "Enter") input.blur();
+        });
+    }
+
     // This section will handle the events when a user selects a function (Download, delete etc)
 
     listOfDocuments.addEventListener("click", function (e){
@@ -309,10 +401,65 @@ document.addEventListener("DOMContentLoaded", function () {
         const documentItem = e.target.closest(".DocumentItem");
         if (!documentItem) return;
 
-        // Delete button 
-        if (e.target.closest(".DeleteButton")){
-            documentItem.remove();
-            checkEmpty();
+        // Fav/Heart Button
+        if (e.target.closest(".FavIcon")) {
+            toggleDocumentFavorite(documentItem);
+        }
+
+        // Kebab options menu
+        if (e.target.closest(".KebabIcon")) {
+            const menu = documentItem.querySelector(".DocumentMenu");
+
+            document.querySelectorAll(".DocumentMenu").forEach(m => {
+                if (m !== menu) m.classList.add("hidden");
+            });
+
+            document.querySelectorAll(".DocumentItem").forEach(item => {
+                itemToDelete.classList.remove("menu-open");
+            });
+
+            const isOpening = menu.classList.contains("hidden");
+
+            menu.classList.toggle("hidden");
+
+            if (isOpening) {
+                documentItem.classList.add("menu-open")
+            }
+
+            return;
+        }
+
+        
+        // --------- Kebab Menu Buttons -------
+
+        // Rename
+        if (e.target.classList.contains("rename")) {
+            enableDocumentRename(documentItem);
+        }
+        // Fav from menu
+        if (e.target.classList.contains("favorite")) {
+            toggleDocumentFavorite(documentItem);
+        }
+        // Delete from menu
+        if (e.target.classList.contains("delete")) {
+            showConfirmModal (
+                "Are you sure you want to delete this document?",
+                () => {
+                    documentItem.remove();
+                    checkEmpty();
+                }
+            );
+        }
+
+
+
+        // -------- Displayed Buttons ------
+
+        // Preview Button
+        if (e.target.closest(".PreviewButton")){
+            const fileName = documentItem.dataset.fileName;
+            // Temp alert
+            alert(`You are previwing ${fileName} in spirt, not in reality`);
         }
 
         // Download button - NOT FULLY IMPLMENTED NEED HELP HERE
@@ -321,7 +468,31 @@ document.addEventListener("DOMContentLoaded", function () {
             // Temp alert
             alert(`You are downloading ${fileName} in spirt, not in reality`);
         }
+
+        // Delete button 
+        if (e.target.closest(".DeleteButton")){
+            showConfirmModal("Are you sure you want to delete this document?", 
+                () => {
+                    documentItem.remove();
+                    checkEmpty();
+                }
+            );
+        }
+
     });
+
+    // Closes the kebab menu whenever the user clicks off of it
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest(".KebabIcon") && !e.target.closest(".DocumentMenu")) {
+                document.querySelectorAll(".DocumentMenu").forEach(menu => {
+                    menu.classList.add("hidden");
+                });
+
+                document.querySelectorAll(".DocumentItem").forEach(item => {
+                    item.classList.remove("menu-open");
+                });
+            }
+        });
 
     // This section will handle uploads
 
@@ -343,6 +514,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
         inputAFile.value = "";
 
+    });
+
+    // ----------------- Modal JS (Deletion stuff) --------------
+    const modal = document.getElementById("confirmModal");
+    const modalConfirm = document.getElementById("modalConfirm");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalMessage = document.getElementById("modalMessage");
+
+    let itemToDelete = null;
+
+    function showConfirmModal(message, callback) {
+        modalMessage.textContent = message;
+        modal.classList.remove("hidden");
+
+        itemToDelete = callback;
+    }
+
+    modalCancel.addEventListener("click", function() {
+        modal.classList.add("hidden");
+        itemToDelete = null;
+    });
+
+    modalConfirm.addEventListener("click", function() {
+        if (itemToDelete) itemToDelete();
+        modal.classList.add("hidden");
+        itemToDelete = null;
+    });
+
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+            modal.classList.add("hidden");
+            itemToDelete = null;
+        }
     });
 
 
