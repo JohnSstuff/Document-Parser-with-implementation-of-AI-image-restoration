@@ -38,13 +38,176 @@ chosenFiles.addEventListener("change", function() {
 });
 
 
-// New code
-// Hanldes the documents section of the page - Includes:
+
+
+
+
+
+
+// Hanldes the documents section of the page - Includes: Files and Folders
 document.addEventListener("DOMContentLoaded", function () {
 
     const listOfDocuments = document.querySelector(".DocumentList");
     const uploadBtn = document.getElementById("UploadButtonSavedDocPage");
     const inputAFile = document.getElementById("SelectFileSavedDocPage");
+    const folderList = document.querySelector(".FolderList");
+
+    // ---------------Folders Section --------------------
+
+    // This section will handle the folders and how they look
+
+    function createFolder(folderName) {
+        const folder = document.createElement("div");
+        folder.className = "FolderItem";
+        folder.setAttribute("draggable", true);
+
+        folder.innerHTML = `
+            <div class="FolderInfo">
+                <i class="fa-solid fa-regular fa-folder"></i>
+                <span class="FolderName">${folderName}</span>
+            </div>
+            <button class="FolderKebab" title="Folder Options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+            <div class="FolderMenu hidden">
+                <div class="FolderOption rename">Rename</div>
+                <div class="FolderOption favorite">Favorite</div>
+                <div class="FolderOption delete">Delete</div>
+            </div>
+        `;
+
+        return folder
+    }
+
+    // This section handles Folder creation
+
+    let folderCount = 0;
+
+    const createFolderBtn = document.querySelector(".CreateFolderBtn");
+
+    createFolderBtn.addEventListener("click", function() {
+        folderCount++;
+        const newFolder = createFolder(`Folder ${folderCount}`);
+        folderList.appendChild(newFolder)
+    });
+
+    // Makes the rename folder button change the name
+    function enableFolderRename(nameElement){
+        const currentName = nameElement.textContent;
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = currentName;
+            input.className = "FolderRenameInput";
+
+            nameElement.replaceWith(input);
+            input.focus();
+            input.select();
+
+            function saveRename() {
+                const newName = input.value.trim() || currentName;
+                const span = document.createElement("span");
+                span.className = "FolderName";
+                span.textContent = newName;
+                input.replaceWith(span);
+            }
+
+            input.addEventListener("blur", saveRename);
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") input.blur();
+            });
+    }
+
+    // Allows the user to rename the folder by double clicking on the text/title
+
+    folderList.addEventListener("dblclick", function (e) {
+        const nameElement = e.target.closest(".FolderName");
+        if (!nameElement) return;
+
+        enableFolderRename(nameElement);
+    });
+
+    // Allow the folders to be dragged
+
+    let draggedFolder = null;
+
+    folderList.addEventListener("dragstart", function (e) {
+        const folder = e.target.closest(".FolderItem");
+        if (!folder) return;
+        draggedFolder = folder;
+    });
+
+    folderList.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        const afterElement = getDragAfterElement(folderList, e.clientY);
+        if (afterElement == null) {
+            folderList.appendChild(draggedFolder);
+        } else {
+            folderList.insertBefore(draggedFolder, afterElement);
+        }
+    });
+
+    function getDragAfterElement(container, y) {
+        const elements = [...container.querySelectorAll(".FolderItem:not(.dragging)")];
+
+        return elements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child};
+            } else {
+                return closest;
+            }
+        }, {offset: Number.NEGATIVE_INFINITY}).element;
+    }
+
+    // JS to open the options menu for the folders
+
+    folderList.addEventListener("click", function(e) {
+        const folderItem = e.target.closest(".FolderItem");
+        if (!folderItem) return;
+
+        const menu = folderItem.querySelector(".FolderMenu");
+
+        // Togges the menu open
+        if (e.target.closest(".FolderKebab")) {
+            document.querySelectorAll(".FolderMenu").forEach(m => {
+                if (m !== menu) m.classList.add("hidden");
+            });
+            menu.classList.toggle("hidden");
+            return;
+        }
+
+        // rename option
+        if (e.target.classList.contains("rename")) {
+            const nameElement = folderItem.querySelector(".FolderName");
+            if (nameElement) {
+                enableFolderRename(nameElement);
+            }
+            menu.classList.add("hidden");
+        }
+        // Delete optipn
+        if (e.target.classList.contains("delete")) {
+            folderItem.remove();
+        }
+        // Fav option
+        if (e.target.classList.contains("favorite")) {
+            folderItem.classList.toggle("favorited");
+
+            if(folderItem.classList.contains("favorited")) {
+                folderList.prepend(folderItem);
+            }
+
+            menu.classList.add("hidden");
+        }
+
+    });
+
+
+    // --------------- END OF FOLDER SECTION ----------------
+
+
+    //------------------Files Section------------- 
 
     // Assigns an icon based off the filetype
 
@@ -101,6 +264,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Sets the HTML for the file
         doc.innerHTML =  `
+            <button class="FavIcon" title="Favorite this File">
+                <i class="fa-regular fa-heart" ></i>
+            </button>
+            <button class="KebabIcon" title="All Options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
             <div class="DocumentIcon">
                 <i class="fa-solid ${getIcon(fileName)}"></i>
             </div>
@@ -108,10 +277,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span class="DocumentName">${fileName}</span>
             </div>
             <div class="DocumentActions">
-                <button class="DownloadButton" title="Download">
+                <button class="PreviewButton" title="Preview File">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button class="DownloadButton" title="Download File">
                     <i class="fa-solid fa-download"></i>
                 </button>
-                <button class="DeleteButton" title="Delete">
+                <button class="DeleteButton" title="Delete File">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </div>
@@ -173,7 +345,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    
+
+
+    // Test Add folders 
+    // ["Projects", "Invoices", "Reports", "Test1", "tEST2"].forEach(name => {
+    //     folderList.appendChild(createFolder(name));
+    // });
 
     // Test add files
     function addTestDocuments() {

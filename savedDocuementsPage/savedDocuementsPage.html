@@ -16,66 +16,87 @@
     </head>
 
     <body>
-        <!-- This section will contain the Upper header bar -->
-        <section class="UpperHeaderBar">
-            
-            <!-- Home Page Btn for upper header -->
+        
+        <!-- This section will contain the header bar -->
+        <section class="HeaderBar">
+
+            <!-- Home Page Btn for header -->
             <div class="homepageBtn">
                 <!-- Check HREF when home pages are uploaded -->
-                <a class="ActiveButton" href="#HomePage">Back</a> 
+                <a class="BackButton" href="#HomePage" title="Return to the Homepage.">Back</a> 
             </div>
 
-            <!-- Page Header -->
-            <h1 class="HeaderTitle"> Your Saved Documents </h1>
-            
 
-            <div class="Logo">
-                <!-- Logo for the page -->
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/960px-Smiley.svg.png" alt="Logo for the page" title="This is the logo for the page">
+            <div class="PageTitle">
+                <!-- Page Header -->
+                <h1 class="HeaderTitle"> Your Saved Documents </h1>
             </div>
-        </section>
-        
-        <!-- This section will contain the lower header bar -->
-        <section class="LowerHeaderBar">
 
-            <div class="SearchBarContainer">
 
-                <!-- Search Bar -->
-                <input type="text" id="SearchBar" placeholder="Search Documents" title="Type in the name of the document(s) you are looking for">
-                <button id="SearchButton" type="button"> 
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
+            <!-- Manages the right side of the header -->
+            <div class="RightHeader">
+                <div class="SearchBarContainer">
 
-                <!-- Filter Button -->
-                <button id="FilterButton" class="FilterButton" type="button"> 
-                    <i class="fa-solid fa-filter"></i>
-                </button>
+                    <!-- Search Bar -->
+                    <input type="text" id="SearchBar" placeholder="Search Documents" title="Type in the name of the document(s) you are looking for">
+                    <button id="SearchButton" type="button" title="Click here to search."> 
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
 
-                <!-- Dropdown Panel for Filter Btn Options -->
-                <div id="FilterDropdown" class="FilterDropdown">
+                    <!-- Filter Button -->
+                    <button id="FilterButton" class="FilterButton" type="button" title="Select one or multiple filter options to limit your search results."> 
+                        <i class="fa-solid fa-filter"></i>
+                    </button>
 
-                    <label><input type="checkbox" value="Word"> Word</label>
-                    <label><input type="checkbox" value="PDF"> PDF</label>
-                    <label><input type="checkbox" value="PowerPoint"> PowerPoint</label>
-                    <label><input type="checkbox" value="Excel"> Excel</label>
+                    <!-- Dropdown Panel for Filter Btn Options -->
+                    <div id="FilterDropdown" class="FilterDropdown">
 
+                        <!-- Extra div to make everything display in a column -->
+                        <div class="FilterColumns">
+
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Text-Based</div>
+                                <label><input type="checkbox" value="Word"> Word</label>
+                                <label><input type="checkbox" value="PDF"> PDF</label>
+                                <label><input type="checkbox" value="Notepad"> Notepad</label>
+                            </div>
+                            
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Data & Presentations</div>
+                                <label><input type="checkbox" value="PowerPoint"> PowerPoint</label>
+                                <label><input type="checkbox" value="Excel"> Excel</label>
+                            </div>
+
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Emails & Images</div>
+                                <label><input type="checkbox" value="EML"> EML</label>
+                                <label><input type="checkbox" value="jpeg"> JPEG</label>
+                                <label><input type="checkbox" value="png"> PNG</label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
             
-            <!-- Div for uploading Documents on the saved documents page -->
-            <div class="UploadDocumentsContainer">
+                <!-- Div for uploading Documents on the saved documents page -->
+                <div class="UploadDocumentsContainer">
 
-                <span class="UploadPrompt">Select files to upload</span>
-                
+                    <span class="UploadPrompt">Select files to upload</span>
+                    
 
-                <input type="file" id="SelectFileSavedDocPage" name="UploadFile"  multiple hidden>
-                
-                <label for="SelectFileSavedDocPage" class="ChooseFilesBtn" id="ChooseFiles">Choose Files</label>
+                    <input type="file" id="SelectFileSavedDocPage" name="UploadFile"  multiple hidden>
+                    
+                    <label for="SelectFileSavedDocPage" class="ChooseFilesBtn" id="ChooseFiles" title="Select one or multiple files to upload to the current folder.">Choose Files</label>
 
-                <span id="fileNameDisplay">No files selected</span>
-                
-                <button id="UploadButtonSavedDocPage" type="button" title="Click here to upload a new document from this page">Upload</button>
-                <!-- <input type="submit" id="UploadButtonSavedDocPage" value="Upload" title="Click here to upload a new document from this page"> -->
+                    <span id="fileNameDisplay">No files selected</span>
+                    
+                    <button id="UploadButtonSavedDocPage" class="UploadBtn" type="button" title="Click here to upload a new document from this page.">Upload</button>
+                </div>
             </div>
         </section>
 
@@ -86,18 +107,35 @@
 
                 <!-- Title label -->
                 <div class="SavedDocumentsHeader">
-                    <h1> Uploaded/Saved Documents</h1>
+                    <h1 class="SavedDocsTitle"> Uploaded/Saved Documents</h1>
                 </div>
 
-                <!-- Scrollable documents list -->
-                <div class="DocumentList">
+                <div class="SavedStuff">
+                    <!-- Folder Section -->
+                    <div class="FolderSection">
+                        <!-- Topmost create folder button -->
+                        <div class="FolderTop">
+                            <button class="CreateFolderBtn">+ Create a New Folder</button>
+                        </div>
 
-                    <!-- Empty version of Documents list -->
-                     <!-- <div class="EmptyDocumentList">
-                        <p>No documents uploaded yet. Please use the upload button to add your documents here.</p>
-                     </div> -->
+                        <!-- Middle - Folder List -->
+                        <div class="FolderList">
+                            <!-- JS will create the folders here (Like with the document cards) -->
+                        </div>
 
+                        <!-- Bottom most recyicle bin -->
+                        <div class="FolderBottom">
+                            <div class="RecycleBin">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Recycle Bin</span>
+                            </div>
+                        </div>
+                    </div>
 
+                    <!-- Scrollable documents list -->
+                    <div class="DocumentList">
+                        <!-- No content added here, it is added in JS file savedDocumentsPage.js -->
+                    </div>
                 </div>
 
             </div>
@@ -107,15 +145,31 @@
 
         <section class="Footer">
 
-            <!-- Home Page Btn for  footer -->
-            <div class="homepageBtn">
-                <!-- Check HREF when home pages are uploaded -->
-                <a class="ActiveButton" href="#HomePage">Back</a> 
+            <!-- Div class for the left side of the footer -->
+            <div class="LeftFooter">
+                <!-- Home Page Btn for  footer -->
+                <div class="homepageBtn">
+                    <!-- Check HREF when home pages are uploaded -->
+                    <a class="BackButton" href="#HomePage" title="Return to the Homepage.">Back</a> 
+                </div>
             </div>
 
-            <!-- Temp Copyright text -->
-            <p>Copyright © 2026 Your Company. All rights reserved.</p>
+            <!-- Div class for the lcenter of the footer -->
+            <div class="CentralFooter">
+                <div class="Logo">
+                    <!-- Logo for the page -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/960px-Smiley.svg.png" alt="Logo for the page" title="This is the logo for the page">
+                </div>
 
+                <!-- Temp Copyright text -->
+                <p>Copyright © 2026 DocuParse. All rights reserved.</p>
+            </div>
+
+            <!-- Div class for the right side of the footer -->
+            <div class="RightFooter">
+                <!-- AI Asistant button -->
+                <a class="AIAssitanceBtn" href="#HomePage" title="Open the AI Assistant to answer any questions you have about the webpage.">AI Assistant</a>
+            </div>
 
         </section>
     
