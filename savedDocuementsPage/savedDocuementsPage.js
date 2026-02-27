@@ -213,21 +213,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             menu.classList.add("hidden");
         }
-
-        // To hide the options menu when the user clicks out of it
-        document.addEventListener("click", function (e) {
-            const isClickInsideFolderMenu = e.target.closest(".FolderMenu");
-            const isClickOnKebab = e.target.closest(".FolderKebab");
-
-            if(!isClickInsideFolderMenu && !isClickOnKebab) {
-                document.querySelectorAll(".FolderMenu").forEach(menu => {
-                    menu.classList.add("hidden");
-                });
-            }
-        });
-
     });
 
+
+    // To hide the options menu when the user clicks out of it
+    document.addEventListener("click", function (e) {
+        const isClickInsideFolderMenu = e.target.closest(".FolderMenu");
+        const isClickOnKebab = e.target.closest(".FolderKebab");
+
+        if(!isClickInsideFolderMenu && !isClickOnKebab) {
+            document.querySelectorAll(".FolderMenu").forEach(menu => {
+                menu.classList.add("hidden");
+            });
+        }
+    });
 
     // --------------- END OF FOLDER SECTION ----------------
 
@@ -415,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             document.querySelectorAll(".DocumentItem").forEach(item => {
-                itemToDelete.classList.remove("menu-open");
+                item.classList.remove("menu-open");
             });
 
             const isOpening = menu.classList.contains("hidden");
