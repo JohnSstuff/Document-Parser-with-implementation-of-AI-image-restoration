@@ -236,21 +236,30 @@ document.addEventListener("DOMContentLoaded", function () {
     // Assigns an icon based off the filetype
 
     function getIcon(fileName){
-        const extension = fileName.split('.').pop().toLowerCase();
-
-        // Double check here on file types MAY CHANGE LATER WHEN ICONS ARE CHANGED/FILELIMITS ARE ADDED
+        const extension = fileName.substring(fileName.lastIndexOf('.') + 1).trim().toLowerCase();
+    
+        // Assigns images to the following filetypes
         const iconMap = {
             pdf: "fa-file-pdf",
+
             doc: "fa-file-word",
             docx: "fa-file-word",
+
             xls: "fa-file-excel",
             xlsx: "fa-file-excel",
-            ppt: "fa-file-powerpoint",
-            pptx: "fa-file-powerpoint"
 
+            ppt: "fa-file-powerpoint",
+            pptx: "fa-file-powerpoint",
+
+            txt: "fa-file-lines",
+            eml: "fa-envelope",
+
+            png: "fa-file-image",
+            jpg: "fa-file-image",
+            jpeg: "fa-file-image"
         };
 
-        return iconMap[extension] || "fa-file";
+    return iconMap[extension] || "fa-file";
     }
 
     // Handles the empty state display for the documents section
@@ -493,25 +502,63 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-    // This section will handle uploads
+    // --------- This section will handle uploads --------
+
+    // ########## FILE UPLOADS #########
+
+    // Limits the allowed file extentions that can be uploaded
+    const allowedExtensions = [
+        "pdf", "doc", "docx", "txt",
+        "ppt", "pptx",
+        "xls", "xlsx",
+        "eml",
+        "png", "jpg", "jpeg"
+    ];
 
     // Upload button is clicked with files selected
     uploadBtn.addEventListener("click", function(){
 
         const files = inputAFile.files;
 
+        // If no files are selected, give an alert popup informing the user
         if (files.length === 0) {
             alert("No files selected, please select one or more files to upload.");
             return;
         }
 
+        // Local varible, to stop duplicate uploads
+        let uploadedAtLeastOne = false;
+
+        // Makes the number of selected files display as a count 
         for (let i = 0; i < files.length; i++) {
-            addDocument(files[i].name);
+            
+            // Ensures the filename varible HAS the selected files name
+            const fileName = files[i].name;
+            // checks the extention text AFTER the dot
+            const extension = fileName.split(".").pop().toLowerCase();
+
+            // If the file extention is NOT in allowed extentions
+            if(!allowedExtensions.includes(extension)) {
+                alert(`File type .${extension} is not allowed. Please select an appropreate file type.`);
+               // Skip that file from being uploaded
+                continue;
+            }
+
+            // Adds the file
+            addDocument(fileName);
+            uploadedAtLeastOne = true;
         }
 
-        alert("Files Successfully uploaded!");
-
+        // If everything works, new file is uploaded and user informed
+        if (uploadedAtLeastOne) {
+            alert("Files Successfully uploaded!");
+        }
+        
+        // Reset file input
         inputAFile.value = "";
+
+        // Manually resets the file count text
+        fileCountDisplay.textContent = "No files selected";
 
     });
 
@@ -573,6 +620,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Uncomment this line to stress test scrolling
     addTestDocuments();
+    // addDocument("Test.pdf");
 
     // Comment this out when checking the add test documents bit above
     // checkEmpty();
