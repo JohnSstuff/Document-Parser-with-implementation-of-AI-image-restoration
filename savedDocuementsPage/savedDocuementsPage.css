@@ -405,6 +405,12 @@ body {
 .FolderName {
     font-weight: 600;
 }
+/* Stye to make sure the text input the user has when renaming something doesn't make the folder section bigger */
+.FolderRenameInput {
+    width: 100%;
+    max-width: 140px;
+    box-sizing: border-box;
+}
 /* Kebab button for folder */
 .FolderKebab {
     font-size: 20px;
