@@ -32,7 +32,8 @@ CREATE TABLE parsed_jobs (
 
 CREATE TABLE document_details (
     PRIMARY KEY(job_id),
-    job_name VARCHAR(200) NOT NULL,
+    job_name TEXT NOT NULL,
     jobs_submitted INT COUNT(*),
-    documents_held INT COUNT(*)
+    documents_held INT COUNT(*),
+    docu_memo TEXT
 )
