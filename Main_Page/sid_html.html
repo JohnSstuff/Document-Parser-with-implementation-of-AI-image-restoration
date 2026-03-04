@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Document Parser</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="sid_style.css">
 </head>
 <body>
@@ -10,11 +11,21 @@
     <div class="container">
 
         <header class="header">
-            <h1>DOCUMENT PARSER</h1>
+            <h1 class="site-logo">
+                <a href="sid_html.html">
+                    <img src="Document Parser Logo.jpeg" alt="Logo">
+                </a>
+            </h1>
             <div class="top-buttons">
-                <button class="nav" data-page="account.html">Account</button>
-                <button class="nav" data-page="settings.html">Settings</button>
-                <button class="nav" data-page="menu.html">Main Menu</button>
+                <button class="nav" data-page="account.html">
+                    <i class="fa-solid fa-user icon"></i> Account
+                </button>
+                <button class="nav" data-page="settings.html">
+                    <i class="fa-solid fa-gear icon"></i> Settings
+                </button>
+                <button class="nav" data-page="sid_html.html">
+                    <i class="fa-solid fa-house icon"></i> Main Menu
+                </button>
             </div>
         </header>
 
@@ -23,21 +34,23 @@
             <div class="left-section">
 
                 <div class="parse-box nav" data-page="parse.html">
-                    Parse Document
+                    <div class="extra-layer">
+                    <i class="fa-solid fa-envelope icon"></i> Parse Document
+                </div>
                 </div>
 
                 <div class="bottom-row">
 
                     <div class="saved-box nav" data-page="saved.html">
-                        Saved Documents
+                        <i class="fa-solid fa-folder icon"></i> Saved Documents
                     </div>
 
                     <div class="right-small-boxes">
                         <div class="small-box nav" data-page="account.html">
-                            Account
+                            <i class="fa-solid fa-user icon"></i> Account
                         </div>
                         <div class="small-box nav" data-page="language.html">
-                            Language
+                            <i class="fa-solid fa-globe icon"></i> Language
                         </div>
                     </div>
 
@@ -45,19 +58,29 @@
 
             </div>
 
-            <!-- BIG MAIN REVIEW PANEL -->
+            <!-- Main Review Panel -->
             <div class="reviews nav" data-page="reviews.html">
-                Customer Reviews
+                <i class="fa-solid fa-star icon"></i> Customer Reviews
             </div>
 
-            <!-- AI ASSISTANT BUBBLE -->
-            <div class="ai-assistant">
-                AI Assistant
-            </div>
+           <div class="ai-assistant" id="aiAssistant">
+    
+            <!-- Help Icon -->
+    <span class="ai-icon">Quick Help</span>
 
-        </div>
-
+    <!-- Expansion of Quick Help -->
+    <div class="ai-content" style="display: none;">
+        <h3>Help Center</h3>
+        <ul>
+            <li class="question">How to parse a document?</li>
+            <li class="question">Where are saved files?</li>
+            <li class="question">Change language?</li>
+            <li class="question">Update account info?</li>
+        </ul>
+        <div class="answer-box">Please choose an option...</div>
     </div>
+</div>
+
 
     <script src="sid_script.js"></script>
     
