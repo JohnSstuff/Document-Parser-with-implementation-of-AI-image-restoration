@@ -23,3 +23,17 @@ CREATE TABLE account(
     PRIMARY KEY(uid),
     FOREIGN KEY(uid, first_name, last_name, email)
 )
+
+CREATE TABLE parsed_jobs (
+    PRIMARY KEY(job_id),
+    jobs_submitted INT COUNT(*),
+    documents_held INT COUNT(*)
+)
+
+CREATE TABLE document_details (
+    PRIMARY KEY(job_id),
+    job_name TEXT NOT NULL,
+    jobs_submitted INT COUNT(*),
+    documents_held INT COUNT(*),
+    docu_memo TEXT
+)
