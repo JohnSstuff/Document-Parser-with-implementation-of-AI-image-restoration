@@ -9,4 +9,49 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    const aiBubble = document.getElementById("aiAssistant");
+if(aiBubble){
+    const aiContent = aiBubble.querySelector(".ai-content");
+    const answerBox = aiBubble.querySelector(".answer-box");
+
+    aiBubble.addEventListener("click", () => {
+        aiBubble.classList.toggle("open");
+        aiContent.style.display = aiBubble.classList.contains("open") ? "block" : "none";
+    });
+
+    const questions = aiBubble.querySelectorAll(".question");
+
+    questions.forEach(q => {
+        q.addEventListener("click", (e) => {
+            e.stopPropagation();
+            let text = "";
+
+            switch(q.textContent){
+                case "How to parse a document?":
+                    text = "Click 'Parse Document' on the left panel to upload and process files.";
+                    break;
+                case "Where are saved files?":
+                    text = "Your saved documents appear in the 'Saved Documents' box below.";
+                    break;
+                case "Change language?":
+                    text = "Click the 'Language' box to select a preferred language.";
+                    break;
+                case "Update account info?":
+                    text = "Click 'Account' to update your profile information.";
+                    break;
+                default:
+                    text = "Select a question to see the answer.";
+            }
+
+            answerBox.textContent = text;
+        });
+    });
+
+    document.addEventListener("click", function(e) {
+        if(aiBubble.classList.contains("open") && !aiBubble.contains(e.target)) {
+            aiBubble.classList.remove("open");
+            aiContent.style.display = "none";
+        }
+    });
+}
 });
