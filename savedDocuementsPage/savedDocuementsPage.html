@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <!-- Connects to css stylesheet -->
+        <link rel="stylesheet" href="savedDocuementsPage.css">
+        <!-- Connects to JavaScript file -->
+        <script src="savedDocuementsPage.js" defer></script>
+        <title>Saved Documents</title>
+
+
+        <!-- link for magnifying glass from "Font Awesome" -->
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    </head>
+
+    <body>
+        
+        <!-- This section will contain the header bar -->
+        <section class="HeaderBar">
+
+            <!-- Home Page Btn for header -->
+            <div class="homepageBtn">
+                <!-- Check HREF when home pages are uploaded -->
+                <a class="BackButton" href="#HomePage" title="Return to the Homepage.">Back</a> 
+            </div>
+
+
+            <div class="PageTitle">
+                <!-- Page Header -->
+                <h1 class="HeaderTitle"> Your Saved Documents </h1>
+            </div>
+
+
+            <!-- Manages the right side of the header -->
+            <div class="RightHeader">
+                <div class="SearchBarContainer">
+
+                    <!-- Search Bar -->
+                    <input type="text" id="SearchBar" placeholder="Search Documents" title="Type in the name of the document(s) you are looking for">
+                    <button id="SearchButton" type="button" title="Click here to search."> 
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <!-- Filter Button -->
+                    <button id="FilterButton" class="FilterButton" type="button" title="Select one or multiple filter options to limit your search results."> 
+                        <i class="fa-solid fa-filter"></i>
+                    </button>
+
+                    <!-- Dropdown Panel for Filter Btn Options -->
+                    <div id="FilterDropdown" class="FilterDropdown">
+
+                        <!-- Extra div to make everything display in a column -->
+                        <div class="FilterColumns">
+
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Text-Based</div>
+                                <label><input type="checkbox" value="Word"> Word</label>
+                                <label><input type="checkbox" value="PDF"> PDF</label>
+                                <label><input type="checkbox" value="Notepad"> Notepad</label>
+                            </div>
+                            
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Data & Presentations</div>
+                                <label><input type="checkbox" value="PowerPoint"> PowerPoint</label>
+                                <label><input type="checkbox" value="Excel"> Excel</label>
+                            </div>
+
+                            <!-- Breaks up the filter options -->
+                            <div class="FilterGroup">
+                                <!-- Adds a title to the group -->
+                                <div class="FilterTitle">Emails & Images</div>
+                                <label><input type="checkbox" value="EML"> EML</label>
+                                <label><input type="checkbox" value="jpeg"> JPEG</label>
+                                <label><input type="checkbox" value="png"> PNG</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Div for uploading Documents on the saved documents page -->
+                <div class="UploadDocumentsContainer">
+
+                    <span class="UploadPrompt">Select files to upload</span>
+                    
+
+                    <input type="file" id="SelectFileSavedDocPage" name="UploadFile" accept=".pdf, .doc, .docx, .txt, .ppt, .pptx, .xls, .xlsx, .eml, .png, .jpg, .jpeg" multiple hidden>
+                    
+                    <label for="SelectFileSavedDocPage" class="ChooseFilesBtn" id="ChooseFiles" title="Select one or multiple files to upload to the current folder.">Choose Files</label>
+
+                    <span id="fileNameDisplay">No files selected</span>
+                    
+                    <button id="UploadButtonSavedDocPage" class="UploadBtn" type="button" title="Click here to upload a new document from this page.">Upload</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="DocumentsSection">    
+
+            <!-- This div will display all of the saved documents -->
+            <div class="SavedDocuments">
+
+                <!-- Title label -->
+                <div class="SavedDocumentsHeader">
+                    <h1 class="SavedDocsTitle"> Uploaded/Saved Documents</h1>
+                </div>
+
+                <div class="SavedStuff">
+                    <!-- Folder Section -->
+                    <div class="FolderSection">
+                        <!-- Topmost create folder button -->
+                        <div class="FolderTop">
+                            <button class="CreateFolderBtn">+ Create a New Folder</button>
+                        </div>
+
+                        <!-- Middle - Folder List -->
+                        <div class="FolderList">
+                            <!-- JS will create the folders here (Like with the document cards) -->
+                        </div>
+
+                        <!-- Bottom most recyicle bin -->
+                        <div class="FolderBottom">
+                            <div class="RecycleBin">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Recycle Bin</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable documents list -->
+                    <div class="DocumentList">
+                        <!-- No content added here, it is added in JS file savedDocumentsPage.js -->
+                    </div>
+                </div>
+
+                <!-- Confirm Deletion Modal -->
+                 <div id="confirmModal" class="ModalOverlay hidden">
+                    <div class="ModalBox">
+                        <div class="ModalHeader">
+                            <i class="fa-solid fa-triangle-exclamation DangerIcon"></i>
+                            <h3 id="modalTitle">Confirm Deletion</h3>
+                        </div>
+                        <p id="modalMessage">Are you sure you want to delete this item?</p>
+                        <div class="ModalActions">
+                            <button id="modalCancel" class="ModalCancel">Cancel</button>
+                            <button id="modalConfirm" class="ModalConfirm">Delete</button>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+        </section>
+
+
+        <section class="Footer">
+
+            <!-- Div class for the left side of the footer -->
+            <div class="LeftFooter">
+                <!-- Home Page Btn for  footer -->
+                <div class="homepageBtn">
+                    <!-- Check HREF when home pages are uploaded -->
+                    <a class="BackButton" href="#HomePage" title="Return to the Homepage.">Back</a> 
+                </div>
+            </div>
+
+            <!-- Div class for the lcenter of the footer -->
+            <div class="CentralFooter">
+                <div class="Logo">
+                    <!-- Logo for the page -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/960px-Smiley.svg.png" alt="Logo for the page" title="This is the logo for the page">
+                </div>
+
+                <!-- Temp Copyright text -->
+                <p>Copyright © 2026 DocuParse. All rights reserved.</p>
+            </div>
+
+            <!-- Div class for the right side of the footer -->
+            <div class="RightFooter">
+                <!-- AI Asistant button -->
+                <a class="AIAssitanceBtn" href="#HomePage" title="Open the AI Assistant to answer any questions you have about the webpage.">AI Assistant</a>
+            </div>
+
+        </section>
+    
+    </body>
+        
+</html>

@@ -1,0 +1,628 @@
+
+// JS that handles the dropdown menu for the filter button
+document.addEventListener("DOMContentLoaded", function() {
+
+    const filterBtn = document.getElementById("FilterButton");
+    const filterDropdown = document.querySelector(".FilterDropdown");
+
+    filterBtn.addEventListener("click", function(event) {
+        event.stopPropagation(); 
+        filterDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!filterDropdown.contains(event.target) && !filterBtn.contains(event.target)) {
+            filterDropdown.classList.remove("show");
+        }   
+    });
+});
+
+// JS that dispays a count of the number of seletced files next to the upload button
+const chosenFiles = document.getElementById("SelectFileSavedDocPage");
+const fileCountDisplay = document.getElementById("fileNameDisplay");
+
+chosenFiles.addEventListener("change", function() {
+    const numOfFiles = this.files.length;
+    // If there are no selcted files --- Defult State
+    if (numOfFiles === 0) {
+        fileCountDisplay.textContent = "No files selected";
+    }
+    // For one file it will display their name next to the text "selected"
+    else if (numOfFiles === 1) {
+        fileCountDisplay.textContent = this.files[0].name + " selected";
+    }
+    // When more than one file is selected, it will just show the number of files, not their name, plus "files selected"
+    else {
+        fileCountDisplay.textContent = numOfFiles + " files selected";
+    }
+});
+
+
+
+
+
+
+
+
+// Hanldes the documents section of the page - Includes: Files, Folders and popup modals
+document.addEventListener("DOMContentLoaded", function () {
+
+    const listOfDocuments = document.querySelector(".DocumentList");
+    const uploadBtn = document.getElementById("UploadButtonSavedDocPage");
+    const inputAFile = document.getElementById("SelectFileSavedDocPage");
+    const folderList = document.querySelector(".FolderList");
+
+    // ---------------Folders Section --------------------
+
+    // This section will handle the folders and how they look
+
+    function createFolder(folderName) {
+        const folder = document.createElement("div");
+        folder.className = "FolderItem";
+        folder.setAttribute("draggable", true);
+
+        folder.innerHTML = `
+            <div class="FolderInfo">
+                <i class="fa-solid fa-folder FolderIcon"></i>
+                <span class="FolderName">${folderName}</span>
+            </div>
+            <button class="FolderKebab" title="Folder Options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+            <div class="FolderMenu hidden">
+                <div class="FolderOption rename">Rename</div>
+                <div class="FolderOption favorite">Favorite</div>
+                <div class="FolderOption delete">Delete</div>
+            </div>
+        `;
+
+        return folder
+    }
+
+    // This section handles Folder creation
+
+    let folderCount = 0;
+
+    const createFolderBtn = document.querySelector(".CreateFolderBtn");
+
+    createFolderBtn.addEventListener("click", function() {
+        folderCount++;
+        const newFolder = createFolder(`Folder ${folderCount}`);
+        folderList.appendChild(newFolder)
+    });
+
+    // Makes the rename folder button change the name
+    function enableFolderRename(nameElement){
+        const currentName = nameElement.textContent;
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = currentName;
+            input.className = "FolderRenameInput";
+
+            nameElement.replaceWith(input);
+            input.focus();
+            input.select();
+
+            function saveRename() {
+                const newName = input.value.trim() || currentName;
+                const span = document.createElement("span");
+                span.className = "FolderName";
+                span.textContent = newName;
+                input.replaceWith(span);
+            }
+
+            input.addEventListener("blur", saveRename);
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") input.blur();
+            });
+    }
+
+    
+
+    // Allows the user to rename the folder by double clicking on the text/title
+
+    folderList.addEventListener("dblclick", function (e) {
+        const nameElement = e.target.closest(".FolderName");
+        if (!nameElement) return;
+
+        enableFolderRename(nameElement);
+    });
+
+    // Allow the folders to be dragged
+
+    let draggedFolder = null;
+
+    folderList.addEventListener("dragstart", function (e) {
+        const folder = e.target.closest(".FolderItem");
+        if (!folder) return;
+        draggedFolder = folder;
+    });
+
+    folderList.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        const afterElement = getDragAfterElement(folderList, e.clientY);
+        if (afterElement == null) {
+            folderList.appendChild(draggedFolder);
+        } else {
+            folderList.insertBefore(draggedFolder, afterElement);
+        }
+    });
+
+    function getDragAfterElement(container, y) {
+        const elements = [...container.querySelectorAll(".FolderItem:not(.dragging)")];
+
+        return elements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child};
+            } else {
+                return closest;
+            }
+        }, {offset: Number.NEGATIVE_INFINITY}).element;
+    }
+
+    // JS to open the options menu for the folders
+
+    folderList.addEventListener("click", function(e) {
+        const folderItem = e.target.closest(".FolderItem");
+        if (!folderItem) return;
+
+         // Clicking on the folder makes it a fav
+        if (e.target.closest(".FolderIcon")) {
+            folderItem.classList.toggle("favorited");
+
+            if(folderItem.classList.contains("favorited")) {
+                folderList.prepend(folderItem);
+            }
+        }
+
+        const menu = folderItem.querySelector(".FolderMenu");
+
+        // Togges the menu open
+        if (e.target.closest(".FolderKebab")) {
+            document.querySelectorAll(".FolderMenu").forEach(m => {
+                if (m !== menu) m.classList.add("hidden");
+            });
+            menu.classList.toggle("hidden");
+            return;
+        }
+
+        // rename option
+        if (e.target.classList.contains("rename")) {
+            const nameElement = folderItem.querySelector(".FolderName");
+            if (nameElement) {
+                enableFolderRename(nameElement);
+            }
+            menu.classList.add("hidden");
+        }
+        // Delete optipn (Connects to the modal function)
+        if (e.target.classList.contains("delete")) {
+            showConfirmModal("Are you sure you want to delete this folder?",
+            () => folderItem.remove()
+            );
+        }
+        // Fav option
+        if (e.target.classList.contains("favorite")) {
+            folderItem.classList.toggle("favorited");
+
+            if(folderItem.classList.contains("favorited")) {
+                folderList.prepend(folderItem);
+            }
+
+            menu.classList.add("hidden");
+        }
+    });
+
+
+    // To hide the options menu when the user clicks out of it
+    document.addEventListener("click", function (e) {
+        const isClickInsideFolderMenu = e.target.closest(".FolderMenu");
+        const isClickOnKebab = e.target.closest(".FolderKebab");
+
+        if(!isClickInsideFolderMenu && !isClickOnKebab) {
+            document.querySelectorAll(".FolderMenu").forEach(menu => {
+                menu.classList.add("hidden");
+            });
+        }
+    });
+
+    // --------------- END OF FOLDER SECTION ----------------
+
+
+    //------------------Files Section------------- 
+
+    // Assigns an icon based off the filetype
+
+    function getIcon(fileName){
+        const extension = fileName.substring(fileName.lastIndexOf('.') + 1).trim().toLowerCase();
+    
+        // Assigns images to the following filetypes
+        const iconMap = {
+            pdf: "fa-file-pdf",
+
+            doc: "fa-file-word",
+            docx: "fa-file-word",
+
+            xls: "fa-file-excel",
+            xlsx: "fa-file-excel",
+
+            ppt: "fa-file-powerpoint",
+            pptx: "fa-file-powerpoint",
+
+            txt: "fa-file-lines",
+            eml: "fa-envelope",
+
+            png: "fa-file-image",
+            jpg: "fa-file-image",
+            jpeg: "fa-file-image"
+        };
+
+    return iconMap[extension] || "fa-file";
+    }
+
+    // Handles the empty state display for the documents section
+    function displayEmptyState() {
+        const emptyDoc = document.createElement("div");
+        emptyDoc.className = "EmptyDocumentList";
+        emptyDoc.innerHTML = "<p>No documents uploaded yet. Please use the upload button to add your documents here.</p>";
+        listOfDocuments.appendChild(emptyDoc);
+    }
+
+    // Gets rid of the empty state display when something is uploaded to the documents sectiom
+    function removeEmptyState() {
+        const emptyState = listOfDocuments.querySelector(".EmptyDocumentList");
+        if (emptyState) emptyState.remove();
+    }
+    
+    // Checks if the number of documents is equal to zero, and makes the empty state show if so
+    function checkEmpty() {
+        const items = listOfDocuments.querySelectorAll(".DocumentItem");
+        if (items.length === 0) {
+            displayEmptyState();
+        }
+    }
+
+
+    // This section will handle the documents and how they function
+
+    function createDocumentElement(fileName) {
+
+        const doc = document.createElement("div");
+        doc.className = "DocumentItem";
+
+        //Reccomended by freind for future use when backend working
+        // doc.dataset.filename = fileName
+
+        // Sets the HTML for the file
+        doc.innerHTML =  `
+            <button class="FavIcon" title="Favorite this File">
+                <i class="fa-regular fa-heart HeartIcon"></i>
+            </button>
+            <button class="KebabIcon" title="All Options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+            <div class="DocumentMenu hidden">
+                <div class="DocOption preview">Preview</div>
+                <div class="DocOption download">Download</div>
+                <div class="DocOption rename">Rename</div>
+                <div class="DocOption favorite">Favorite</div>
+                <div class="DocOption delete">Delete</div>
+                <div class="DocOption restore">Restore</div>
+                <div class="DocOption convert">Convert</div>
+                <div class="DocOption memo">Add Memo</div>
+                <div class="DocOption info">File Info</div>
+            </div>
+
+            <div class="DocumentIcon">
+                <i class="fa-solid ${getIcon(fileName)}"></i>
+            </div>
+            <div class="DocumentInfo">
+                <span class="DocumentName">${fileName}</span>
+            </div>
+            <div class="DocumentActions">
+                <button class="PreviewButton" title="Preview File">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button class="DownloadButton" title="Download File">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button class="DeleteButton" title="Delete File">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+            `;
+
+            return doc;
+    }
+
+    // Adds the file
+    function addDocument(fileName) {
+        removeEmptyState();
+        const docElement = createDocumentElement(fileName);
+
+        docElement.dataset.fileName = fileName;
+
+        listOfDocuments.appendChild(docElement);
+    }
+
+    // Makes the heart/fav icon turn red and moves the file to the top of the page
+    function toggleDocumentFavorite(documentItem) {
+        const heartIcon = documentItem.querySelector(".HeartIcon");
+
+        documentItem.classList.toggle("favorited");
+
+        if (documentItem.classList.contains("favorited")) {
+            heartIcon.classList.remove("fa-regular");
+            heartIcon.classList.add("fa-solid");
+            heartIcon.style.color = "red";
+
+            listOfDocuments.prepend(documentItem);
+        } else {
+            heartIcon.classList.remove("fa-solid");
+            heartIcon.classList.add("fa-regular");
+            heartIcon.style.color = "";
+        }
+    }
+
+    // Manages the rename function for the files (Whie keeping the file extention)
+    function enableDocumentRename(documentItem) {
+        const nameSpan = documentItem.querySelector(".DocumentName");
+        const fullName = nameSpan.textContent;
+
+        const lastDot = fullName.lastIndexOf(".");
+        const nameOnly = fullName.substring(0, lastDot);
+        const extension = fullName.substring(lastDot);
+
+        const input =document.createElement("input");
+        input.type = "text";
+        input.value = nameOnly;
+        input.className = "DocumentRenameInput";
+
+        nameSpan.replaceWith(input);
+        input.focus();
+        input.select();
+
+        function saveRename() {
+            const newName = input.value.trim() || nameOnly;
+            const span = document.createElement("span");
+            span.className = "DocumentName";
+            span.textContent = newName + extension;
+
+            documentItem.dataset.fileName = newName + extension;
+
+            input.replaceWith(span);
+        }
+
+        input.addEventListener("blur", saveRename);
+        input.addEventListener("keydown", e => {
+            if (e.key === "Enter") input.blur();
+        });
+    }
+
+    // This section will handle the events when a user selects a function (Download, delete etc)
+
+    listOfDocuments.addEventListener("click", function (e){
+
+        const documentItem = e.target.closest(".DocumentItem");
+        if (!documentItem) return;
+
+        // Fav/Heart Button
+        if (e.target.closest(".FavIcon")) {
+            toggleDocumentFavorite(documentItem);
+        }
+
+        // Kebab options menu
+        if (e.target.closest(".KebabIcon")) {
+            const menu = documentItem.querySelector(".DocumentMenu");
+
+            document.querySelectorAll(".DocumentMenu").forEach(m => {
+                if (m !== menu) m.classList.add("hidden");
+            });
+
+            document.querySelectorAll(".DocumentItem").forEach(item => {
+                item.classList.remove("menu-open");
+            });
+
+            const isOpening = menu.classList.contains("hidden");
+
+            menu.classList.toggle("hidden");
+
+            if (isOpening) {
+                documentItem.classList.add("menu-open")
+            }
+
+            return;
+        }
+
+        
+        // --------- Kebab Menu Buttons -------
+
+        // Rename
+        if (e.target.classList.contains("rename")) {
+            enableDocumentRename(documentItem);
+        }
+        // Fav from menu
+        if (e.target.classList.contains("favorite")) {
+            toggleDocumentFavorite(documentItem);
+        }
+        // Delete from menu
+        if (e.target.classList.contains("delete")) {
+            showConfirmModal (
+                "Are you sure you want to delete this document?",
+                () => {
+                    documentItem.remove();
+                    checkEmpty();
+                }
+            );
+        }
+
+
+
+        // -------- Displayed Buttons ------
+
+        // Preview Button
+        if (e.target.closest(".PreviewButton")){
+            const fileName = documentItem.dataset.fileName;
+            // Temp alert
+            alert(`You are previwing ${fileName} in spirt, not in reality`);
+        }
+
+        // Download button - NOT FULLY IMPLMENTED NEED HELP HERE
+        if (e.target.closest(".DownloadButton")){
+            const fileName = documentItem.dataset.fileName;
+            // Temp alert
+            alert(`You are downloading ${fileName} in spirt, not in reality`);
+        }
+
+        // Delete button 
+        if (e.target.closest(".DeleteButton")){
+            showConfirmModal("Are you sure you want to delete this document?", 
+                () => {
+                    documentItem.remove();
+                    checkEmpty();
+                }
+            );
+        }
+
+    });
+
+    // Closes the kebab menu whenever the user clicks off of it
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest(".KebabIcon") && !e.target.closest(".DocumentMenu")) {
+                document.querySelectorAll(".DocumentMenu").forEach(menu => {
+                    menu.classList.add("hidden");
+                });
+
+                document.querySelectorAll(".DocumentItem").forEach(item => {
+                    item.classList.remove("menu-open");
+                });
+            }
+        });
+
+    // --------- This section will handle uploads --------
+
+    // ########## FILE UPLOADS #########
+
+    // Limits the allowed file extentions that can be uploaded
+    const allowedExtensions = [
+        "pdf", "doc", "docx", "txt",
+        "ppt", "pptx",
+        "xls", "xlsx",
+        "eml",
+        "png", "jpg", "jpeg"
+    ];
+
+    // Upload button is clicked with files selected
+    uploadBtn.addEventListener("click", function(){
+
+        const files = inputAFile.files;
+
+        // If no files are selected, give an alert popup informing the user
+        if (files.length === 0) {
+            alert("No files selected, please select one or more files to upload.");
+            return;
+        }
+
+        // Local varible, to stop duplicate uploads
+        let uploadedAtLeastOne = false;
+
+        // Makes the number of selected files display as a count 
+        for (let i = 0; i < files.length; i++) {
+            
+            // Ensures the filename varible HAS the selected files name
+            const fileName = files[i].name;
+            // checks the extention text AFTER the dot
+            const extension = fileName.split(".").pop().toLowerCase();
+
+            // If the file extention is NOT in allowed extentions
+            if(!allowedExtensions.includes(extension)) {
+                alert(`File type .${extension} is not allowed. Please select an appropreate file type.`);
+               // Skip that file from being uploaded
+                continue;
+            }
+
+            // Adds the file
+            addDocument(fileName);
+            uploadedAtLeastOne = true;
+        }
+
+        // If everything works, new file is uploaded and user informed
+        if (uploadedAtLeastOne) {
+            alert("Files Successfully uploaded!");
+        }
+        
+        // Reset file input
+        inputAFile.value = "";
+
+        // Manually resets the file count text
+        fileCountDisplay.textContent = "No files selected";
+
+    });
+
+    // ----------------- Modal JS (Deletion stuff) --------------
+    const modal = document.getElementById("confirmModal");
+    const modalConfirm = document.getElementById("modalConfirm");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalMessage = document.getElementById("modalMessage");
+
+    let itemToDelete = null;
+
+    function showConfirmModal(message, callback) {
+        modalMessage.textContent = message;
+        modal.classList.remove("hidden");
+
+        itemToDelete = callback;
+    }
+
+    modalCancel.addEventListener("click", function() {
+        modal.classList.add("hidden");
+        itemToDelete = null;
+    });
+
+    modalConfirm.addEventListener("click", function() {
+        if (itemToDelete) itemToDelete();
+        modal.classList.add("hidden");
+        itemToDelete = null;
+    });
+
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+            modal.classList.add("hidden");
+            itemToDelete = null;
+        }
+    });
+
+
+
+    // Test Add folders 
+    // ["Projects", "Invoices", "Reports", "Test1", "tEST2"].forEach(name => {
+    //     folderList.appendChild(createFolder(name));
+    // });
+
+    // Test add files
+    function addTestDocuments() {
+        const testFiles = [
+            "Report.pdf", "Budget.xlsx", "Presentation.pptx",
+            "Notes.docx", "DesignMockup.pdf", "Invoice.xlsx",
+            "Summary.docx", "DataAnalysis.xlsx", "Slides.pptx",
+            "Contract.pdf", "MeetingMinutes.docx",
+            "ProjectPlan.pdf", "FinancialReport.xlsx",
+            "MarketingDeck.pptx", "ResearchPaper.pdf", "UserGuide.docx", "SalesData.xlsx", "Strategy.pptx",
+            "Roadmap.pdf", "PerformanceReview.docx", "ExpenseReport.xlsx", "TeamPresentation.pptx",
+            "ProductSpecs.pdf", "ClientProposal.docx", "AnnualReport.xlsx", "CompanyOverview.pptx",
+        ];
+
+        testFiles.forEach(file => addDocument(file));
+    }
+
+    // Uncomment this line to stress test scrolling
+    addTestDocuments();
+    // addDocument("Test.pdf");
+
+    // Comment this out when checking the add test documents bit above
+    // checkEmpty();
+
+});
