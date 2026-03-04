@@ -1,0 +1,16 @@
+.headers {
+    font-family: sans-serif;
+    color: white;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+body {
+    
+    background-color: black;
+    text-align: center;
+}
