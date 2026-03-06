@@ -1,0 +1,261 @@
+/* ===== BASE PAGE ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#a9bdd7;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px;
+  position: relative;
+}
+
+.title{
+  font-size:48px;
+  margin:0;
+}
+
+.backBtn{
+  background:#9fd3c7;
+  border:2px solid #333;
+  padding:10px 20px;
+  border-radius:50px;
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+}
+
+.navBox{
+  background:#9fd3c7;
+  border:2px solid #333;
+  padding:12px 18px;
+  border-radius:10px;
+}
+
+.navBox a{
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+  margin:0 10px;
+}
+
+.navBox a:hover{
+  text-decoration:underline;
+}
+
+/* ===== MAIN AREA ===== */
+.wrap{
+  max-width:900px;
+  margin:40px auto;
+}
+
+.accountBox{
+  background:#9fd3c7;
+  border:2px solid #333;
+  border-radius:12px;
+  padding:40px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.label{
+  background:#e6e6e6;
+  padding:10px 15px;
+  border-radius:6px;
+  width:120px;
+  text-align:center;
+  margin-right:20px;
+  border:1px solid #aaa;
+}
+
+input, select{
+  flex:1;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #777;
+}
+
+/* ===== MAIN MENU (matches mockup) ===== */
+.mainTitle{
+  margin:0;
+  font-size:64px;
+  font-weight:800;
+  position:absolute;
+  top:25px;
+  right:70px;
+}
+
+.backWrap{
+  position:absolute;
+  top:25px;
+  left:25px;
+}
+
+.menuPanel{
+  width:85%;
+  margin:140px 0 0 60px;
+  background:#9fd3c7;
+  border:2px solid #333;
+  border-radius:12px;
+  padding:40px;
+  min-height:250px;
+}
+
+.menuButtons{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  width:260px;
+}
+
+.menuBtn{
+  display:inline-block;
+  background:#9fd3c7;
+  border:2px solid #333;
+  padding:12px 22px;
+  border-radius:50px;
+  text-decoration:none;
+  color:black;
+  font-weight:bold;
+  width:fit-content;
+}
+
+.menuBtn:hover{
+  filter:brightness(0.96);
+}
+
+/* ===== SETTINGS CONTROLS ===== */
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.controls button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:2px solid #333;
+  background:#e6e6e6;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.controls button:hover{
+  filter:brightness(0.95);
+}
+
+.toggleWrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.toggleText{
+  font-weight:bold;
+}
+
+/* ===== TEXT SIZE MODES ===== */
+.text-small { font-size: 14px; }
+.text-medium { font-size: 16px; }
+.text-large { font-size: 18px; }
+
+/* ===== COLOURBLIND / HIGH CONTRAST MODE ===== */
+.colourblind{
+  background:#ffffff !important;
+}
+
+.colourblind .accountBox,
+.colourblind .navBox,
+.colourblind .backBtn,
+.colourblind .menuPanel,
+.colourblind .menuBtn{
+  background:#ffffff !important;
+  border-color:#000 !important;
+}
+
+.colourblind .label{
+  background:#000 !important;
+  color:#fff !important;
+  border-color:#000 !important;
+}
+
+.colourblind input,
+.colourblind select,
+.colourblind button{
+  border-color:#000 !important;
+}
+
+/* ===== OPTIONAL SIMPLIFIED LAYOUT ===== */
+.simple-layout .wrap{
+  max-width:700px;
+}
+
+/* ===== LANGUAGE PICKER (flags + search + scroll) ===== */
+.langPicker{
+  position: relative;
+  flex: 1;
+}
+
+.langBtn{
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #333;
+  background: #e6e6e6;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.langDropdown{
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 999;
+}
+
+.hidden{ display:none; }
+
+.langSearch{
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #777;
+  margin-bottom: 10px;
+}
+
+.langList{
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+.langItem{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.langItem:hover{
+  background: #f0f0f0;
+}
+
+.langFlag{
+  font-size: 18px;
+  width: 24px;
+}
