@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="backBtn" id="backBtn" href="main.html">Back</a>
+
+  <h1 class="title" id="titleSettings">Settings</h1>
+
+  <div class="navBox">
+    <a id="navAccount" href="account.html">Account</a>
+    <a id="navSettings" href="settings.html">Settings</a>
+    <a id="navMain" href="main.html">Main Menu</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="accountBox">
+
+    <div class="row">
+      <span class="label" id="labelTextSize">Text Size</span>
+      <div class="controls">
+        <button type="button" id="smallText"><span id="btnSmall">Small</span></button>
+        <button type="button" id="mediumText"><span id="btnMedium">Medium</span></button>
+        <button type="button" id="largeText"><span id="btnLarge">Large</span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="label" id="labelLanguage">Language</span>
+
+      <div class="langPicker">
+        <button type="button" id="langBtn" class="langBtn">
+          🌍 <span id="langBtnText">English</span>
+        </button>
+
+        <div id="langDropdown" class="langDropdown hidden">
+          <input id="langSearch" class="langSearch" type="text" placeholder="Search language..." />
+          <div id="langList" class="langList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="label" id="labelColourMode">Colour Mode</span>
+      <label class="toggleWrap">
+        <input type="checkbox" id="colourblindToggle" />
+        <span class="toggleText" id="txtColourblind">Colourblind Mode</span>
+      </label>
+    </div>
+
+    <div class="row">
+      <span class="label" id="labelLayout">Layout</span>
+      <label class="toggleWrap">
+        <input type="checkbox" id="simpleLayoutToggle" />
+        <span class="toggleText" id="txtSimpleLayout">Simplified Layout</span>
+      </label>
+    </div>
+
+  </div>
+</main>
+
+<script src="applySettings.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
