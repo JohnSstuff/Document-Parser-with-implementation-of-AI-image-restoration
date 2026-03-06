@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <a class="backBtn" id="backBtn" href="main.html">Back</a>
+
+  <h1 class="title" id="titleAccount">Account</h1>
+
+  <div class="navBox">
+    <a id="navAccount" href="account.html">Account</a>
+    <a id="navSettings" href="settings.html">Settings</a>
+    <a id="navMain" href="main.html">Main Menu</a>
+  </div>
+
+</header>
+
+<main class="wrap">
+  <div class="accountBox">
+
+    <div class="row">
+      <span class="label" id="lblEmail">Email</span>
+      <input type="text" placeholder="Enter email">
+    </div>
+
+    <div class="row">
+      <span class="label" id="lblAddress">Address</span>
+      <input type="text" placeholder="Enter address">
+    </div>
+
+    <div class="row">
+      <span class="label" id="lblPhone">Phone</span>
+      <input id="phone" type="text" placeholder="Enter phone number"
+             pattern="[0-9]*" inputmode="numeric" maxlength="11">
+    </div>
+
+    <div class="row">
+      <span class="label" id="lblPassword">Password</span>
+      <input type="password" placeholder="Change password">
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Phone numbers only
+  const phone = document.getElementById("phone");
+  if(phone){
+    phone.addEventListener("input", function(){
+      this.value = this.value.replace(/[^0-9]/g,"");
+    });
+  }
+</script>
+
+<script src="applySettings.js"></script>
+</body>
+</html>
