@@ -1,16 +1,24 @@
-<!DOCTYPE html>"
-<hmtl>
+<!DOCTYPE html>
+<html>
     <head>
-        <title>EZParse login</title>
-        <meta charset = "UTF-8">
+        <title>DocuParse login</title>
+        <meta charset="UTF-8">
         <!-- importing the stylesheet for this webpage so it looks nice-->
-        <link rel = "stylesheet" href = "LogInStyle.css">
+        <link rel="stylesheet" href="CSS/LogInStyle.css">
+        <script src="JS/logInManager.js" defer></script>
     </head>
     <body>
-        <h1 class="headers"> We're so fucking cooked bro its not even funny </h1>
-        <!-- Putting this here for now to have a base for the webpage-->
-        <h2 class="headers"> Anyways heres a login page </h2>
-        <!-- reminder to bind stuff and make it work using JS-->
-        <p> insert buttons and text boxes here using javascript </p>
+
+        <h1 class="headers">Welcome to DocuParse</h1>
+        <!--User directions-->
+        <h2 class="headers">Sign In</h2>
+
+        <label for="username" class="labels">Username</label>
+        <input type="text" id="username" name="usernameBox"><br><br>
+
+        <label for="password" class="labels">Password</label>
+        <input type="password" id="password" name="passwordBox"></input><br><br>
+
+        <button class="logInButton" id="logInButton">LogIn</button>
     </body>
 </html>
