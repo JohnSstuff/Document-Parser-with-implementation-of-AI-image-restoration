@@ -42,6 +42,13 @@ chosenFiles.addEventListener("change", function() {
 
 
 
+// JS for handling ai assistant bubble and dropdown menu options
+
+
+
+
+
+
 
 
 // Hanldes the documents section of the page - Includes: Files, Folders and popup modals
@@ -402,6 +409,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Double click option to rename a file
+    listOfDocuments.addEventListener("dblclick", function (e) {
+        const nameElement = e.target.closest(".DocumentItem");
+        if (!nameElement) return;
+
+        const documentItem = nameElement.closest(".DocumentItem");
+        if (!documentItem) return;
+
+        enableDocumentRename(documentItem);
+
+    });
     // This section will handle the events when a user selects a function (Download, delete etc)
 
     listOfDocuments.addEventListener("click", function (e){
@@ -594,6 +612,71 @@ document.addEventListener("DOMContentLoaded", function () {
             itemToDelete = null;
         }
     });
+
+
+    //------------------ END OF FILE SECTION ----------------
+
+
+    // -----------------AI Assistant section -------------------
+
+    // Listens for the aiAssistant button to be clicked
+    const aiAssistant = document.getElementById("aiAssistant");
+
+    // Grab all elements
+    if(aiAssistant) {
+        const aibutton = aiAssistant.querySelector(".AIAssistanceBtn");
+        const aiContent = aiAssistant.querySelector(".ai-content");
+        const answerBox = aiAssistant.querySelector(".answer-box");
+        const questions = aiAssistant.querySelectorAll(".question");
+
+        // Open the help menu
+        aibutton.addEventListener("click", function(e) {
+            e.stopPropagation();
+            aiContent.classList.toggle("open");
+        });
+
+        // The custom answers for each question in the help menu
+        const answers = {
+            upload: "Click the 'Choose Files' button and select the files you wish to upload, then click the 'upload' button",
+
+            favorite: "To favorite a folder, either click the folder icon or select 'favorite' in the dropdown menu. For Files click the heart button, or select the 'favorite' option from the dropdown menu",
+
+            delete: "For folders, click the kebab menu and select delete. For files, either click the trash can icon or select 'delete' from the dropdown menu. You will be asked to confirm this action to prevent accidental deletions.",
+
+            rename: "To rename a folder or file, either double click the name or open the kebab menu and select 'rename' from the context menu."
+
+            // Ass more questions are asked add more data-answer s here!
+        };
+
+        //Event handler for the questions in the help menu
+        questions.forEach(q => {
+            q.addEventListener("click", function(e) {
+                e.stopPropagation();
+
+                const key = q.dataset.answer;
+
+                answerBox.textContent = answers[key] || "Sorry, I don't have an answer for that question yet.";
+
+            });
+        });
+
+        // To close the menu when clicking outside it
+        document.addEventListener("click", function(e) {
+
+            if (!aiAssistant.contains(e.target)) {
+                aiContent.classList.remove("open");
+            }
+        });
+
+    }
+
+    // ------------------ END OF AI Assistant section -------------------
+
+
+
+
+
+
 
 
 

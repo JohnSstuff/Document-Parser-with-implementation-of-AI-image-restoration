@@ -19,17 +19,12 @@
         
         <!-- This section will contain the header bar -->
         <section class="HeaderBar">
-
-            <!-- Home Page Btn for header -->
-            <div class="homepageBtn">
-                <!-- Check HREF when home pages are uploaded -->
-                <a class="BackButton" href="#HomePage" title="Return to the Homepage.">Back</a> 
-            </div>
-
-
-            <div class="PageTitle">
-                <!-- Page Header -->
-                <h1 class="HeaderTitle"> Your Saved Documents </h1>
+            <div class="LeftHeader">
+                <!-- logo that acts as a home page button -->
+                <div class="Logo">
+                    <!-- Logo for the page -->
+                    <img src="../Main_Page/Document Parser Logo.jpeg" alt="Logo for the page" title="This is the logo for the page">
+                </div>
             </div>
 
 
@@ -172,7 +167,7 @@
             <div class="CentralFooter">
                 <div class="Logo">
                     <!-- Logo for the page -->
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/960px-Smiley.svg.png" alt="Logo for the page" title="This is the logo for the page">
+                    <img src="../Main_Page/Document Parser Logo.jpeg" alt="Logo for the page" title="This is the logo for the page">
                 </div>
 
                 <!-- Temp Copyright text -->
@@ -180,9 +175,22 @@
             </div>
 
             <!-- Div class for the right side of the footer -->
-            <div class="RightFooter">
+            <div class="RightFooter" id="aiAssistant">
                 <!-- AI Asistant button -->
-                <a class="AIAssitanceBtn" href="#HomePage" title="Open the AI Assistant to answer any questions you have about the webpage.">AI Assistant</a>
+                <button class="AIAssistanceBtn" title="Open the AI Assistant to answer any questions you have about the webpage.">Quick Help</button>
+
+                <!-- Div for displaying the Ai assitant content -->
+                <div class="ai-content">
+                    <h3>Help Center</h3>
+                    <ul>
+                        <li class="question" data-answer="upload">How do I upload a file to this webpage?</li>
+                        <li class="question" data-answer="favorite">How do I favorite a file or folder?</li>
+                        <li class="question" data-answer="delete">How do I delete a file or folder?</li>
+                        <li class="question" data-answer="rename">How do I rename a file or folder?</li>
+                        <!-- Add more questions here as things improve casey!!!! -->
+                    </ul>
+                    <div class="answer-box">Please choose an option...</div>
+                </div>
             </div>
 
         </section>
