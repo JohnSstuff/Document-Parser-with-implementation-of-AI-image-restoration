@@ -546,3 +546,97 @@ body.simple-layout .bottom-row {
         margin-left: 0;
     }
 }
+
+/* ===== TEXT SIZE MODES THAT ACTUALLY CHANGE THE PAGE ===== */
+
+body.text-small {
+    font-size: 14px;
+}
+
+body.text-medium {
+    font-size: 16px;
+}
+
+body.text-large {
+    font-size: 20px;
+}
+
+/* Main text elements */
+body.text-small h1,
+body.text-small h2,
+body.text-small h3,
+body.text-small p,
+body.text-small span,
+body.text-small a,
+body.text-small label,
+body.text-small input,
+body.text-small button,
+body.text-small .small-box,
+body.text-small .saved-box,
+body.text-small .parse-box,
+body.text-small .reviews,
+body.text-small .menuBtn,
+body.text-small .top-buttons button,
+body.text-small .label,
+body.text-small .toggleText {
+    font-size: 14px !important;
+}
+
+body.text-medium h1,
+body.text-medium h2,
+body.text-medium h3,
+body.text-medium p,
+body.text-medium span,
+body.text-medium a,
+body.text-medium label,
+body.text-medium input,
+body.text-medium button,
+body.text-medium .small-box,
+body.text-medium .saved-box,
+body.text-medium .parse-box,
+body.text-medium .reviews,
+body.text-medium .menuBtn,
+body.text-medium .top-buttons button,
+body.text-medium .label,
+body.text-medium .toggleText {
+    font-size: 16px !important;
+}
+
+body.text-large h1,
+body.text-large h2,
+body.text-large h3,
+body.text-large p,
+body.text-large span,
+body.text-large a,
+body.text-large label,
+body.text-large input,
+body.text-large button,
+body.text-large .small-box,
+body.text-large .saved-box,
+body.text-large .parse-box,
+body.text-large .reviews,
+body.text-large .menuBtn,
+body.text-large .top-buttons button,
+body.text-large .label,
+body.text-large .toggleText {
+    font-size: 20px !important;
+}
+
+/* Make titles scale more clearly */
+body.text-small .title,
+body.text-small .mainTitle,
+body.text-small .site-logo h1 {
+    font-size: 32px !important;
+}
+
+body.text-medium .title,
+body.text-medium .mainTitle,
+body.text-medium .site-logo h1 {
+    font-size: 42px !important;
+}
+
+body.text-large .title,
+body.text-large .mainTitle,
+body.text-large .site-logo h1 {
+    font-size: 52px !important;
+}
