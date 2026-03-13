@@ -6,23 +6,61 @@
   <title>Main Menu</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-<div class="backWrap">
-  <a class="backBtn" id="backBtn" href="login.html">Back</a>
-</div>
+  <div class="container">
 
-<h1 class="mainTitle" id="titleMain">Main Menu</h1>
+    <div class="header">
+      <div class="site-logo">
+        <h1 id="titleMain">Main Menu</h1>
+      </div>
 
-<div class="menuPanel">
-  <div class="menuButtons">
-    <a class="menuBtn" href="account.html"><span id="btnGoAccount">Go to Account</span></a>
-    <a class="menuBtn" href="settings.html"><span id="btnGoSettings">Go to Settings</span></a>
-    <a class="menuBtn" href="login.html"><span id="btnLogout">Logout</span></a>
+      <div class="top-buttons">
+        <button onclick="window.location.href='login.html'">
+          <span class="icon">⬅</span><span id="backBtn">Back</span>
+        </button>
+        <button onclick="window.location.href='account.html'">
+          <span class="icon">👤</span><span id="navAccount">Account</span>
+        </button>
+        <button onclick="window.location.href='settings.html'">
+          <span class="icon">⚙</span><span id="navSettings">Settings</span>
+        </button>
+        <button onclick="window.location.href='mainmenu.html'">
+          <span class="icon">🏠</span><span id="navMain">Main Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-section">
+
+        <div class="parse-box nav" onclick="window.location.href='account.html'">
+          <span class="icon">👤</span><span id="btnGoAccount">Go to Account</span>
+        </div>
+
+        <div class="bottom-row">
+          <div class="saved-box nav" onclick="window.location.href='settings.html'">
+            <span class="icon">⚙</span><span id="btnGoSettings">Go to Settings</span>
+          </div>
+
+          <div class="right-small-boxes">
+            <div class="small-box nav" onclick="window.location.href='login.html'">
+              <span class="icon">🚪</span><span id="btnLogout">Logout</span>
+            </div>
+
+            <div class="small-box">
+              <span class="icon">📄</span>Saved Documents
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <span class="icon">⭐</span>Welcome
+      </div>
+    </div>
   </div>
-</div>
 
-<script src="applySettings.js"></script>
+  <script src="applySettings.js"></script>
 </body>
 </html>
