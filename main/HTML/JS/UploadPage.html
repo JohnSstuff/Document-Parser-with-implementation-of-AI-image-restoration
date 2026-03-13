@@ -1,29 +1,34 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <link rel="stylesheet" href="../../Backend/UploadPageStyle.css">
     <title>Upload Page</title>
 </head>
-<body>
-    <button id="SettingsButton">Account, Settiings, Main Menu</button>
-    <button id="BackButton">Back</button>
-    <div id="InputDiv">
-        <h1>Your Input</h1>
-        <textarea name="paste text" id="TextPaste">Paste your text here</textarea>
-        <br>
-        <input id="SubmitButton" type="submit" value="submit">
-        <form action="">
-            <input type="file" id="BrowseButton" name="BrowseButton" accept="image/png, image/jpeg, image/jpg">
-            <input type="submit" id="UploadButton">
-        </form>
-        <br>
-        <button id="ManageDocumentsButton">Manage Documents</button>
-    </div>
 
-    <div id="ResultsDiv">
-        <h1>Parser Results</h1>
-        <textarea name="Result" id="Result">Result</textarea>
+<body>
+    <div id="container">
+        <header id="header">
+            <button id="SettingsButton">Account, Settiings, Main Menu</button>
+            <button id="BackButton">Back</button>
+        </header>
+        <div id="InputDiv">
+            <h1>Your Input</h1>
+            <textarea name="paste text" id="TextPaste">Paste your text here</textarea>
+            <br>
+            <form action="">
+                <input type="file" id="BrowseButton" name="BrowseButton" accept="image/png, image/jpeg, image/jpg">
+                <input type="submit" id="UploadButton">
+            </form>
+            <button id="ManageDocumentsButton">Manage Documents</button>
+        </div>
+
+        <div id="ResultsDiv">
+            <h1>Parser Results</h1>
+            <textarea name="Result" id="Result">Result</textarea>
+            <button id="TextToSpeach">Text to speach</button>
+        </div>
     </div>
-    <button id="TextToSpeach">Text to speach</button>
 </body>
-</html> 
+
+</html>
