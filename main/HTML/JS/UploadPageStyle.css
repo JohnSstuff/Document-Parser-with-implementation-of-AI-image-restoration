@@ -92,6 +92,7 @@ input {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     border: 1px solid #eee;
     overflow: hidden;
+    cursor: pointer;
 }
 
 #ManageDocumentsButton {
@@ -104,6 +105,7 @@ input {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     border: 1px solid #eee;
     overflow: hidden;
+    cursor: pointer;
 }
 
 #ResultsDiv {
@@ -135,9 +137,11 @@ input {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     border: 1px solid #eee;
     overflow: hidden;
+    cursor: pointer;
 }
 
 #BrowseButton {
     width: 85px;
     background-color: #ddc113;
+    cursor: pointer;
 }
