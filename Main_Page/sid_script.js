@@ -55,3 +55,32 @@ if(aiBubble){
     });
 }
 });
+
+document.addEventListener("DOMContentLoaded",  function(){
+    const toSettings = document.getElementById("settingsButton");
+    const toMain = document.getElementById("mainMenuButton");
+    const toAccounts = document.getElementById("accountButton");
+    const toParseDocument = document.getElementById("ParseButton")
+    const toSavedDocs = document.getElementById("savedDocsButton")
+
+    toSettings.addEventListener("click", function(){
+        window.location.href = "settings.html"
+    });
+
+    toMain.addEventListener("click", function(){
+        window.location.href = "sid_html.html"
+    });
+
+    
+    toAccounts.addEventListener("click", function(){
+        window.location.href = "account.html"
+    });
+
+    toParseDocument.addEventListener("click", function(){
+        window.location.href = "UploadPage.html"
+    })
+
+    toSavedDocs.addEventListener("click", function(){
+        window.location.href = "savedDocuementsPage.html"
+    })
+});
