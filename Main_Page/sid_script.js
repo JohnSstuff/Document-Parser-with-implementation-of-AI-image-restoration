@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded",  function(){
     });
 
     toParseDocument.addEventListener("click", function(){
-        window.location.href = "UploadPage.html"
+        window.location.href = "../main/HTML/JS/UploadPage.html"
     })
 
     toSavedDocs.addEventListener("click", function(){
