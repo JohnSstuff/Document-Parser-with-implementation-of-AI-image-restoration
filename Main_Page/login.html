@@ -1,45 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="style.css" />
+
 </head>
 
 <body>
 
-<header class="topbar">
-  <a class="backBtn" id="backBtn" href="login.html">Back</a>
-  <h1 class="title" id="titleLogin">Login</h1>
+<div class="container">
 
-  <div class="navBox">
-    <a id="navAccount" href="account.html">Account</a>
-    <a id="navSettings" href="settings.html">Settings</a>
-    <a id="navMain" href="main.html">Main Menu</a>
-  </div>
-</header>
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Login</h1>
 
-<main class="wrap">
-  <div class="accountBox">
-
-    <div class="row">
-      <span class="label">Username</span>
-      <input type="text" placeholder="Enter username">
+        <div class="top-buttons">
+            <button onclick="location.href='account.html'">Account</button>
+            <button onclick="location.href='settings.html'">Settings</button>
+            <button onclick="location.href='mainmenu.html'">Main Menu</button>
+        </div>
     </div>
 
-    <div class="row">
-      <span class="label">Password</span>
-      <input type="password" placeholder="Enter password">
+
+    <!-- LOGIN BOX -->
+    <div class="parse-box">
+
+        <div style="display:flex; flex-direction:column; gap:15px; width:300px;">
+
+            <input type="text" placeholder="Enter username"
+            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+
+            <input type="password" placeholder="Enter password"
+            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+
+            <button style="
+                padding:12px;
+                border:none;
+                background:#ffffff;
+                color:#ddc113;
+                font-weight:bold;
+                border-radius:8px;
+                cursor:pointer;
+            ">
+                Login
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="row">
-      <a class="backBtn" href="main.html">Login</a>
-    </div>
+</div>
 
-  </div>
-</main>
-
-<script src="applySettings.js"></script>
 </body>
 </html>
