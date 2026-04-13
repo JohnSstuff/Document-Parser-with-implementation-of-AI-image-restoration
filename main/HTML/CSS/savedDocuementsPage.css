@@ -241,7 +241,7 @@ body {
     color: black;
     border-radius: 6px;
     cursor: pointer;
-    font-weight: 500;
+    font-weight: 700;
     transition: all 0.25s ease;
     border: 2px solid #000;
 }
@@ -361,7 +361,7 @@ body {
     border: 2px solid black;
     background-color: #f1e4b3;
     color: #000;
-    font-weight: 500;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -483,7 +483,7 @@ body {
     border: 2px solid black;
     background-color: #e57373;
     color: black;
-    font-weight: 500;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     justify-content: center;
@@ -544,16 +544,22 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     transition: all 0.25s ease;
 
-    z-index: 1;
+    z-index: auto;
 }
 /* To help the document item menu to not be hidden behind other files */
 .DocumentItem.menu-open {
-    z-index: 1000;
+    z-index: 9999;
 }
 /* Makes the document item box lift when hovered over */
 .DocumentItem:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
+    z-index: 1;
+}
+/* Sets tje style for a selected file */
+.DocumentItem.selected {
+    background-color: #e0e0e0;
+    border: 1px solid #999;
 }
 /* Sets the size of the document icon */
 .DocumentIcon {
@@ -647,7 +653,6 @@ body {
 }
 /* Styles for the document kebab menu */
 .DocumentMenu {
-    position: absolute;
     top: 40px;
     right: 10px;
     background: white;
@@ -656,9 +661,24 @@ body {
     display: flex;
     flex-direction: column;
     font-size: 14px;
-    z-index: 20;
+    z-index: 9999;
     overflow: hidden;
+    position: absolute;
+    max-width: 100px;
+    max-height: 140px;
+    z-index: 10000;
+    overflow-y: auto;
+    
 }
+/* Sets the style for the document menu scrollbar */
+.DocumentMenu::-webkit-scrollbar {
+    width: 6px;
+}
+.DocumentMenu::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 6px;
+}
+
 /* Sets the style for the document options */
 .DocOption {
     padding: 8px 12px;

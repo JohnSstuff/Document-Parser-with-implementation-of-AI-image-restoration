@@ -1,23 +1,5 @@
 
-// JS that handles the dropdown menu for the filter button
-document.addEventListener("DOMContentLoaded", function() {
-
-    const filterBtn = document.getElementById("FilterButton");
-    const filterDropdown = document.querySelector(".FilterDropdown");
-
-    filterBtn.addEventListener("click", function(event) {
-        event.stopPropagation(); 
-        filterDropdown.classList.toggle("show");
-    });
-
-    document.addEventListener("click", function(event) {
-        if (!filterDropdown.contains(event.target) && !filterBtn.contains(event.target)) {
-            filterDropdown.classList.remove("show");
-        }   
-    });
-});
-
-// JS that dispays a count of the number of seletced files next to the upload button
+// JS that displays a count of the number of selected files next to the upload button
 const chosenFiles = document.getElementById("SelectFileSavedDocPage");
 const fileCountDisplay = document.getElementById("fileNameDisplay");
 
@@ -38,26 +20,29 @@ chosenFiles.addEventListener("change", function() {
 });
 
 
-
-
-
-
-// JS for handling ai assistant bubble and dropdown menu options
-
-
-
-
-
-
-
-
-// Hanldes the documents section of the page - Includes: Files, Folders and popup modals
+// Handles the documents section of the page - Includes: Files, Folders and popup modals
 document.addEventListener("DOMContentLoaded", function () {
 
     const listOfDocuments = document.querySelector(".DocumentList");
     const uploadBtn = document.getElementById("UploadButtonSavedDocPage");
     const inputAFile = document.getElementById("SelectFileSavedDocPage");
     const folderList = document.querySelector(".FolderList");
+    const filterBtn = document.getElementById("FilterButton");
+    const filterDropdown = document.querySelector(".FilterDropdown");
+
+    let openMenu = null; // Global variable to track the currently open menu
+
+    // JS that handles the dropdown menu for the filter button
+    filterBtn.addEventListener("click", function(event) {
+        event.stopPropagation(); 
+        filterDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!filterDropdown.contains(event.target) && !filterBtn.contains(event.target)) {
+            filterDropdown.classList.remove("show");
+        }   
+    });
 
     // ---------------Folders Section --------------------
 
@@ -71,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
         folder.innerHTML = `
             <div class="FolderInfo">
                 <i class="fa-solid fa-folder FolderIcon"></i>
-                <span class="FolderName">${folderName}</span>
+                <span class="FolderName" title="${folderName}">${formatFileName(folderName)}</span>
             </div>
             <button class="FolderKebab" title="Folder Options">
                 <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -100,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Makes the rename folder button change the name
     function enableFolderRename(nameElement){
-        const currentName = nameElement.textContent;
+        const currentName = nameElement.title || nameElement.textContent;
 
             const input = document.createElement("input");
             input.type = "text";
@@ -115,7 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 const newName = input.value.trim() || currentName;
                 const span = document.createElement("span");
                 span.className = "FolderName";
-                span.textContent = newName;
+                span.textContent = formatFileName(newName);
+                span.title = newName;
                 input.replaceWith(span);
             }
 
@@ -189,10 +175,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Togges the menu open
         if (e.target.closest(".FolderKebab")) {
-            document.querySelectorAll(".FolderMenu").forEach(m => {
-                if (m !== menu) m.classList.add("hidden");
-            });
-            menu.classList.toggle("hidden");
+            e.stopPropagation();
+
+            const rect = folderItem.querySelector(".FolderKebab").getBoundingClientRect();
+
+            // Close other menus that are open
+            if (openMenu && openMenu !== menu) {
+                openMenu.classList.add("hidden");
+            }
+
+            //Toggle curret menu
+            menu.classList.remove("hidden");
+            openMenu = menu.classList.contains("hidden") ? null : menu;
+
             return;
         }
 
@@ -204,7 +199,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             menu.classList.add("hidden");
         }
-        // Delete optipn (Connects to the modal function)
+        // Delete option (Connects to the modal function)
         if (e.target.classList.contains("delete")) {
             showConfirmModal("Are you sure you want to delete this folder?",
             () => folderItem.remove()
@@ -222,23 +217,31 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // Adds a right click option to open the menu for folders
+    folderList.addEventListener("contextmenu", function (e) {
+        const folderItem = e.target.closest(".FolderItem");
+        if (!folderItem) return;
 
-    // To hide the options menu when the user clicks out of it
-    document.addEventListener("click", function (e) {
-        const isClickInsideFolderMenu = e.target.closest(".FolderMenu");
-        const isClickOnKebab = e.target.closest(".FolderKebab");
+        e.preventDefault();
 
-        if(!isClickInsideFolderMenu && !isClickOnKebab) {
-            document.querySelectorAll(".FolderMenu").forEach(menu => {
-                menu.classList.add("hidden");
-            });
+        const menu = folderItem.querySelector(".FolderMenu");
+
+        if (openMenu && openMenu !== menu) {
+            openMenu.classList.add("hidden");
         }
+        
+        menu.classList.remove("hidden");
+        openMenu = menu.classList.contains("hidden") ? null : menu;
     });
 
     // --------------- END OF FOLDER SECTION ----------------
 
 
     //------------------Files Section------------- 
+
+    // Global varibles to help with multi selection later
+    let selectedDocuments = new Set();
+    let lastSelected = null;
 
     // Assigns an icon based off the filetype
 
@@ -269,6 +272,31 @@ document.addEventListener("DOMContentLoaded", function () {
     return iconMap[extension] || "fa-file";
     }
 
+    // Sets the max length of the file names to 20 charecters
+
+    function formatFileName(name, maxLength = 25) {
+        if (name.length <= maxLength) return name;
+
+        const lastDot = name.lastIndexOf(".");
+
+        // If there is no dot, just cut off the name and add "..."
+        if (lastDot === -1) {
+            return name.substring(0, maxLength - 3) + "...";
+        }
+
+        const extension = name.substring(lastDot);
+        const nameOnly = name.substring(0, lastDot);
+
+        let allowedLength = maxLength - extension.length - 3;
+
+        // To stop the name from becoming too small
+        if (allowedLength < 5) {
+            allowedLength = 5;
+        }
+
+        return nameOnly.substring(0, allowedLength) + "..." + extension;
+    }
+
     // Handles the empty state display for the documents section
     function displayEmptyState() {
         const emptyDoc = document.createElement("div");
@@ -296,10 +324,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function createDocumentElement(fileName) {
 
+        
         const doc = document.createElement("div");
         doc.className = "DocumentItem";
+        doc.setAttribute("draggable", true);
 
-        //Reccomended by freind for future use when backend working
+
+        //Recommended by friend for future use when backend working
         // doc.dataset.filename = fileName
 
         // Sets the HTML for the file
@@ -327,7 +358,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 <i class="fa-solid ${getIcon(fileName)}"></i>
             </div>
             <div class="DocumentInfo">
-                <span class="DocumentName">${fileName}</span>
+                <span class="DocumentName" title="${fileName}">
+                    ${formatFileName(fileName)}
+                </span>
             </div>
             <div class="DocumentActions">
                 <button class="PreviewButton" title="Preview File">
@@ -377,7 +410,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Manages the rename function for the files (Whie keeping the file extention)
     function enableDocumentRename(documentItem) {
         const nameSpan = documentItem.querySelector(".DocumentName");
-        const fullName = nameSpan.textContent;
+        const fullName = documentItem.dataset.fileName;
 
         const lastDot = fullName.lastIndexOf(".");
         const nameOnly = fullName.substring(0, lastDot);
@@ -392,14 +425,21 @@ document.addEventListener("DOMContentLoaded", function () {
         input.focus();
         input.select();
 
+        // To save the new name 
         function saveRename() {
             const newName = input.value.trim() || nameOnly;
             const span = document.createElement("span");
             span.className = "DocumentName";
-            span.textContent = newName + extension;
 
-            documentItem.dataset.fileName = newName + extension;
+            const fullName = newName + extension;
 
+            // Saves the real name so it is not lost when the name is shortened
+            documentItem.dataset.fileName = fullName;
+
+            // Displays the formatted name
+            span.textContent = formatFileName(fullName);
+            span.title = fullName;
+            
             input.replaceWith(span);
         }
 
@@ -411,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Double click option to rename a file
     listOfDocuments.addEventListener("dblclick", function (e) {
-        const nameElement = e.target.closest(".DocumentItem");
+        const nameElement = e.target.closest(".DocumentName");
         if (!nameElement) return;
 
         const documentItem = nameElement.closest(".DocumentItem");
@@ -420,10 +460,40 @@ document.addEventListener("DOMContentLoaded", function () {
         enableDocumentRename(documentItem);
 
     });
+ 
+    // To make the files draggable
+    let draggedDocument = null;
+
+    listOfDocuments.addEventListener("dragstart", function (e) {
+        const documentItem = e.target.closest(".DocumentItem");
+        if (!documentItem) return;
+
+        draggedDocument = documentItem;
+        documentItem.classList.add("dragging");
+    });
+
+    listOfDocuments.addEventListener("dragend", function (e) {
+        const documentItem = e.target.closest(".DocumentItem");
+        if (documentItem) documentItem.classList.remove("dragging");
+    });
+
+    listOfDocuments.addEventListener("dragover", function (e) {
+        e.preventDefault();
+
+        const afterElement = getDragAfterElement(listOfDocuments, e.clientY);
+        if (afterElement == null) {
+            listOfDocuments.appendChild(draggedDocument);
+        } else {
+            listOfDocuments.insertBefore(draggedDocument, afterElement);
+        }
+    });
+
+
     // This section will handle the events when a user selects a function (Download, delete etc)
 
-    listOfDocuments.addEventListener("click", function (e){
+    listOfDocuments.addEventListener("click", function (e) {
 
+        // To make sure the click is on a document item, and not the empty state or something else
         const documentItem = e.target.closest(".DocumentItem");
         if (!documentItem) return;
 
@@ -434,27 +504,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Kebab options menu
         if (e.target.closest(".KebabIcon")) {
+            e.stopPropagation();
+
             const menu = documentItem.querySelector(".DocumentMenu");
 
-            document.querySelectorAll(".DocumentMenu").forEach(m => {
-                if (m !== menu) m.classList.add("hidden");
-            });
-
-            document.querySelectorAll(".DocumentItem").forEach(item => {
-                item.classList.remove("menu-open");
-            });
-
-            const isOpening = menu.classList.contains("hidden");
-
-            menu.classList.toggle("hidden");
-
-            if (isOpening) {
-                documentItem.classList.add("menu-open")
+            // Close other menus that are open
+            if (openMenu && openMenu !== menu) {
+                openMenu.classList.add("hidden");
+                document.querySelectorAll(".DocumentItem").forEach(i => i.classList.remove("menu-open"));
             }
+
+            documentItem.classList.add("menu-open");
+
+            // Show the current file's menu
+            menu.classList.remove("hidden");
+            openMenu = menu.classList.contains("hidden") ? null : menu;
 
             return;
         }
-
         
         // --------- Kebab Menu Buttons -------
 
@@ -505,20 +572,98 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         }
 
+        // Ignore clicks on interactive elements
+        if (
+            e.target.closest(".KebabIcon") ||
+            e.target.closest(".DocumentMenu") ||
+            e.target.closest(".FavIcon") ||
+            e.target.closest(".PreviewButton") ||
+            e.target.closest(".DownloadButton") ||
+            e.target.closest(".DeleteButton")
+        ) {
+            return;
+        }
+
+
+        // Select file logic
+        const items = [...listOfDocuments.querySelectorAll(".DocumentItem")];
+        const currentItem = e.target.closest(".DocumentItem");
+
+        // Shift click code
+        if (e.shiftKey && lastSelected) {
+            const start = items.indexOf(lastSelected);
+            const end = items.indexOf(currentItem);
+
+            const range = items.slice(Math.min(start, end), Math.max(start, end) + 1);
+
+            selectedDocuments.forEach(item => item.classList.remove("selected"));
+            selectedDocuments.clear();
+            
+            range.forEach(item => {
+                item.classList.add("selected");
+                selectedDocuments.add(item);
+            });
+        } else {
+            // Normal click code
+            selectedDocuments.forEach(item => item.classList.remove("selected"));
+            selectedDocuments.clear();
+            
+            currentItem.classList.add("selected");
+            selectedDocuments.add(currentItem);
+            lastSelected = currentItem;
+            }
     });
 
-    // Closes the kebab menu whenever the user clicks off of it
-        document.addEventListener("click", function (e) {
-            if (!e.target.closest(".KebabIcon") && !e.target.closest(".DocumentMenu")) {
-                document.querySelectorAll(".DocumentMenu").forEach(menu => {
-                    menu.classList.add("hidden");
-                });
 
-                document.querySelectorAll(".DocumentItem").forEach(item => {
-                    item.classList.remove("menu-open");
-                });
-            }
-        });
+    // This manages the menu opening when a user right clicks on the document
+    listOfDocuments.addEventListener("contextmenu", function (e) {
+
+        e.preventDefault(); // Makes it so the browser menu will not open
+        e.stopPropagation(); // To stop the event from also triggering the left click menu code above
+
+        const documentItem = e.target.closest(".DocumentItem");
+        if (!documentItem) return; 
+
+        const menu = documentItem.querySelector(".DocumentMenu");
+
+        // Close other menus that are open
+        if (openMenu && openMenu !== menu) {
+            openMenu.classList.add("hidden");
+        }
+
+        // To show the current files menu
+        menu.classList.remove("hidden");
+        openMenu = menu;
+
+    });
+
+
+    // To unselect the file
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".DocumentItem")) {
+            selectedDocuments.forEach(item => item.classList.remove("selected"));
+            selectedDocuments.clear();
+            lastSelected = null;
+        }
+    });
+
+    // To open and close the Kebab menu
+    document.addEventListener("click", function (e) {
+        if (!openMenu) return;
+
+        // If click inside the open menu dont do anything (Helps fix flickering)
+        if (openMenu.contains(e.target)) return;
+
+        // If clicking a button to open a menu dont do anything
+        if (
+            e.target.closest(".KebabIcon") ||
+            e.target.closest(".FolderKebab")
+        ) return;
+
+        // Otherwise close the menu
+        openMenu.classList.add("hidden");
+        openMenu = null;
+    });
 
     // --------- This section will handle uploads --------
 
@@ -661,7 +806,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         // To close the menu when clicking outside it
-        document.addEventListener("click", function(e) {
+        document.addEventListener("click", function (e) {
 
             if (!aiAssistant.contains(e.target)) {
                 aiContent.classList.remove("open");
@@ -709,3 +854,5 @@ document.addEventListener("DOMContentLoaded", function () {
     // checkEmpty();
 
 });
+
+
