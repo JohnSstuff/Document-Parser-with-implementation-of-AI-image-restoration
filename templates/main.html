@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Main Menu</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
 
@@ -16,16 +16,16 @@
       </div>
 
       <div class="top-buttons">
-        <button onclick="window.location.href='login.html'">
+        <button onclick="window.location.href='/login'">
           <span class="icon">⬅</span><span id="backBtn">Back</span>
         </button>
-        <button onclick="window.location.href='account.html'">
+        <button onclick="window.location.href='/accounts'">
           <span class="icon">👤</span><span id="navAccount">Account</span>
         </button>
-        <button onclick="window.location.href='settings.html'">
+        <button onclick="window.location.href='/settings'">
           <span class="icon">⚙</span><span id="navSettings">Settings</span>
         </button>
-        <button onclick="window.location.href='mainmenu.html'">
+        <button onclick="window.location.href='/mainmenu'">
           <span class="icon">🏠</span><span id="navMain">Main Menu</span>
         </button>
       </div>
@@ -34,17 +34,17 @@
     <div class="main-content">
       <div class="left-section">
 
-        <div class="parse-box nav" onclick="window.location.href='account.html'">
+        <div class="parse-box nav" onclick="window.location.href='/accounts'">
           <span class="icon">👤</span><span id="btnGoAccount">Go to Account</span>
         </div>
 
         <div class="bottom-row">
-          <div class="saved-box nav" onclick="window.location.href='settings.html'">
+          <div class="saved-box nav" onclick="window.location.href='/settings'">
             <span class="icon">⚙</span><span id="btnGoSettings">Go to Settings</span>
           </div>
 
           <div class="right-small-boxes">
-            <div class="small-box nav" onclick="window.location.href='login.html'">
+            <div class="small-box nav" onclick="window.location.href='/login'">
               <span class="icon">🚪</span><span id="btnLogout">Logout</span>
             </div>
 
@@ -61,6 +61,6 @@
     </div>
   </div>
 
-  <script src="applySettings.js"></script>
+  <script src="{{ url_for('static', filename='applySettings.js') }}"></script>
 </body>
 </html>

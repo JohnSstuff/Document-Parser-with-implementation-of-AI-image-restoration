@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Document Parser</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="sid_style.css">
+    <link rel="stylesheet" href="{{ url_for(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sid_style.css') }}">
 </head>
 <body>
 
@@ -17,10 +17,10 @@
                 </a>
             </h1>
             <div class="top-buttons">
-                <button class="nav" data-page="account.html" id="accountButton">
+                <button class="nav" data-page="/account" id="accountButton">
                     <i class="fa-solid fa-user icon"></i> Account
                 </button>
-                <button class="nav" data-page="settings.html" id="settingsButton">
+                <button class="nav" data-page="/settings" id="settingsButton">
                     <i class="fa-solid fa-gear icon"></i> Settings
                 </button>
                 <button class="nav" data-page="sid_html.html" id="mainMenuButton">
@@ -46,7 +46,7 @@
                     </div>
 
                     <div class="right-small-boxes">
-                        <div class="small-box nav" data-page="account.html" id="accountButton">
+                        <div class="small-box nav" data-page="/account" id="accountButton">
                             <i class="fa-solid fa-user icon"></i> Account
                         </div>
                         <div class="small-box nav" data-page="language.html">
@@ -82,7 +82,7 @@
 </div>
 
 
-    <script src="sid_script.js"></script>
+    <script src="{{ url_for('static', filename='sid_script.js') }}"></script>
     
 </body>
 </html>

@@ -4,14 +4,14 @@
     <head>
 
         <!-- Connects to css stylesheet -->
-        <link rel="stylesheet" href="CSS/savedDocuementsPage.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='savedDocuementsPage.css') }}">
         <!-- Connects to JavaScript file -->
-        <script src="JS/savedDocuementsPage.js" defer></script>
+        <script src="{{ url_for('static', filename='savedDocuementsPage.js') }}" defer></script>
         <title>Saved Documents</title>
 
 
         <!-- link for magnifying glass from "Font Awesome" -->
-         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+         <link rel="stylesheet" href="{{ url_for(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css) }}">
 
     </head>
 
@@ -33,22 +33,22 @@
                 
                 <!-- (Code from other webpages) Navigation buttons to other parts of the website -->
                 <div class="top-buttons">
-                    <a href="../../Main_Page/main.html">
+                    <a href="/main">
                         <button >
                             <span class="icon">⬅</span><span id="backBtn">Back</span>
                         </button>
                     </a>
-                    <a href="../../Account_Page/account.html">
+                    <a href="/account">
                         <button>
                             <span class="icon">👤</span><span id="navAccount">Account</span>
                         </button>
                     </a>
-                    <a href="../../Main_Page/settings.html">
+                    <a href="/settings">
                         <button>
                             <span class="icon">⚙</span><span id="navSettings">Settings</span>
                         </button>
                     </a>
-                    <a href="../../Main_Page/main.html">
+                    <a href="/main">
                         <button>
                             <span class="icon">🏠</span><span id="navMain">Main Menu</span>
                         </button>
@@ -187,7 +187,7 @@
                 <!-- Home Page Btn for  footer -->
                 <div class="homepageBtn">
                     <!-- Check HREF when home pages are uploaded -->
-                    <a class="BackButton" href="../../Main_Page/main.html" title="Return to the Homepage.">Back</a> 
+                    <a class="BackButton" href="/main" title="Return to the Homepage.">Back</a> 
                 </div>
             </div>
 

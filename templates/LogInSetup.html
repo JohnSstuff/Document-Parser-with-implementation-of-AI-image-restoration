@@ -4,8 +4,8 @@
         <title>DocuParse login</title>
         <meta charset="UTF-8">
         <!-- importing the stylesheet for this webpage so it looks nice-->
-        <link rel="stylesheet" href="CSS/LogInStyle.css">
-        <script src="JS/logInManager.js" defer></script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='LogInStyle.css') }}">
+        <script src="{{ url_for('static', filename='logInManager') }}" defer></script>
     </head>
     <body>
 
