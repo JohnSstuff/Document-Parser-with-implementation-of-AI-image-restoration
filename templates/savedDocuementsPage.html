@@ -11,7 +11,7 @@
 
 
         <!-- link for magnifying glass from "Font Awesome" -->
-         <link rel="stylesheet" href="{{ url_for(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css) }}">
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     </head>
 
@@ -33,26 +33,22 @@
                 
                 <!-- (Code from other webpages) Navigation buttons to other parts of the website -->
                 <div class="top-buttons">
-                    <a href="/main">
-                        <button >
+                    
+                        <button onclick="window.location.href='/mainmenu'">
                             <span class="icon">⬅</span><span id="backBtn">Back</span>
                         </button>
-                    </a>
-                    <a href="/account">
-                        <button>
+                    
+                        <button onclick="window.location.href='/accounts'">
                             <span class="icon">👤</span><span id="navAccount">Account</span>
                         </button>
-                    </a>
-                    <a href="/settings">
-                        <button>
+                    
+                        <button onclick="window.location.href='/settings'">
                             <span class="icon">⚙</span><span id="navSettings">Settings</span>
                         </button>
-                    </a>
-                    <a href="/main">
-                        <button>
+                    
+                        <button onclick="window.location.href='/mainmenu'">
                             <span class="icon">🏠</span><span id="navMain">Main Menu</span>
                         </button>
-                    </a>
                 </div>
 
             </div>
@@ -185,9 +181,9 @@
             <!-- Div class for the left side of the footer -->
             <div class="LeftFooter">
                 <!-- Home Page Btn for  footer -->
-                <div class="homepageBtn">
+                <div class="homepageBtn" onclick="window.location.href='/mainmenu'">
                     <!-- Check HREF when home pages are uploaded -->
-                    <a class="BackButton" href="/main" title="Return to the Homepage.">Back</a> 
+                    <a class="BackButton" title="Return to the Homepage.">Back</a> 
                 </div>
             </div>
 
