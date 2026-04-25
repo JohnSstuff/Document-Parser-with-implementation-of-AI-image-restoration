@@ -16,7 +16,7 @@ app = Flask(__name__)
 #This connection is mine(js2377) for the time being we're running this locally off of my machine
 #Basic setup so the Manager can connect and grab info from the database
 conn = conct.connect(
-    database = "DocuParseDB",
+    database = "B'docuparse'",
     host = "127.0.0.1",
     user = "root",
     password = "1234",
