@@ -580,9 +580,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-
-
-
         //  JOHN ADD CODE HERE !!!
 
 
