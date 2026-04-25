@@ -580,8 +580,47 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        //  JOHN ADD CODE HERE !!!
+        // John code from 583 ->620
+        // Created Alert boxes as dummy prompts right now, they'll be given more purpose later
+        // Preview will be used to look at the document that you are either going to parse/save
+        if (e.target.classList.contains("preview")){
+            if(openMenu){
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
 
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Preview",
+                message: `Preview for "${fileName}" will be available soon`,
+                /*
+                confirmText: "Delete",
+                showCancel: true
+                */
+
+                type: "info"
+            });
+        }
+
+        // Download alert
+        // Download is there so the user can look at the document that they're about to download and look at its file type
+        // This should update as the document is restored as well
+        if (e.target.classList.contains("download")){
+            if(openMenu){
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Download",
+                message: `Preview for "${fileName}" will be available soon`,
+
+                type: "info"
+            });
+        }
 
 
         // -------- Displayed Buttons ------

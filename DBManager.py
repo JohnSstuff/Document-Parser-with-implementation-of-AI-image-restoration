@@ -23,8 +23,12 @@ conn = conct.connect(
     port = "3306"
 )
 
+#basics for query management and table merging
+#Test prompt to see if it will print anything from this table (this is how we will know it was connected)
 sql = "SELECT * FROM account" 
 
+
+#creating a datafile frm this so we can see what the tables look like.
 df = pd.read_sql(sql, conn)
 
 print(df)
