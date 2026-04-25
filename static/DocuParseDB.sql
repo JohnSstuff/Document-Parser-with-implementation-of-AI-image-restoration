@@ -1,6 +1,5 @@
-
 CREATE TABLE user_details(
-    uid INT AUTO_INCREMENT,
+    uid INT UNIQUE AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(200) NOT NULL,
     last_name VARCHAR(200) NOT NULL,
     email VARCHAR(200) NOT NULL UNIQUE,
@@ -8,32 +7,27 @@ CREATE TABLE user_details(
     phone_no VARCHAR(20) NOT NULL,
     address VARCHAR(100),
     zip VARCHAR(7),
-    country TEXT,
-    PRIMARY KEY(uid)
+    country TEXT
 );
 
 CREATE TABLE account(
-    uid INT UNIQUE NOT NULL,
-    first_name VARCHAR(200) NOT NULL,
-    last_name VARCHAR(200) NOT NULL,
-    email VARCHAR(200) NOT NULL UNIQUE,
-    jobs_submitted INT,
-    documents_held INT,
+    uid INT UNIQUE AUTO_INCREMENT,
     admin_rights BOOLEAN,
     PRIMARY KEY(uid),
-    FOREIGN KEY(uid, first_name, last_name, email) REFERENCES user_details(uid, first_name, last_name, email)
+    FOREIGN KEY(uid) REFERENCES user_details(uid)
 );
 
 CREATE TABLE parsed_jobs (
-    PRIMARY KEY(job_id),
+    jid INT UNIQUE AUTO_INCREMENT PRIMARY KEY,
     jobs_submitted INT,
     documents_held INT
 );
 
 CREATE TABLE document_details (
-    PRIMARY KEY(job_id),
+    jid INT UNIQUE AUTO_INCREMENT,
     job_name TEXT NOT NULL,
-    jobs_submitted INT,
-    documents_held INT,
-    docu_memo TEXT
+    docu_memo TEXT,
+    PRIMARY KEY(jid),
+    FOREIGN KEY(jid) REFERENCES parsed_jobs(jid)
+    
 );
