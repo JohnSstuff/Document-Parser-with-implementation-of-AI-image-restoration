@@ -23,7 +23,7 @@
                 <!-- logo that acts as a home page button -->
                 <div class="Logo">
                     <!-- Logo for the page -->
-                    <img src="../../Main_Page/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page">
+                    <img src="/../WebPageImages/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page">
                 </div>
             </div>
 
@@ -157,17 +157,17 @@
                     </div>
                 </div>
 
-                <!-- Confirm Deletion Modal -->
-                 <div id="confirmModal" class="ModalOverlay hidden">
-                    <div class="ModalBox">
+                <!-- Display Modal (Appears when any file option btn is pressed) -->
+                 <div id="confirmModal" class="ModalOverlay hidden" > 
+                    <div id="modalBox" class="ModalBox">
                         <div class="ModalHeader">
-                            <i class="fa-solid fa-triangle-exclamation DangerIcon"></i>
-                            <h3 id="modalTitle">Confirm Deletion</h3>
+                            <i id="modalIcon" class="fa-solid fa-circle-info"></i>
+                            <h3 id="modalTitle">Title</h3>
                         </div>
-                        <p id="modalMessage">Are you sure you want to delete this item?</p>
+                        <p id="modalMessage">Temp Message - Real one will appear here</p>
                         <div class="ModalActions">
                             <button id="modalCancel" class="ModalCancel">Cancel</button>
-                            <button id="modalConfirm" class="ModalConfirm">Delete</button>
+                            <button id="modalConfirm" class="ModalConfirm">OK</button>
                         </div>
                     </div>
                  </div>

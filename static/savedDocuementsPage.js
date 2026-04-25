@@ -193,27 +193,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // rename option
         if (e.target.classList.contains("rename")) {
+
+            // Code to close the dropdown menu if this option is selected
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            // Allows the user to start renaming the folder
             const nameElement = folderItem.querySelector(".FolderName");
             if (nameElement) {
                 enableFolderRename(nameElement);
             }
-            menu.classList.add("hidden");
         }
         // Delete option (Connects to the modal function)
         if (e.target.classList.contains("delete")) {
-            showConfirmModal("Are you sure you want to delete this folder?",
-            () => folderItem.remove()
-            );
+            showModal({
+                title: "Confirm Deletion",
+                message:  "Are you sure you want to delete this folder?",
+                type: "danger",
+                confirmText: "Delete",
+                showCancel: true,
+                onConfirm: () =>  folderItem.remove()
+            });
         }
         // Fav option
         if (e.target.classList.contains("favorite")) {
+
+            // Closes the dropdown menu if this option is selected
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
             folderItem.classList.toggle("favorited");
 
             if(folderItem.classList.contains("favorited")) {
                 folderList.prepend(folderItem);
             }
-
-            menu.classList.add("hidden");
         }
     });
 
@@ -527,22 +544,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Rename
         if (e.target.classList.contains("rename")) {
+
+            // Closes the dropdown menu if this option is selected
+            if (openMenu) { 
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
             enableDocumentRename(documentItem);
         }
         // Fav from menu
         if (e.target.classList.contains("favorite")) {
+            
+            // Closes the dropdown menu if this option is selected
+            if (openMenu) { 
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
             toggleDocumentFavorite(documentItem);
         }
         // Delete from menu
         if (e.target.classList.contains("delete")) {
-            showConfirmModal (
-                "Are you sure you want to delete this document?",
-                () => {
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Confirm Deletion",
+                message: `Are you sure you want to delete "${fileName}"?`,
+                type: "danger",
+                confirmText: "Delete",
+                showCancel: true,
+                onConfirm: () => {
                     documentItem.remove();
-                    checkEmpty();
                 }
-            );
+            });
         }
+
+
+
+
+        //  JOHN ADD CODE HERE !!!
 
 
 
@@ -551,25 +592,43 @@ document.addEventListener("DOMContentLoaded", function () {
         // Preview Button
         if (e.target.closest(".PreviewButton")){
             const fileName = documentItem.dataset.fileName;
-            // Temp alert
-            alert(`You are previwing ${fileName} in spirt, not in reality`);
+            // Opens popup modal with a preview of the file (Not fully implemented yet, need help with this)
+            showModal({
+                title: `Preview of ${fileName}`,
+                message: `This is a preview of ${fileName} in spirit, not in reality. This feature is not fully implemented yet!`,
+                type: "info",
+            });
         }
 
         // Download button - NOT FULLY IMPLMENTED NEED HELP HERE
         if (e.target.closest(".DownloadButton")){
             const fileName = documentItem.dataset.fileName;
-            // Temp alert
-            alert(`You are downloading ${fileName} in spirt, not in reality`);
+            // Opens the popup modal to confirm the download, and then starts the download if confirmed (Not fully implemented yet, need help with this)
+            showModal({
+                title: `Download ${fileName}`,
+                message: `Are you sure you want to download ${fileName}?`,
+                type: "info",
+
+                // Download code will go here
+
+            });
         }
 
         // Delete button 
         if (e.target.closest(".DeleteButton")){
-            showConfirmModal("Are you sure you want to delete this document?", 
-                () => {
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Confirm Deletion",
+                message: `Are you sure you want to delete "${fileName}"?`,
+                type: "danger",
+                confirmText: "Delete",
+                showCancel: true,
+                onConfirm: () => {
                     documentItem.remove();
                     checkEmpty();
                 }
-            );
+            });
         }
 
         // Ignore clicks on interactive elements
@@ -685,7 +744,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // If no files are selected, give an alert popup informing the user
         if (files.length === 0) {
-            alert("No files selected, please select one or more files to upload.");
+            // Opens popup modal to inform the user that no files were selected
+            showModal({
+                title: "Upload Error",
+                message: "No files selected. Please choose files to upload.",
+                type: "warning"
+            });
             return;
         }
 
@@ -702,7 +766,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // If the file extention is NOT in allowed extentions
             if(!allowedExtensions.includes(extension)) {
-                alert(`File type .${extension} is not allowed. Please select an appropreate file type.`);
+                // Opens the popup modal to inform the user that the file type is not allowed, and to select an appropriate file type
+                showModal({
+                    title: "Upload Error",
+                    message: `File type .${extension} is not allowed. Please select an appropriate file type.`,
+                    type: "warning"
+                });
                // Skip that file from being uploaded
                 continue;
             }
@@ -714,7 +783,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // If everything works, new file is uploaded and user informed
         if (uploadedAtLeastOne) {
-            alert("Files Successfully uploaded!");
+            // Opens the popup modal to inform the user that their file(s) were successfully uploaded
+            showModal({
+                title: "Upload Successful",
+                message: "Your file(s) were successfully uploaded!",
+                type: "success"
+            });
         }
         
         // Reset file input
@@ -725,36 +799,73 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // ----------------- Modal JS (Deletion stuff) --------------
+    // ----------------- Universal Popup Modal JS (Buttons and dropdown menu options) --------------
     const modal = document.getElementById("confirmModal");
     const modalConfirm = document.getElementById("modalConfirm");
     const modalCancel = document.getElementById("modalCancel");
     const modalMessage = document.getElementById("modalMessage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBox = document.getElementById("modalBox");
+    const modalIcon = document.getElementById("modalIcon");
 
-    let itemToDelete = null;
+    let modalCallback = null;
 
-    function showConfirmModal(message, callback) {
+
+    function showModal({
+        title = "Notice",
+        message = "",
+        type = "info", // Info, success, warning or danger options
+        confirmText = "OK",
+        showCancel = false,
+        onConfirm = null
+    }) 
+    {
+        // Modal popup safety check (Modal popus no longer appearing fsr)
+        if (!modal || !modalBox || !modalConfirm || !modalIcon) {
+            console.error("Modal elements missing");
+            return;
+        }
+
+        modalTitle.textContent = title;
         modalMessage.textContent = message;
+        modalConfirm.textContent = confirmText;
+
+        // Removes the previous class types
+        modalBox.classList.remove("info", "success", "warning", "danger");
+        modalIcon.classList.remove("info", "success", "warning", "danger");
+        modalConfirm.classList.remove("info", "success", "warning", "danger");
+
+        // Adds the new class types based on the type parameter
+        modalBox.classList.add(type);
+        modalIcon.classList.add(type);
+        modalConfirm.classList.add(type);
+
+        // Toggle the cancel button
+        modalCancel.style.display = showCancel ? "inline-block" : "none";
+
         modal.classList.remove("hidden");
 
-        itemToDelete = callback;
+        modalCallback = onConfirm;
     }
+    
+    // Confirm button event listener
+    modalConfirm.addEventListener("click", function() {
+        if (modalCallback) modalCallback();
+        modal.classList.add("hidden");
+        modalCallback = null;
+    });
 
+    // Cancel button event listener
     modalCancel.addEventListener("click", function() {
         modal.classList.add("hidden");
-        itemToDelete = null;
+        modalCallback = null;
     });
 
-    modalConfirm.addEventListener("click", function() {
-        if (itemToDelete) itemToDelete();
-        modal.classList.add("hidden");
-        itemToDelete = null;
-    });
-
-    modal.addEventListener("click", function (e) {
+    // Click outside the modal to close it
+    modal.addEventListener("click", function(e) {
         if (e.target === modal) {
             modal.classList.add("hidden");
-            itemToDelete = null;
+            modalCallback = null;
         }
     });
 

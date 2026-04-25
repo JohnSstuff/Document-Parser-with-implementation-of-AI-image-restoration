@@ -739,7 +739,6 @@ body {
     width: 320px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     animation: fadeIn 0.2s ease;
-    border-top: 4px solid #d32f2f;
 }
 .ModalHeader {
     display: flex;
@@ -761,6 +760,24 @@ body {
     font-size: 14px;
     color: #555;
 }
+/* Reusable defult modal style */
+.ModalBox.info {
+    border-top: 5px solid #2196f3;
+}
+
+/* Success modal style */
+.ModalBox.success {
+    border-top: 5px solid #4caf50;
+}
+/* Warning modal style */
+.ModalBox.warning {
+    border-top: 5px solid #ff9800;
+}
+/* Danger modal style */
+.ModalBox.danger {
+    border-top: 5px solid #d32f2f;
+}
+
 /* Alligns the modal actions buttons */
 .ModalActions {
     display: flex;
@@ -780,9 +797,23 @@ body {
     padding: 6px 12px;
     border-radius: 6px;
     border: none;
-    background: #d32f2f;
+    /* Is pink to show if there is a major issue */
+    background: #d32f8f;
     color: white;
     cursor: pointer;
+}
+/* Different versions of the ModalConfirm button depending on the type of modal popup */
+.ModalConfirm.info {
+    background: #3498db;
+}
+.ModalConfirm.success {
+    background: #2ecc71;
+}
+.ModalConfirm.warning {
+    background: #f1c40f;
+}
+.ModalConfirm.danger {
+    background: #e74c3c;
 }
 /* Hover effect for modal confirmation button */
 .ModalConfirm:hover {
