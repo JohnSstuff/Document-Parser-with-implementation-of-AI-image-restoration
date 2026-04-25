@@ -26,6 +26,10 @@ CREATE TABLE parsed_jobs (
 CREATE TABLE document_details (
     jid INT UNIQUE AUTO_INCREMENT,
     job_name TEXT NOT NULL,
+    date_created DATE NOT NULL,
+    docu_type VARCHAR(6) NOT NULL,
+    docu_size INT NOT NULL, 
+    ai_restored BOOLEAN NOT NULL,
     docu_memo TEXT,
     PRIMARY KEY(jid),
     FOREIGN KEY(jid) REFERENCES parsed_jobs(jid)
