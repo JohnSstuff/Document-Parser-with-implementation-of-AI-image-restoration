@@ -622,6 +622,18 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
+        //(luke) Popup modal for restore dropdown menu option
+        if (e.target.classList.contains("restore"))
+            {
+                if (openMenu)
+                    {
+                        openMenu.classList.add("hidden");
+                        openMenu = null;
+                    }
+                const fileName = documentItem.dataset.fileName;
+
+                showModal({title : "restore", message : 'File Restoration feture coming soon', type : "info"});
+            }
 
         // -------- Displayed Buttons ------
 
