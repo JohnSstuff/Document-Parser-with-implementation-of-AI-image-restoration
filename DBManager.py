@@ -25,10 +25,12 @@ conn = conct.connect(
 
 #basics for query management and table merging
 #Test prompt to see if it will print anything from this table (this is how we will know it was connected)
-sql = "SELECT * FROM account" 
+sql = "SELECT * FROM user_details" 
 
 
 #creating a datafile frm this so we can see what the tables look like.
 df = pd.read_sql(sql, conn)
 
 print(df)
+
+#Insert code to check the database for existing passwords and account detail checks. Will do this later
