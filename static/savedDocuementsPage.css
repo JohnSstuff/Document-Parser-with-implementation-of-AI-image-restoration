@@ -40,7 +40,6 @@ body {
     align-items: center;
     gap: 10px;
     padding: 15px 20px;
-    /* background-color: darkcyan; */
 }                
 
 
@@ -177,7 +176,7 @@ body {
     gap: 8px;
 
     min-width: 160px;
-    z-index: 5000;
+    z-index: 50000;
 }
 /* Sets the style for the label that will show when the filter button is pressed */
 .FilterDropdown label {
@@ -302,10 +301,7 @@ body {
     flex: 1;
     justify-content: center;
     align-items: stretch;
-    padding: 20px 30px;
-
-    /* background-color: cyan; */
-    
+    padding: 20px 30px;    
     min-height: 0; /*Fix for scrollbar dissapearing*/
 
 }
@@ -356,10 +352,9 @@ body {
 .SavedStuff {
     display: flex;
     flex: 1;
-    /* padding: 10px; Check up on this may or may not be needed for spacing but breaks scroller*/
     min-height: 0;
 
-    border: 2px solid #000000;
+    border: 2px solid rgba(0, 0, 0, 0.2);
     border-radius: 16px;
     overflow: hidden;
 }
@@ -762,7 +757,7 @@ body {
 }
 /* Reusable defult modal style */
 .ModalBox.info {
-    border-top: 5px solid #2196f3;
+    border-top: 5px solid #f3f321;
 }
 
 /* Success modal style */
@@ -797,14 +792,14 @@ body {
     padding: 6px 12px;
     border-radius: 6px;
     border: none;
-    /* Is pink to show if there is a major issue */
+    /* Is pink to show if there is a major issue, if things are working you will never see it */
     background: #d32f8f;
     color: white;
     cursor: pointer;
 }
 /* Different versions of the ModalConfirm button depending on the type of modal popup */
 .ModalConfirm.info {
-    background: #3498db;
+    background: #b4b4b4;
 }
 .ModalConfirm.success {
     background: #2ecc71;
@@ -815,8 +810,19 @@ body {
 .ModalConfirm.danger {
     background: #e74c3c;
 }
-/* Hover effect for modal confirmation button */
-.ModalConfirm:hover {
+/* Hover effect for info and warning popup modals */
+.ModalConfirm.info:hover {
+    background: #e0d96b;
+}
+.ModalConfirm.warning:hover {
+    background: #e6b80d;
+}
+/* Hover effect for success popup modals */
+.ModalConfirm.success:hover {
+    background: #27ae60;
+}
+/* Hover effect for modal confirmation button for danger popups */
+.ModalConfirm.danger:hover {
     background: #b71c1c;
 }
 /* Fade in effect! Very important for the modal box! */
@@ -860,10 +866,14 @@ body {
 
 
 /* Manages the logo image dimentions */
-.Logo img {
+/* .Logo img {
     height: 40px;
     width: auto;
-}
+} */
+
+/* .PageTitle {
+
+} */
 
 /* [][][][][][][][][][][ AI ASSISTANCE STYLES  ][][][][][][][][][] */
 
@@ -906,11 +916,14 @@ body {
     bottom: 0px;
     right: 0;
     width: 300px;
+    height: 400px;
     background-color: white;
     border-radius: 14px;
     padding: 15px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     z-index: 1001;
+    overflow: hidden;
+    overflow-y: auto;
 
     opacity: 0;
     transform: scale(0.95);
@@ -987,6 +1000,7 @@ body {
     font-weight: 600;
     font-size: 15px;
     transition: all 0.25s ease;
+    cursor: pointer;
     /* border: 2px solid #000; */
 }
 
@@ -1019,8 +1033,7 @@ body {
     .HeaderBar {
         grid-template-columns: auto 1fr;
         /* grid-template-rows: auto auto; */
-        text-align: center;
-       
+        text-align: center;    
     }
 
     .LeftHeader {

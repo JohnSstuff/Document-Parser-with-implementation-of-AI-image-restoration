@@ -24,9 +24,11 @@ def login():
 def settings():
     return render_template("settings.html")
 
+
+# (Casey messed with this 12/05.2026) Changed the path from mainmenu to menu as mainmenu is bare as of writing with main being the fully functional main menu
 @app.route("/mainmenu")
 def mainmenu():
-    return render_template("mainmenu.html")
+    return render_template("main.html")
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -21,10 +21,13 @@
         <section class="HeaderBar">
             <div class="LeftHeader">
                 <!-- logo that acts as a home page button -->
-                <div class="Logo">
+                <!-- <div class="Logo"> -->
                     <!-- Logo for the page -->
-                    <img src="/../WebPageImages/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page">
-                </div>
+                    <!-- <img src="/../WebPageImages/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page"> -->
+                <!-- </div> -->
+                 <div class="PageTitle">
+                    <h1>Saved Documents</h1>
+                 </div>
             </div>
 
 
@@ -34,19 +37,19 @@
                 <!-- (Code from other webpages) Navigation buttons to other parts of the website -->
                 <div class="top-buttons">
                     
-                        <button onclick="window.location.href='/mainmenu'">
+                        <button onclick="window.location.href='/mainmenu'" title="Go back to the main menu">
                             <span class="icon">⬅</span><span id="backBtn">Back</span>
                         </button>
                     
-                        <button onclick="window.location.href='/accounts'">
+                        <button onclick="window.location.href='/accounts'" title="Go to your account page">
                             <span class="icon">👤</span><span id="navAccount">Account</span>
                         </button>
                     
-                        <button onclick="window.location.href='/settings'">
+                        <button onclick="window.location.href='/settings'" title="Go to your settings page">
                             <span class="icon">⚙</span><span id="navSettings">Settings</span>
                         </button>
                     
-                        <button onclick="window.location.href='/mainmenu'">
+                        <button onclick="window.location.href='/mainmenu'" title="Go to the main menu">
                             <span class="icon">🏠</span><span id="navMain">Main Menu</span>
                         </button>
                 </div>
@@ -77,7 +80,7 @@
                         </button>
 
                         <!-- Dropdown Panel for Filter Btn Options -->
-                        <div id="FilterDropdown" class="FilterDropdown">
+                        <div id="FilterDropdown" class="FilterDropdown" title="Opens the filter options menu so you can filter your sesrches">
 
                             <!-- Extra div to make everything display in a column -->
                             <div class="FilterColumns">
@@ -134,7 +137,7 @@
                     <div class="FolderSection">
                         <!-- Topmost create folder button -->
                         <div class="FolderTop">
-                            <button class="CreateFolderBtn">+ Create a New Folder</button>
+                            <button class="CreateFolderBtn" title="Click to create a new folder.">+ Create a New Folder</button>
                         </div>
 
                         <!-- Middle - Folder List -->
@@ -144,7 +147,7 @@
 
                         <!-- Bottom most recyicle bin -->
                         <div class="FolderBottom">
-                            <div class="RecycleBin">
+                            <div class="RecycleBin" title="Click to access the recyle bin">
                                 <i class="fa-solid fa-trash-can"></i>
                                 <span>Recycle Bin</span>
                             </div>

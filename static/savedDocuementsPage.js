@@ -58,13 +58,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 <i class="fa-solid fa-folder FolderIcon"></i>
                 <span class="FolderName" title="${folderName}">${formatFileName(folderName)}</span>
             </div>
-            <button class="FolderKebab" title="Folder Options">
+            <button class="FolderKebab" title="Click to open all options for your folder">
                 <i class="fa-solid fa-ellipsis-vertical"></i>
             </button>
             <div class="FolderMenu hidden">
-                <div class="FolderOption rename">Rename</div>
-                <div class="FolderOption favorite">Favorite</div>
-                <div class="FolderOption delete">Delete</div>
+                <div class="FolderOption rename" title="Click to rename the folder">Rename</div>
+                <div class="FolderOption favorite" title="Click to mark the folder as a favorite">Favorite</div>
+                <div class="FolderOption delete" title="Click to delete the folder">Delete</div>
             </div>
         `;
 
@@ -355,20 +355,20 @@ document.addEventListener("DOMContentLoaded", function () {
             <button class="FavIcon" title="Favorite this File">
                 <i class="fa-regular fa-heart HeartIcon"></i>
             </button>
-            <button class="KebabIcon" title="All Options">
+            <button class="KebabIcon" title="Click to open all file options">
                 <i class="fa-solid fa-ellipsis-vertical"></i>
             </button>
 
             <div class="DocumentMenu hidden">
-                <div class="DocOption preview">Preview</div>
-                <div class="DocOption download">Download</div>
-                <div class="DocOption rename">Rename</div>
-                <div class="DocOption favorite">Favorite</div>
-                <div class="DocOption delete">Delete</div>
-                <div class="DocOption restore">Restore</div>
-                <div class="DocOption convert">Convert</div>
-                <div class="DocOption memo">Add Memo</div>
-                <div class="DocOption info">File Info</div>
+                <div class="DocOption preview" title="Click to preview the file">Preview</div>
+                <div class="DocOption download" title="Click to download the file">Download</div>
+                <div class="DocOption rename" title="Click to rename the file">Rename</div>
+                <div class="DocOption favorite" title="Click to mark the file as a favorite">Favorite</div>
+                <div class="DocOption delete" title="Click to delete the file">Delete</div>
+                <div class="DocOption restore" title="Click to restore the file">Restore</div>
+                <div class="DocOption convert" title="Click to convert the file">Convert</div>
+                <div class="DocOption memo" title="Click to add a memo to the file">Add Memo</div>
+                <div class="DocOption info" title="Click to view file information">File Info</div>
             </div>
 
             <div class="DocumentIcon">
@@ -634,6 +634,71 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 showModal({title : "restore", message : 'File Restoration feture coming soon', type : "info"});
             }
+
+        // Popup modal for restor (MAY DELETE OPTION ENTIRELY DEPENDING ON TIME)
+        if (e.target.classList.contains("restore")) {
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Restore",
+                message: `File Restoration feature coming soon tm.`,
+                type: "info"
+            });
+        }
+
+        // Popup Modal for converting the file (May delete due to time constraingts)
+        if (e.target.classList.contains("convert")) {
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Convert File",
+                message: `File conversion for " ${fileName}" will be avalible soon.`,
+                type: "info"
+            });
+        }
+
+        // Popup modal for memo
+        if (e.target.classList.contains("memo")) {
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "Add memo",
+                message: `Memo functionality for " ${fileName}" will be avalible soon.`,
+                type: "info"
+            });
+        }
+
+        // Popup modal for file info
+        if (e.target.classList.contains("info")) {
+            if (openMenu) {
+                openMenu.classList.add("hidden");
+                openMenu = null;
+            }
+
+            const fileName = documentItem.dataset.fileName;
+
+            showModal({
+                title: "File Info",
+                message: `File Info for " ${fileName}" will be avalible soon.`,
+                type: "info"
+            });
+        }
+
 
         // -------- Displayed Buttons ------
 
