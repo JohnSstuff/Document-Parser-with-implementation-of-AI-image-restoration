@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign Up</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,12 +12,9 @@
 <div class="container">
 
   <div class="header">
-    <div class="site-logo">
-      <h1 id="titleSignup">Sign Up</h1>
-    </div>
+    <h1>Login</h1>
 
     <div class="top-buttons">
-      <button onclick="window.location.href='login.html'">Login</button>
       <button onclick="window.location.href='account.html'">Account</button>
       <button onclick="window.location.href='settings.html'">Settings</button>
       <button onclick="window.location.href='main.html'">Main Menu</button>
@@ -25,24 +22,19 @@
   </div>
 
   <div class="main-content">
+
     <div class="left-section">
-      <div class="parse-box" style="height: 420px; background-image:none; color:#333;">
-        
-        <div style="display:flex; flex-direction:column; gap:18px; width:340px;">
+      <div class="parse-box" style="height: 350px; background-image:none; color:#333;">
 
-          <input id="signupUsername" type="text" placeholder="Enter username"
+        <div style="display:flex; flex-direction:column; gap:18px; width:320px;">
+
+          <input id="loginUsername" type="text" placeholder="Enter username"
             style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
 
-          <input id="signupEmail" type="email" placeholder="Enter email"
+          <input id="loginPassword" type="password" placeholder="Enter password"
             style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
 
-          <input id="signupPassword" type="password" placeholder="Enter password"
-            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
-
-          <input id="confirmPassword" type="password" placeholder="Confirm password"
-            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
-
-          <button onclick="signup()" style="
+          <button onclick="login()" style="
             background-color:#ffffff;
             color:#ddc113;
             border:2px solid #ddc113;
@@ -52,15 +44,15 @@
             cursor:pointer;
             font-size:16px;
           ">
-            Sign Up
+            Login
           </button>
 
-          <p id="signupMessage" style="text-align:center; font-size:15px; color:#333;"></p>
+          <p id="loginMessage" style="text-align:center; font-size:15px; color:#333;"></p>
 
           <p style="text-align:center; font-size:15px; color:#333;">
-            Already have an account?
-            <a href="login.html" style="color:#ddc113; font-weight:600;">
-              Login
+            Don’t have an account?
+            <a href="signup.html" style="color:#ddc113; font-weight:600;">
+              Sign Up
             </a>
           </p>
 
@@ -70,47 +62,45 @@
     </div>
 
     <div class="reviews">
-      Sign Up Panel
+      Login Panel
     </div>
+
   </div>
 </div>
 
 <script src="applySettings.js"></script>
 
 <script>
-function signup() {
-  const username = document.getElementById("signupUsername").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-  const confirm = document.getElementById("confirmPassword").value;
-  const message = document.getElementById("signupMessage");
+function login() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
 
-  if (!username || !email || !password || !confirm) {
-    message.textContent = "Please fill in all fields.";
+  const savedUser = JSON.parse(localStorage.getItem("user"));
+
+  if (!username || !password) {
+    message.textContent = "Please enter your username and password.";
     message.style.color = "red";
     return;
   }
 
-  if (password !== confirm) {
-    message.textContent = "Passwords do not match.";
+  if (!savedUser) {
+    message.textContent = "No account found. Please sign up first.";
     message.style.color = "red";
     return;
   }
 
-  const user = {
-    username: username,
-    email: email,
-    password: password
-  };
+  if (username === savedUser.username && password === savedUser.password) {
+    message.textContent = "Login successful.";
+    message.style.color = "green";
 
-  localStorage.setItem("user", JSON.stringify(user));
-
-  message.textContent = "Account created successfully.";
-  message.style.color = "green";
-
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 800);
+    setTimeout(() => {
+      window.location.href = "main.html";
+    }, 800);
+  } else {
+    message.textContent = "Invalid username or password.";
+    message.style.color = "red";
+  }
 }
 </script>
 
