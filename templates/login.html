@@ -1,58 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="container">
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1>Login</h1>
-
-        <div class="top-buttons">
-            <button onclick="location.href='/account'">Account</button>
-            <button onclick="location.href='/settings'">Settings</button>
-            <button onclick="location.href='/mainmenu'">Main Menu</button>
-        </div>
+  <div class="header">
+    <div class="site-logo">
+      <h1 id="titleSignup">Sign Up</h1>
     </div>
 
+    <div class="top-buttons">
+      <button onclick="window.location.href='login.html'">Login</button>
+      <button onclick="window.location.href='account.html'">Account</button>
+      <button onclick="window.location.href='settings.html'">Settings</button>
+      <button onclick="window.location.href='main.html'">Main Menu</button>
+    </div>
+  </div>
 
-    <!-- LOGIN BOX -->
-    <div class="parse-box">
+  <div class="main-content">
+    <div class="left-section">
+      <div class="parse-box" style="height: 420px; background-image:none; color:#333;">
+        
+        <div style="display:flex; flex-direction:column; gap:18px; width:340px;">
 
-        <div style="display:flex; flex-direction:column; gap:15px; width:300px;">
+          <input id="signupUsername" type="text" placeholder="Enter username"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
 
-            <input type="text" placeholder="Enter username"
-            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+          <input id="signupEmail" type="email" placeholder="Enter email"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
 
-            <input type="password" placeholder="Enter password"
-            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+          <input id="signupPassword" type="password" placeholder="Enter password"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
 
-            <button style="
-                padding:12px;
-                border:none;
-                background:#ffffff;
-                color:#ddc113;
-                font-weight:bold;
-                border-radius:8px;
-                cursor:pointer;
-            ">
-                Login
-            </button>
+          <input id="confirmPassword" type="password" placeholder="Confirm password"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+          <button onclick="signup()" style="
+            background-color:#ffffff;
+            color:#ddc113;
+            border:2px solid #ddc113;
+            padding:12px;
+            border-radius:10px;
+            font-weight:600;
+            cursor:pointer;
+            font-size:16px;
+          ">
+            Sign Up
+          </button>
+
+          <p id="signupMessage" style="text-align:center; font-size:15px; color:#333;"></p>
+
+          <p style="text-align:center; font-size:15px; color:#333;">
+            Already have an account?
+            <a href="login.html" style="color:#ddc113; font-weight:600;">
+              Login
+            </a>
+          </p>
 
         </div>
 
+      </div>
     </div>
 
+    <div class="reviews">
+      Sign Up Panel
+    </div>
+  </div>
 </div>
+
+<script src="applySettings.js"></script>
+
+<script>
+function signup() {
+  const username = document.getElementById("signupUsername").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("signupMessage");
+
+  if (!username || !email || !password || !confirm) {
+    message.textContent = "Please fill in all fields.";
+    message.style.color = "red";
+    return;
+  }
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    message.style.color = "red";
+    return;
+  }
+
+  const user = {
+    username: username,
+    email: email,
+    password: password
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  message.textContent = "Account created successfully.";
+  message.style.color = "green";
+
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 800);
+}
+</script>
 
 </body>
 </html>
