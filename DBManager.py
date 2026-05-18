@@ -25,12 +25,24 @@ conn = conct.connect(
 
 #basics for query management and table merging
 #Test prompt to see if it will print anything from this table (this is how we will know it was connected)
-sql = "SELECT * FROM user_details" 
+sqlTest = "SELECT * FROM user_details" 
 
 
 #creating a datafile frm this so we can see what the tables look like.
-df = pd.read_sql(sql, conn)
+test = pd.read_sql(sqlTest, conn)
 
-print(df)
+print(test)
 
+cursor = conn.cursor()
+
+cursor.execute("SHOW COLUMNS FROM document_details")
+
+sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
+"FROM user_details AS us" \
+" RIGHT JOIN document_details AS dc " \
+"ON us.uid = dc.jid"
+
+savedDocs = pd.read_sql(sql1, conn)
+
+print(savedDocs)
 #Insert code to check the database for existing passwords and account detail checks. Will do this later
