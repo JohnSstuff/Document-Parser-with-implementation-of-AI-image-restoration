@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Reviews</title>
+    <link rel="stylesheet" href="../CSS/reviews.css">
+</head>
+
+<body>
+
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="halfGradient">
+                <stop offset="50%" stop-color="#ddc113"/>
+                <stop offset="50%" stop-color="#e0e0e0"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+
+        <div id="reviewsPage">
+
+            <!-- Header -->
+            <div class="reviews-header">
+
+                <div class="logo">
+                    <a href="../HTML/sid_html.html">
+                        <img src="../Img/Document_Parser_Logo.jpeg" alt="Logo">
+                    </a>
+                </div>
+
+                <h2>CUSTOMER REVIEWS</h2>
+
+                <div class="header-actions">
+                    <button id="leaveReviewBtn" class="active">Write a review</button>
+                    <button id="askQuestionBtn">Ask a question</button>
+                </div>
+
+            </div>
+
+            <!-- Summary -->
+            <div class="reviews-summary">
+
+                <div class="average">
+                    <h1 id="avgRating"></h1>
+                    <p id="reviewCount"></p>
+                </div>
+
+                <div class="bars" id="ratingBars"></div>
+
+            </div>
+
+            <!-- Main Layout -->
+            <div class="reviews-main">
+
+                <!-- Left Form -->
+                <div class="left-panel">
+
+                    <div class="review-form">
+
+                        <div id="formModeTitle" class="form-mode-title">
+                            Write a Review
+                        </div>
+
+                        <input type="text" id="reviewName" placeholder="Your name">
+
+                        <!-- Star Input -->
+                        <div id="starInput" class="star-input"></div>
+                        <input type="hidden" id="reviewRating" value="0">
+
+                        <textarea id="reviewText" placeholder="Write your review or question..."></textarea>
+
+                        <button id="submitReview">Submit</button>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Output -->
+                <div class="right-panel">
+
+                    <h3 class="reviews-title">Customer Reviews & Questions</h3>
+
+                    <div class="reviews-list" id="reviewsList"></div>
+
+                    <div class="reviews-empty" id="reviewsEmpty">
+                        <p>No reviews yet</p>
+                        <span>Be the first to share your experience or ask a question</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../JS/reviews.js"></script>
+
+</body>
+
+</html>
