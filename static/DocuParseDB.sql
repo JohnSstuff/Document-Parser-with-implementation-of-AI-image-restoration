@@ -36,6 +36,7 @@ CREATE TABLE document_details (
     docu_size INT NOT NULL, 
     ai_restored BOOLEAN NOT NULL,
     docu_memo TEXT,
+    docu_path TEXT NOT NULL, -- Casey added this on 20/05 for the file path of the document 
     FOREIGN KEY(jid) REFERENCES parsed_jobs(jid)
     
 );
@@ -43,3 +44,8 @@ CREATE TABLE document_details (
 INSERT INTO user_details(uid, first_name, last_name, email, password, DOB, phone_no, address, zip, country)
 VALUES
 ('0001', 'Lemon', 'Gravinson', 'test@email.com', 'SleepingBabyLions', '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada');
+
+-- Adding a document db test
+INSERT INTO document_details(jid, job_name, date_created, docu_type, docu_size, ai_restored, docu_memo, docu_path)
+VALUES
+('0001', 'Test Job 1', '2024-06-02', 'DOCX', 4096, FALSE, 'This is a test document for the second job.', 'C:\Users\user\Documents\DocuParseDB\testdoc.docx');
