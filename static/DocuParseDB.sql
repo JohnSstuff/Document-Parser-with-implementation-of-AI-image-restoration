@@ -32,6 +32,7 @@ CREATE TABLE document_details (
     jid INT PRIMARY KEY,
     job_name TEXT NOT NULL,
     date_created DATE NOT NULL,
+    docu_data LONGBLOB,
     docu_type VARCHAR(6) NOT NULL,
     docu_size INT NOT NULL, 
     ai_restored BOOLEAN NOT NULL,
