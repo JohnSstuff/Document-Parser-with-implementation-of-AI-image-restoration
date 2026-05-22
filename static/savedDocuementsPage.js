@@ -1042,7 +1042,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------ END OF AI Assistant section -------------------
 
 
+    // ----------------- Start of DB communication + checks area------------
 
+    
+
+    // ---------------- End of db section ------------------------
 
 
 

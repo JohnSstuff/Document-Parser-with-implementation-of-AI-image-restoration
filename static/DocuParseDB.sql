@@ -49,4 +49,4 @@ VALUES
 -- Adding a document db test
 INSERT INTO document_details(jid, job_name, date_created, docu_type, docu_size, ai_restored, docu_memo, docu_path)
 VALUES
-('0001', 'Test Job 1', '2024-06-02', 'DOCX', 4096, FALSE, 'This is a test document for the second job.', 'C:\Users\user\Documents\DocuParseDB\testdoc.docx');
+('0001', 'Test Job 1', '2024-06-02', 'DOCX', 4096, FALSE, 'This is a test document for the second job.', 'C:/Users/user/Documents/DocuParseDB/testdoc.docx');
