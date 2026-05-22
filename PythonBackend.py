@@ -1,5 +1,4 @@
 from flask import Flask, render_template, request
-import DBManager as dbm #Importing this as a lot of the connection stuff seems to be happening with the other file when both things could be in the same file
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
