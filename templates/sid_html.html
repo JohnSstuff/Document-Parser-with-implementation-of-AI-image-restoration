@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Document Parser</title>
+<<<<<<<< HEAD:templates/sid_html.html
     <link rel="stylesheet" href="{{ url_for(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css) }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='sid_style.css') }}">
+========
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/sid_style.css">
+>>>>>>>> 63583686e0015692165f9ed745f71a3af703fdfb:Main_Page/HTML/sid_html.html
 </head>
 <body>
 
@@ -12,18 +17,25 @@
 
         <header class="header">
             <h1 class="site-logo">
-                <a href="sid_html.html">
-                    <img src="Document Parser Logo.jpeg" alt="Logo">
+                <a href="../HTML/sid_html.html">
+                    <img src="../Img/Document_Parser_Logo.jpeg" alt="Logo">
                 </a>
             </h1>
             <div class="top-buttons">
+<<<<<<<< HEAD:templates/sid_html.html
                 <button class="nav" data-page="/account" id="accountButton">
                     <i class="fa-solid fa-user icon"></i> Account
                 </button>
                 <button class="nav" data-page="/settings" id="settingsButton">
+========
+                <button class="nav" data-page="../HTML/account.html" id="accountButton">
+                    <i class="fa-solid fa-user icon"></i> Account
+                </button>
+                <button class="nav" data-page="../HTML/settings.html" id="settingsButton">
+>>>>>>>> 63583686e0015692165f9ed745f71a3af703fdfb:Main_Page/HTML/sid_html.html
                     <i class="fa-solid fa-gear icon"></i> Settings
                 </button>
-                <button class="nav" data-page="sid_html.html" id="mainMenuButton">
+                <button class="nav" data-page="../HTML/sid_html.html" id="mainMenuButton">
                     <i class="fa-solid fa-house icon"></i> Main Menu
                 </button>
             </div>
@@ -33,7 +45,7 @@
 
             <div class="left-section">
 
-                <div class="parse-box nav" data-page="parse.html" id="parseButton">
+                <div class="parse-box nav" data-page="../HTML/UploadPage.html" id="parseButton">
                     <div class="extra-layer">
                     <i class="fa-solid fa-envelope icon"></i> Parse Document
                 </div>
@@ -41,15 +53,19 @@
 
                 <div class="bottom-row">
 
-                    <div class="saved-box nav" data-page="saved.html" id="savedDocsButton">
+                    <div class="saved-box nav" data-page="../HTML/savedDocumentsPage.html" id="savedDocsButton">
                         <i class="fa-solid fa-folder icon"></i> Saved Documents
                     </div>
 
                     <div class="right-small-boxes">
+<<<<<<<< HEAD:templates/sid_html.html
                         <div class="small-box nav" data-page="/account" id="accountButton">
+========
+                        <div class="small-box nav" data-page="../HTML/account.html" id="accountButton">
+>>>>>>>> 63583686e0015692165f9ed745f71a3af703fdfb:Main_Page/HTML/sid_html.html
                             <i class="fa-solid fa-user icon"></i> Account
                         </div>
-                        <div class="small-box nav" data-page="language.html">
+                        <div class="small-box nav" data-page="../HTML/language.html">
                             <i class="fa-solid fa-globe icon"></i> Language
                         </div>
                     </div>
@@ -59,7 +75,7 @@
             </div>
 
             <!-- Main Review Panel -->
-            <div class="reviews nav" data-page="reviews.html">
+            <div class="reviews nav" data-page="../HTML/reviews.html">
                 <i class="fa-solid fa-star icon"></i> Customer Reviews
             </div>
 
@@ -82,7 +98,11 @@
 </div>
 
 
+<<<<<<<< HEAD:templates/sid_html.html
     <script src="{{ url_for('static', filename='sid_script.js') }}"></script>
+========
+    <script src="../JS/sid_script.js"></script>
+>>>>>>>> 63583686e0015692165f9ed745f71a3af703fdfb:Main_Page/HTML/sid_html.html
     
 </body>
 </html>

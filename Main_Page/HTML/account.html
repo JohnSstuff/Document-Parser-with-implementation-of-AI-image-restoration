@@ -1,0 +1,172 @@
+<<<<<<<< HEAD:templates/account.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="site-logo">
+        <h1 id="titleAccount">Account</h1>
+      </div>
+
+      <div class="top-buttons">
+        <button onclick="window.location.href='/mainmenu'">
+          <span class="icon">⬅</span><span id="backBtn">Back</span>
+        </button>
+        <button onclick="window.location.href='/account'">
+          <span class="icon">👤</span><span id="navAccount">Account</span>
+        </button>
+        <button onclick="window.location.href='/settings'">
+          <span class="icon">⚙</span><span id="navSettings">Settings</span>
+        </button>
+        <button onclick="window.location.href='/mainmenu'">
+          <span class="icon">🏠</span><span id="navMain">Main Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-section">
+
+        <div class="parse-box">
+          <span class="icon">👤</span>Account Details
+        </div>
+
+        <div class="bottom-row">
+          <div class="saved-box" style="width: 100%; height: auto; padding: 30px; display: block;">
+            
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblEmail" style="min-width:140px; margin-right:20px;">Email</span>
+              <input type="text" placeholder="Enter email" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblAddress" style="min-width:140px; margin-right:20px;">Address</span>
+              <input type="text" placeholder="Enter address" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblPhone" style="min-width:140px; margin-right:20px;">Phone</span>
+              <input id="phone" type="text" placeholder="Enter phone number" maxlength="11" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblPassword" style="min-width:140px; margin-right:20px;">Password</span>
+              <input type="password" placeholder="Change password" style="flex:1;" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <span class="icon">🛡</span>Account Panel
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phone = document.getElementById("phone");
+    if (phone) {
+      phone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");
+      });
+    }
+  </script>
+
+  <script src="{{ url_for('static', filename='applySettings.js') }}"></script>
+</body>
+========
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="site-logo">
+        <h1 id="titleAccount">Account</h1>
+      </div>
+
+      <div class="top-buttons">
+        <button onclick="window.location.href='../HTML/mainmenu.html'">
+          <span class="icon">⬅</span><span id="backBtn">Back</span>
+        </button>
+        <button onclick="window.location.href='../HTML/account.html'">
+          <span class="icon">👤</span><span id="navAccount">Account</span>
+        </button>
+        <button onclick="window.location.href='../HTML/settings.html'">
+          <span class="icon">⚙</span><span id="navSettings">Settings</span>
+        </button>
+        <button onclick="window.location.href='../HTML/mainmenu.html'">
+          <span class="icon">🏠</span><span id="navMain">Main Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-section">
+
+        <div class="parse-box">
+          <span class="icon">👤</span>Account Details
+        </div>
+
+        <div class="bottom-row">
+          <div class="saved-box" style="width: 100%; height: auto; padding: 30px; display: block;">
+            
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblEmail" style="min-width:140px; margin-right:20px;">Email</span>
+              <input type="text" placeholder="Enter email" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblAddress" style="min-width:140px; margin-right:20px;">Address</span>
+              <input type="text" placeholder="Enter address" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblPhone" style="min-width:140px; margin-right:20px;">Phone</span>
+              <input id="phone" type="text" placeholder="Enter phone number" maxlength="11" style="flex:1;" />
+            </div>
+
+            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
+              <span class="label" id="lblPassword" style="min-width:140px; margin-right:20px;">Password</span>
+              <input type="password" placeholder="Change password" style="flex:1;" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <span class="icon">🛡</span>Account Panel
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phone = document.getElementById("phone");
+    if (phone) {
+      phone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");
+      });
+    }
+  </script>
+
+  <script src="../JS/applySettings.js"></script>
+</body>
+>>>>>>>> 63583686e0015692165f9ed745f71a3af703fdfb:Main_Page/HTML/account.html
+</html>
