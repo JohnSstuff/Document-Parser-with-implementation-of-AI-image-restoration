@@ -11,7 +11,6 @@ from DBManager import loginDetails, getConn
 
 app = Flask(__name__)
 CORS(app)
-getConn()
 
 @app.route("/")
 def home():
