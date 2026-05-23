@@ -19,13 +19,9 @@
             <div class="LeftHeader">
 
                 <!-- logo that acts as a home page button -->
-
                 <!-- <div class="Logo"> -->
-
                     <!-- Logo for the page -->
-
                     <!-- <img src="/../WebPageImages/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page"> -->
-
                 <!-- </div> -->
 
                  <div class="PageTitle">
@@ -53,6 +49,7 @@
                             <span class="icon"></span><span id="navMain">Main Menu</span>
                         </button>
                 </div>
+
             </div>
 
         </section>
@@ -76,6 +73,7 @@
                         <button id="FilterButton" class="FilterButton" type="button" title="Select one or multiple filter options to limit your search results.">
                             <i class="fa-solid fa-filter"></i>
                         </button>
+
                         <!-- Dropdown Panel for Filter Btn Options -->
                         <div id="FilterDropdown" class="FilterDropdown" title="Opens the filter options menu so you can filter your sesrches">
                             <!-- Extra div to make everything display in a column -->
@@ -113,122 +111,64 @@
                     <div class="UploadDocumentsContainer">
                         <span class="UploadPrompt">Select files to upload</span>
 
-                       
-
- 
-
                         <input type="file" id="SelectFileSavedDocPage" name="UploadFile" accept=".pdf, .doc, .docx, .txt, .ppt, .pptx, .xls, .xlsx, .eml, .png, .jpg, .jpeg" multiple hidden>
-
-                       
 
                         <label for="SelectFileSavedDocPage" class="ChooseFilesBtn" id="ChooseFiles" title="Select one or multiple files to upload to the current folder.">Choose Files</label>
 
- 
-
                         <span id="fileNameDisplay">No files selected</span>
 
-                       
-
                         <button id="UploadButtonSavedDocPage" class="UploadBtn" type="button" title="Click here to upload a new document from this page.">Upload</button>
-
                     </div>
-
                 </div>
-
-               
-
- 
 
                 <div class="SavedStuff">
-
                     <!-- Folder Section -->
-
                     <div class="FolderSection">
-
                         <!-- Topmost create folder button -->
-
                         <div class="FolderTop">
-
                             <button class="CreateFolderBtn" title="Click to create a new folder.">+ Create a New Folder</button>
-
                         </div>
-
- 
 
                         <!-- Middle - Folder List -->
-
                         <div class="FolderList">
-
                             <!-- JS will create the folders here (Like with the document cards) -->
-
                         </div>
-
- 
 
                         <!-- Bottom most recyicle bin -->
-
                         <div class="FolderBottom">
-
                             <div class="RecycleBin" title="Click to access the recyle bin">
-
                                 <i class="fa-solid fa-trash-can"></i>
-
                                 <span>Recycle Bin</span>
-
                             </div>
-
                         </div>
-
                     </div>
-
- 
 
                     <!-- Scrollable documents list -->
-
                     <div class="DocumentList">
-
                         <!-- No content added here, it is added in JS file savedDocumentsPage.js -->
-
                     </div>
-
                 </div>
 
- 
-
                 <!-- Display Modal (Appears when any file option btn is pressed) -->
-
                  <div id="confirmModal" class="ModalOverlay hidden" >
-
                     <div id="modalBox" class="ModalBox">
-
                         <div class="ModalHeader">
-
                             <i id="modalIcon" class="fa-solid fa-circle-info"></i>
-
                             <h3 id="modalTitle">Title</h3>
-
                         </div>
 
                         <p id="modalMessage">Temp Message - Real one will appear here</p>
 
                         <div class="ModalActions">
-
                             <button id="modalCancel" class="ModalCancel">Cancel</button>
-
                             <button id="modalConfirm" class="ModalConfirm">OK</button>
-
                         </div>
-
                     </div>
-
                  </div>
-
             </div>
-
         </section>
 
         <section class="Footer">
-
             <!-- Div class for the left side of the footer -->
             <div class="LeftFooter">
                 <!-- Home Page Btn for  footer -->
@@ -238,30 +178,19 @@
                 </div>
             </div>
 
-            <!-- Div class for the lcenter of the footer -->
-
+            <!-- Div class for the center of the footer -->
             <div class="CentralFooter">
-
                 <!-- Temp Copyright text -->
-
                 <p>Copyright © 2026 DocuParse. All rights reserved.</p>
-
             </div>
 
             <!-- Div class for the right side of the footer -->
-
             <div class="RightFooter" id="aiAssistant">
-
                 <!-- AI Asistant button -->
-
                 <button class="AIAssistanceBtn" title="Open the AI Assistant to answer any questions you have about the webpage.">Quick Help</button>
-
                 <!-- Div for displaying the Ai assitant content -->
-
                 <div class="ai-content">
-
                     <h3>Help Center</h3>
-
                     <ul>
                         <li class="question" data-answer="upload">How do I upload a file to this webpage?</li>
                         <li class="question" data-answer="favorite">How do I favorite a file or folder?</li>
@@ -269,7 +198,6 @@
                         <li class="question" data-answer="rename">How do I rename a file or folder?</li>
                         <!-- Add more questions here as things improve casey!!!! -->
                     </ul>
-
                     <div class="answer-box">Please choose an option...</div>
 
                 </div>
