@@ -7,14 +7,17 @@ app = Flask(__name__)
 #immporting CORS so the port from the database being requested doesn't get blocked by the browser
 from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
-from DBManager import loginDetails
+from DBManager import loginDetails, getConn
 
 app = Flask(__name__)
 CORS(app)
-init_db()
 
 @app.route("/")
 def home():
+    return render_template("sid_html.html")
+
+@app.route("/sid")
+def sid():
     return render_template("sid_html.html")
 
 @app.route("/accounts")
@@ -23,7 +26,7 @@ def accounts():
 
 @app.route("/savedDocumentsPage")
 def savedDoc():
-    return render_template("savedDocuementsPage.html")
+    return render_template("savedDocumentsPage.html")
 
 #added the POST call here because the return statement originally in this part of the code was unreachable
 @app.route("/login", methods=["POST"])
@@ -40,6 +43,13 @@ def login():
 def settings():
     return render_template("settings.html")
 
+@app.route("/upload")
+def upload():
+    return render_template("UploadPage.html")
+
+@app.route("/reviews")
+def reviews():
+    return render_template("reviews.html")
 
 # (Casey messed with this 12/05.2026) Changed the path from mainmenu to menu as mainmenu is bare as of writing with main being the fully functional main menu
 @app.route("/mainmenu")

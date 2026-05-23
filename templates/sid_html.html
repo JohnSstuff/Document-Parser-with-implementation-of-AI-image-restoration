@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Flask static CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='sid_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sid_style.css') }}">
 </head>
 
 <body>
@@ -32,7 +32,7 @@
                 <i class="fa-solid fa-gear icon"></i> Settings
             </button>
 
-            <button class="nav" data-page="/mainmenu" id="mainMenuButton">
+            <button class="nav" data-page="/sid" id="mainMenuButton">
                 <i class="fa-solid fa-house icon"></i> Main Menu
             </button>
 
@@ -97,7 +97,7 @@
 
 </div>
 
-<script src="{{ url_for('static', filename='sid_script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sid_script.js') }}"></script>
 
 </body>
 </html>

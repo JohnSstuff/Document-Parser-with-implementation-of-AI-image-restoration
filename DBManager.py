@@ -29,13 +29,10 @@ conn = getConn
 
 #basics for query management and table merging
 #Test prompt to see if it will print anything from this table (this is how we will know it was connected)
-sqlTest = "SELECT * FROM user_details" 
-
-
+#sqlTest = "SELECT * FROM user_details" 
 #creating a datafile frm this so we can see what the tables look like.
-test = pd.read_sql(sqlTest, conn)
-
-print(test)
+#test = pd.read_sql(sqlTest, conn)
+#print(test)
 
 #Table created for the saved documents page. Necessary details are in this table
 #Will have to acceptance test this as it takes a file as an input so it'll have 
@@ -51,7 +48,7 @@ def savedDocuments():
     print(savedDocs)
 
 
-def loginDetails(email, password):
+def loginDetails():
     #login table SQL (user details pretty much)
     sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
     " FROM user_details AS us"

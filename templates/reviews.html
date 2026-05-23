@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Customer Reviews</title>
-    <link rel="stylesheet" href="../CSS/reviews.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reviews.css') }}">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
             <div class="reviews-header">
 
                 <div class="logo">
-                    <a href="../HTML/sid_html.html">
+                    <a href="/sid">
                         <img src="../Img/Document_Parser_Logo.jpeg" alt="Logo">
                     </a>
                 </div>
@@ -98,7 +98,7 @@
 
     </div>
 
-    <script src="../JS/reviews.js"></script>
+    <script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
 
 </body>
 
