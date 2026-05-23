@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login</title>
 
-<link rel="stylesheet" href="../CSS/style.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 
 </head>
 
@@ -18,9 +18,9 @@
         <h1>Login</h1>
 
         <div class="top-buttons">
-            <button onclick="location.href='../HTML/account.html'">Account</button>
-            <button onclick="location.href='../HTML/settings.html'">Settings</button>
-            <button onclick="location.href='../HTML/mainmenu.html'">Main Menu</button>
+            <button onclick="location.href='/accounts'">Account</button>
+            <button onclick="location.href='/settings'">Settings</button>
+            <button onclick="location.href='/sid'">Main Menu</button>
         </div>
     </div>
 

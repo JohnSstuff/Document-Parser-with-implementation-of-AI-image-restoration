@@ -6,7 +6,11 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return render_template("main.html")
+    return render_template("sid_html.html")
+
+@app.route("/sid")
+def sid():
+    return render_template("sid_html.html")
 
 @app.route("/accounts")
 def accounts():
@@ -14,7 +18,7 @@ def accounts():
 
 @app.route("/savedDocumentsPage")
 def savedDoc():
-    return render_template("savedDocuementsPage.html")
+    return render_template("savedDocumentsPage.html")
 
 @app.route("/login")
 def login():
@@ -24,6 +28,13 @@ def login():
 def settings():
     return render_template("settings.html")
 
+@app.route("/upload")
+def upload():
+    return render_template("UploadPage.html")
+
+@app.route("/reviews")
+def reviews():
+    return render_template("reviews.html")
 
 # (Casey messed with this 12/05.2026) Changed the path from mainmenu to menu as mainmenu is bare as of writing with main being the fully functional main menu
 @app.route("/mainmenu")
