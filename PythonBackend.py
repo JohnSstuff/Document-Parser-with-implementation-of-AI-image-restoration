@@ -15,7 +15,7 @@ init_db()
 
 @app.route("/")
 def home():
-    return render_template("main.html")
+    return render_template("sid_html.html")
 
 @app.route("/accounts")
 def accounts():
