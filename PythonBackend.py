@@ -1,8 +1,17 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
 app = Flask(__name__)
+
+#immporting CORS so the port from the database being requested doesn't get blocked by the browser
+from flask_cors import CORS
+#importing the Database Manager then calling the user login funtion
+from DBManager import loginDetails
+
+app = Flask(__name__)
+CORS(app)
+init_db()
 
 @app.route("/")
 def home():
@@ -20,9 +29,16 @@ def accounts():
 def savedDoc():
     return render_template("savedDocumentsPage.html")
 
-@app.route("/login")
+#added the POST call here because the return statement originally in this part of the code was unreachable
+@app.route("/login", methods=["POST"])
 def login():
-    return render_template("login.html")
+    data = request.get_json()
+    username = data.get("email")
+    password = data.get("password")
+    if loginDetails == (username, password):
+        return jsonify({"success": True})
+    else:
+        return jsonify({"success": False})
 
 @app.route("/settings")
 def settings():
@@ -43,3 +59,4 @@ def mainmenu():
 
 if __name__ == "__main__":
     app.run(debug=True)
+    app.run(port=3306)
