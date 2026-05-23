@@ -1,6 +1,5 @@
 // JS that displays a count of the number of selected files next to the upload button
 const chosenFiles = document.getElementById("SelectFileSavedDocPage");
-
 const fileCountDisplay = document.getElementById("fileNameDisplay");
 
 chosenFiles.addEventListener("change", function() {
@@ -615,7 +614,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const fileName = documentItem.dataset.fileName;
             showModal({
                 title: "Restore",
-                message: `File Restoration feature coming soon tm.`,
+                message: `File Restoration feature will be not be avalible for the end of this project. This feature may be added in future work to the project. :(.`,
                 type: "info"
             });
         }
@@ -631,8 +630,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             showModal({
                 title: "Convert File",
-                message: `File conversion for " ${fileName}" will be avalible soon.`,
-                type: "info"
+                message: `File conversion for " ${fileName}" will be not be avalible for the end of this project. This feature may be added in future work to the project. :(`,
+                type: "danger"
             });
         }
 
@@ -648,7 +647,7 @@ document.addEventListener("DOMContentLoaded", function () {
             showModal({
                 title: "Add memo",
                 message: `Memo functionality for " ${fileName}" will be avalible soon.`,
-                type: "info"
+                type: "danger"
             });
         }
 
