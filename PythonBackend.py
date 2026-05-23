@@ -7,11 +7,11 @@ app = Flask(__name__)
 #immporting CORS so the port from the database being requested doesn't get blocked by the browser
 from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
-from DBManager import loginDetails
+from DBManager import loginDetails, getConn
 
 app = Flask(__name__)
 CORS(app)
-init_db()
+getConn()
 
 @app.route("/")
 def home():
