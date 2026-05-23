@@ -64,23 +64,23 @@ document.addEventListener("DOMContentLoaded",  function(){
     const toSavedDocs = document.getElementById("savedDocsButton")
 
     toSettings.addEventListener("click", function(){
-        window.location.href = "settings.html"
+        window.location.href = "/settings"
     });
 
     toMain.addEventListener("click", function(){
-        window.location.href = "sid_html.html"
+        window.location.href = "/sid"
     });
 
     
     toAccounts.addEventListener("click", function(){
-        window.location.href = "account.html"
+        window.location.href = "/accounts"
     });
 
     toParseDocument.addEventListener("click", function(){
-        window.location.href = "../main/HTML/JS/UploadPage.html"
+        window.location.href = ".upload"
     })
 
     toSavedDocs.addEventListener("click", function(){
-        window.location.href = "savedDocuementsPage.html"
+        window.location.href = "/savedDocuementsPage"
     })
 });
