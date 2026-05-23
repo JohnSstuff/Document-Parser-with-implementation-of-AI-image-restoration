@@ -9,12 +9,11 @@ from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
 from DBManager import loginDetails 
 
-app = Flask(__name__)
 CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("login.html")
+    return render_template("sid_html")
 
 @app.route("/sid")
 def sid():
