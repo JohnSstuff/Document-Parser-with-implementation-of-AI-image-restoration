@@ -7,7 +7,7 @@ app = Flask(__name__)
 #immporting CORS so the port from the database being requested doesn't get blocked by the browser
 from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
-from DBManager import loginDetails, getConn
+from DBManager import loginDetails 
 
 app = Flask(__name__)
 CORS(app)
@@ -31,13 +31,19 @@ def savedDoc():
 #added the POST call here because the return statement originally in this part of the code was unreachable
 @app.route("/login", methods=["POST"])
 def login():
-    data = request.get_json()
-    username = data.get("email")
-    password = data.get("password")
-    if loginDetails == (username, password):
-        return jsonify({"success": True})
-    else:
-        return jsonify({"success": False})
+    try:
+        data = request.get_json()
+        username = data['email']
+        password = data['password']
+
+        if loginDetails(username, password):
+            return jsonify({"success": True})
+        else:
+            return jsonify({"success": False})
+    except Exception as e:
+        app.logger.exception("Login failed")
+        return jsonify({'error': str(e)}), 500
+
 
 @app.route("/settings")
 def settings():

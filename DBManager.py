@@ -17,7 +17,7 @@ app = Flask(__name__)
 #Basic setup so the Manager can connect and grab info from the database
 
 def getConn():
-    conct.connect(
+    return conct.connect(
         database = "b'docuparse'", # Should this be database = "docuparse"? Or is the b needed?
         host = "127.0.0.1",
         user = "root",
@@ -25,7 +25,7 @@ def getConn():
         port = "3306"
 )
     
-conn = getConn
+conn = getConn()
 
 #basics for query management and table merging
 #Test prompt to see if it will print anything from this table (this is how we will know it was connected)
@@ -48,13 +48,25 @@ def savedDocuments():
     print(savedDocs)
 
 
-def loginDetails():
-    #login table SQL (user details pretty much)
-    sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
-    " FROM user_details AS us"
+def loginDetails(username, password):
+    #login table SQL (user details pretty much and just a test to see if the table merged with all the relevant information)
+    #sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
+    #" FROM user_details AS us"
+    #loginPage = pd.read_sql(sql2, conn)
+    #print(loginPage)
+    connect = getConn()
+    cursor = connect.cursor()
 
-    loginPage = pd.read_sql(sql2, conn)
+    cursor.execute("SELECT * FROM user_details WHERE email = %s", (username,))
+    user = cursor.fetchone()
 
-    print(loginPage)
+    cursor.close()
+    connect.close()
+
+    if not user:
+        return False
+    
+    return bcrypt.checkpw(password.encode("utf-8"), user["password_hash"].encode("utf-8"))
+
 
 #Insert code to check the database for existing passwords and account detail checks. Will do this later
