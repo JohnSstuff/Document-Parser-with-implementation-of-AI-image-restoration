@@ -15,13 +15,17 @@ app = Flask(__name__)
 #Database setup connection
 #This connection is mine(js2377) for the time being we're running this locally off of my machine
 #Basic setup so the Manager can connect and grab info from the database
-conn = conct.connect(
-    database = "b'docuparse'", # Should this be database = "docuparse"? Or is the b needed?
-    host = "127.0.0.1",
-    user = "root",
-    password = "1234",
-    port = "3306"
+
+def getConn():
+    conct.connect(
+        database = "b'docuparse'", # Should this be database = "docuparse"? Or is the b needed?
+        host = "127.0.0.1",
+        user = "root",
+        password = "1234",
+        port = "3306"
 )
+    
+conn = getConn
 
 #basics for query management and table merging
 #Test prompt to see if it will print anything from this table (this is how we will know it was connected)
@@ -34,23 +38,26 @@ test = pd.read_sql(sqlTest, conn)
 print(test)
 
 #Table created for the saved documents page. Necessary details are in this table
-#Will have to acceptance test this as it takes a file as an input so it'll have to be involved in the manual testing of the web app
-sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
-"FROM user_details AS us" \
-" RIGHT JOIN document_details AS dc " \
-"ON us.uid = dc.jid"
+#Will have to acceptance test this as it takes a file as an input so it'll have 
+#to be involved in the manual testing of the web app
+def savedDocuments():
+    sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
+    "FROM user_details AS us" \
+    " RIGHT JOIN document_details AS dc " \
+    "ON us.uid = dc.jid"
 
-savedDocs = pd.read_sql(sql1, conn)
+    savedDocs = pd.read_sql(sql1, conn)
 
-print(savedDocs)
+    print(savedDocs)
 
 
-#login table SQL (user details pretty much)
-sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
-" FROM user_details AS us"
+def loginDetails(email, password):
+    #login table SQL (user details pretty much)
+    sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
+    " FROM user_details AS us"
 
-loginPage = pd.read_sql(sql2, conn)
+    loginPage = pd.read_sql(sql2, conn)
 
-print(loginPage)
+    print(loginPage)
 
 #Insert code to check the database for existing passwords and account detail checks. Will do this later

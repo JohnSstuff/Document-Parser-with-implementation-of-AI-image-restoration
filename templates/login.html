@@ -26,14 +26,14 @@
 
 
     <!-- LOGIN BOX -->
-    <div class="parse-box">
+    <div class="parse-box" id="loginPage">
 
         <div style="display:flex; flex-direction:column; gap:15px; width:300px;">
 
-            <input type="text" placeholder="Enter username"
+            <input type="text" id="username" placeholder="Enter username"
             style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
 
-            <input type="password" placeholder="Enter password"
+            <input type="password" id="password" placeholder="Enter password"
             style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
 
             <button style="
@@ -44,7 +44,8 @@
                 font-weight:bold;
                 border-radius:8px;
                 cursor:pointer;
-            ">
+            "
+            type = "submit" id="loginButton">
                 Login
             </button>
 
