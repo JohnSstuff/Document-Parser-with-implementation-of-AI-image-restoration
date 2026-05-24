@@ -4,9 +4,6 @@ import pandas as pd
 from pandas import DataFrame
 import mysql.connector as conct
 
-#using flask as an API to try and connect the database to the front end by joining the tables using python
-from flask import Flask, render_template, request
-
 # Taken from PythonBackend.py written by ls860
 # To run the Flask application, use the following command in your terminal:
 # python -m flask --app PythonBackend run
@@ -18,7 +15,7 @@ app = Flask(__name__)
 
 def getConn():
     return conct.connect(
-        database = "b'docuparse'", 
+        database = 'docuparse', 
         host = "127.0.0.1",
         user = "root",
         password = "1234",
