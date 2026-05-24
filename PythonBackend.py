@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, jsonify
+import bcrypt
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run

@@ -3,6 +3,7 @@
 import pandas as pd
 from pandas import DataFrame
 import mysql.connector as conct
+import bcrypt
 
 from flask import Flask
 
