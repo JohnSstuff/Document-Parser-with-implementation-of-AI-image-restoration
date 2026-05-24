@@ -4,6 +4,8 @@ import pandas as pd
 from pandas import DataFrame
 import mysql.connector as conct
 
+from flask import Flask
+
 # Taken from PythonBackend.py written by ls860
 # To run the Flask application, use the following command in your terminal:
 # python -m flask --app PythonBackend run

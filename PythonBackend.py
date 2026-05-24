@@ -13,7 +13,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("sid_html")
+    return render_template("login.html")
 
 @app.route("/sid")
 def sid():
@@ -63,4 +63,4 @@ def mainmenu():
 
 if __name__ == "__main__":
     app.run(debug=True)
-    app.run(port=3306)
+    app.run(port=5000)
