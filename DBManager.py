@@ -18,7 +18,7 @@ app = Flask(__name__)
 
 def getConn():
     return conct.connect(
-        database = "b'docuparse'", # Should this be database = "docuparse"? Or is the b needed?
+        database = "b'docuparse'", 
         host = "127.0.0.1",
         user = "root",
         password = "1234",
