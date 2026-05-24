@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, jsonify
+import bcrypt
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
@@ -9,7 +10,6 @@ from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
 from DBManager import loginDetails 
 
-app = Flask(__name__)
 CORS(app)
 
 @app.route("/")
@@ -64,4 +64,4 @@ def mainmenu():
 
 if __name__ == "__main__":
     app.run(debug=True)
-    app.run(port=3306)
+    app.run(port=5000)
