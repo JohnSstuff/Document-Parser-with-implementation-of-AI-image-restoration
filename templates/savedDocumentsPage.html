@@ -5,8 +5,6 @@
     <head>
         <!-- Connects to css stylesheet -->
         <link rel="stylesheet" href="{{ url_for('static', filename='css/savedDocuementsPage.css') }}" />
-        <!-- Connects to JavaScript file -->
-        <script src="{{ url_for('static', filename='js\savedDocuementsPage.js') }}" defer></script>
         <title>Saved Documents</title>
         <!-- link for magnifying glass from "Font Awesome" -->
          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -34,19 +32,19 @@
                 <!-- (Code from other webpages) Navigation buttons to other parts of the website -->
                 <div class="top-buttons">
                         <button onclick="window.location.href='/sid'" title="Go back to the main menu">
-                            <span class="icon"></span><span id="backBtn">Back</span>
+                            <span class="fa-solid fa-arrow-left icon"></span><span id="backBtn">Back</span>
                         </button>
 
                         <button onclick="window.location.href='/accounts'" title="Go to your account page">
-                            <span class="icon"></span><span id="navAccount">Account</span>
+                            <span class="fa-solid fa-user icon"></span><span id="navAccount">Account</span>
                         </button>
 
                         <button onclick="window.location.href='/settings'" title="Go to your settings page">
-                            <span class="icon"></span><span id="navSettings">Settings</span>
+                            <span class="fa-solid fa-gear icon"></span><span id="navSettings">Settings</span>
                         </button>
 
                         <button onclick="window.location.href='/sid'" title="Go to the main menu">
-                            <span class="icon"></span><span id="navMain">Main Menu</span>
+                            <span class="fa-solid fa-house icon"></span><span id="navMain">Main Menu</span>
                         </button>
                 </div>
 
@@ -172,7 +170,7 @@
             <!-- Div class for the left side of the footer -->
             <div class="LeftFooter">
                 <!-- Home Page Btn for  footer -->
-                <div class="homepageBtn" onclick="window.location.href='/mainmenu'">
+                <div class="homepageBtn" onclick="window.location.href='/sid'">
                     <!-- Check HREF when home pages are uploaded -->
                     <a class="BackButton" title="Return to the Homepage.">Back</a>
                 </div>
@@ -206,6 +204,9 @@
 
         </section>
 
+
+        <!-- Connects to JavaScript file -->
+        <script src="{{ url_for('static', filename='js/savedDocuementsPage.js') }}" defer></script>
     </body>
 
 </html>

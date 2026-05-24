@@ -59,11 +59,19 @@ body {
 /* CSS From Sids Webpage, for navigation buttons to other webpages */
 
 /* TOP BUTTONS */
+.top-buttons {
+    display: flex;
+    gap: 10px;
+}
+
 .top-buttons button {
+    display: flex;
+    align-items: center;
     background-color: #ddc113;
     color: white;
     border: none;
     padding: 12px 18px;
+    gap: 8px;
     margin-left: 15px;
     cursor: pointer;
     border-radius: 8px;
@@ -954,7 +962,7 @@ body {
     position: relative;
     /* bottom: 20px; */
     /* right: 20px; */
-    z-index: 1000;
+    z-index: 10000;
 }
 /* To keep things hidden until the button is clicked */
 #aiAssistant .ai-content {
@@ -1065,8 +1073,8 @@ body {
 
 /* ----------------- Responsive Page Styles ----------------- */
 
-/* Sets the max width for every section */
-@media (max-width: 1024px) {
+    /* Sets the max width for every section */
+    @media (max-width: 1024px) {
 
     /* Adds an optional scroll if the page gets too small */
     body {
@@ -1084,12 +1092,26 @@ body {
     }
  
     .RightHeader {
-        /* grid-column: 1 / -1;  Bring this back if logo stuff mucks up*/
         justify-self: center;
-        flex-direction: column;
         width: 100%;
-        align-items: stretch;
     }
+
+    /* Makes the top buttons display in a 2x2 grid when the page is small */
+    .top-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* Makes the top buttons fit nicer */
+    .top-buttons button {
+        width: 100%;
+        justify-content: center;
+        /* margin-left: 0; */
+    }
+    
 
     .DocumentsSection {
         flex-direction: column;
