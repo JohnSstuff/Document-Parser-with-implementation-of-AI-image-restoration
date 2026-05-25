@@ -19,8 +19,8 @@ function loginHandler(e){
         if(data.success) {
             // Redirect to the hompage 
             // I replaced the flask code here but I need to ask John if that flask code is intended/required OR if this code is ok
-            // return render_template('sid_html.html')
-            window.location.href = "/sid_html";
+            // return render_template('sid_html.html') * failed attempt
+            window.location.href = "templates/sid_html.html";
 
         } else{
             // Show the popup modal for failed login attempt

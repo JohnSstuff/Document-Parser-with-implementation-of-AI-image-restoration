@@ -56,7 +56,7 @@ def loginDetails(email, password):
     #loginPage = pd.read_sql(sql2, conn)
     #print(loginPage)
     connect = getConn()
-    cursor = connect.cursor()
+    cursor = connect.cursor(dictionary=True)
 
     cursor.execute("SELECT * FROM user_details WHERE email = %s", (email,))
     user = cursor.fetchone()
@@ -67,7 +67,7 @@ def loginDetails(email, password):
     if not user:
         return False
     
-    hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
-    conct.store(hashed.decode("utf-8"))
+    print(f"DB password: '{user['password']}'")
+    print(f"Entered Password: '{password}'")
 
-    return bcrypt.checkpw(password.encode("utf-8"), user_details[4].encode("utf-8"))
+    return user["password"] == password
