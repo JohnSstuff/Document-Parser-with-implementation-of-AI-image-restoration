@@ -1,7 +1,19 @@
 console.log("js loaded");
-console.log(document.getElementById("loginButton"));
 
-function loginHandler(e){
+const loginButton = document.getElementById("loginButton");
+
+if (loginButton) {
+    loginButton.addEventListener("click", loginHandler);
+}
+
+// Modal elements
+const modal = document.getElementById("confirmModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalMessage = document.getElementById("modalMessage");
+const modalConfirmButton = document.getElementById("modalConfirm");
+
+// Login function
+function loginHandler(e) {
     e.preventDefault();
 
     const email = document.getElementById("username").value;
@@ -9,54 +21,63 @@ function loginHandler(e){
 
     fetch("/login", {
         method: "POST",
-        headers: {"Content-Type": "application/json"}, //Added a CAPITAL C for content type after reccomendation, please check if this breaks stuff
-        body: JSON.stringify({email, password})
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
     })
     .then(function(response) {
         return response.json();
     })
     .then(function(data) {
-        if(data.success) {
-            // Redirect to the hompage 
-            // I replaced the flask code here but I need to ask John if that flask code is intended/required OR if this code is ok
-            // return render_template('sid_html.html') * failed attempt
-            window.location.href = "templates/sid_html.html";
 
-        } else{
-            // Show the popup modal for failed login attempt
+        if (data.success) {
+
+            // Redirect after successful login
+            window.location.href = "/sid";
+
+        } else {
+
+            // Failed login popup
             showModal(
                 "Login Failed",
-                "Incorrect email or Password. Please try again."
+                "Incorrect email or password. Please try again."
             );
         }
-    }) 
+    })
+    .catch(function(error) {
+        console.log("Login error:", error);
+
+        showModal(
+            "Server Error",
+            "Unable to connect to the server."
+        );
+    });
 }
-document.getElementById("loginButton").addEventListener("click", loginHandler);
 
+// Show modal function
+function showModal(title, message) {
 
-// Modal Elements (Need to grab these for the modal to work)
-const modal = document.getElementById("confirmModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalMessage = document.getElementById("modalMessage");
-const modalConfirmButton = document.getElementById("modalConfirm");
-
-
-// Function to show the modal
-function showModal( title, message) {
     modalTitle.textContent = title;
     modalMessage.textContent = message;
 
-    // Removes the hidden class so the popup appears
     modal.classList.remove("hidden");
 }
 
-// Function to make OK button CLOSE the modal
-modalConfirm.addEventListener("click", function() {
-    modal.classList.add("hidden");
-});
+// Close modal
+if (modalConfirmButton) {
+    modalConfirmButton.addEventListener("click", function() {
+        modal.classList.add("hidden");
+    });
+}
+
 
 
 // OLD JS CODE FOR MODAL PUT HERE JUST IN CASE CASEY BREAKS EVERYTHING (Please blame John instead if things go wrong, casey is just a poor innocent soul who can do no wrong)
+//update, it worked. Thanks Casey :)
 // .then(function(data) {
 //         if(data.success) {
 //             showModal({
