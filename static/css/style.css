@@ -1353,14 +1353,14 @@ body.text-large .site-logo h1 {
     border-radius: 6px;
     border: none;
     /* Is pink to show if there is a major issue, if things are working you will never see it */
-    background: #d32f8f;
+    background: #ddc113;
     color: white;
     cursor: pointer;
 }
 
 /* Hover effect for success popup modals */
 .ModalConfirm:hover {
-    background: #27ae60;
+    background: #b8a10d;
 }
 
 
