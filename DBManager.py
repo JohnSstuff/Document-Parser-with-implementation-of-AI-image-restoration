@@ -48,7 +48,8 @@ def savedDocuments():
     print(savedDocs)
 
 
-def loginDetails(username, password):
+#Insert code to check the database for existing passwords and account detail checks. Will do this later
+def loginDetails(email, password):
     #login table SQL (user details pretty much and just a test to see if the table merged with all the relevant information)
     #sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
     #" FROM user_details AS us"
@@ -57,7 +58,7 @@ def loginDetails(username, password):
     connect = getConn()
     cursor = connect.cursor()
 
-    cursor.execute("SELECT * FROM user_details WHERE email = %s", (username,))
+    cursor.execute("SELECT * FROM user_details WHERE email = %s", (email,))
     user = cursor.fetchone()
 
     cursor.close()
@@ -66,7 +67,7 @@ def loginDetails(username, password):
     if not user:
         return False
     
-    return bcrypt.checkpw(password.encode("utf-8"), user["password_hash"].encode("utf-8"))
+    hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+    conct.store(hashed.decode("utf-8"))
 
-
-#Insert code to check the database for existing passwords and account detail checks. Will do this later
+    return bcrypt.checkpw(password.encode("utf-8"), user_details[4].encode("utf-8"))
