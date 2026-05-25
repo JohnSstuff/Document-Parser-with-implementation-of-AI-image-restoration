@@ -10,6 +10,7 @@ html, body {
     min-width: max(700px, 50vw);
 }
 
+/* Helps organise the page and stop overflow issues, also sets font and background */
 body {
     display: flex;
     flex-direction: column;
@@ -18,12 +19,13 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
+/* Helps elements fit into their spaces */
 .HeaderBar,
 .Footer {
     flex-shrink: 0;
 }
 
-/* Global attribute for hiding everything */
+/* Global attribute for hiding everything, if this does not exist then there may be issues with the popup modals */
 .hidden {
     display: none !important;
 }
@@ -1053,7 +1055,6 @@ body {
     font-size: 15px;
     transition: all 0.25s ease;
     cursor: pointer;
-    /* border: 2px solid #000; */
 }
 
 /* Hover effect for the back button */
