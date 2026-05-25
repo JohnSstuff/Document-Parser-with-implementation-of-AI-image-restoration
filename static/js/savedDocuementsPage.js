@@ -872,8 +872,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+
     // ----------------- Universal Popup Modal JS (Buttons and dropdown menu options) --------------
 
+    // These all grab the elements used or needed by the popup modls 
     const modal = document.getElementById("confirmModal");
     const modalConfirm = document.getElementById("modalConfirm");
     const modalCancel = document.getElementById("modalCancel");
@@ -882,8 +885,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalBox = document.getElementById("modalBox");
     const modalIcon = document.getElementById("modalIcon");
 
+    // Helps with setting the modal back to being hidden after an action is taken (Confirm or Cancel or Clicking outside the modal)
     let modalCallback = null;
 
+    // This function shows the modal and allows for customisation based off the given elements within the popup (Based on their type)
     function showModal({
         title = "Notice",
         message = "",
@@ -893,6 +898,8 @@ document.addEventListener("DOMContentLoaded", function () {
         onConfirm = null
     })
 
+
+    // CHECKTHIS
     {
         // Modal popup safety check (Modal popus no longer appearing fsr)
         if (!modal || !modalBox || !modalConfirm || !modalIcon) {
@@ -950,14 +957,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // Listens for the aiAssistant button to be clicked
     const aiAssistant = document.getElementById("aiAssistant");
 
-    // Grab all elements
+    // Grab all elements relating to the ai assistant, and adds event listeners to them to make the ai assistant function properly
     if(aiAssistant) {
         const aibutton = aiAssistant.querySelector(".AIAssistanceBtn");
         const aiContent = aiAssistant.querySelector(".ai-content");
         const answerBox = aiAssistant.querySelector(".answer-box");
         const questions = aiAssistant.querySelectorAll(".question");
 
-        // Open the help menu
+        // Opens the help menu
         aibutton.addEventListener("click", function(e) {
             e.stopPropagation();
             aiContent.classList.toggle("open");
@@ -1010,6 +1017,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // ---------------- End of db section ------------------------
 
 
+
+
+    // -------------- Test adding section ----------------
 
     // Test Add folders
 

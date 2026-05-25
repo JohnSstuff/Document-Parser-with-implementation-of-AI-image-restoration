@@ -31,18 +31,22 @@
             <div class="RightHeader">
                 <!-- (Code from other webpages) Navigation buttons to other parts of the website -->
                 <div class="top-buttons">
+                        <!-- Back button -->
                         <button onclick="window.location.href='/sid'" title="Go back to the main menu">
                             <span class="fa-solid fa-arrow-left icon"></span><span id="backBtn">Back</span>
                         </button>
 
+                        <!-- Account page button -->
                         <button onclick="window.location.href='/accounts'" title="Go to your account page">
                             <span class="fa-solid fa-user icon"></span><span id="navAccount">Account</span>
                         </button>
 
+                        <!-- Settings page button -->
                         <button onclick="window.location.href='/settings'" title="Go to your settings page">
                             <span class="fa-solid fa-gear icon"></span><span id="navSettings">Settings</span>
                         </button>
 
+                        <!-- Home page/main menu button -->
                         <button onclick="window.location.href='/sid'" title="Go to the main menu">
                             <span class="fa-solid fa-house icon"></span><span id="navMain">Main Menu</span>
                         </button>
@@ -52,6 +56,7 @@
 
         </section>
 
+        <!-- This section will dislay everything related to the saved documents -->
         <section class="DocumentsSection">    
             <!-- This div will display all of the saved documents -->
             <div class="SavedDocuments">
@@ -119,6 +124,7 @@
                     </div>
                 </div>
 
+                <!-- Handles both the folder area and the files area -->
                 <div class="SavedStuff">
                     <!-- Folder Section -->
                     <div class="FolderSection">
@@ -178,7 +184,7 @@
 
             <!-- Div class for the center of the footer -->
             <div class="CentralFooter">
-                <!-- Temp Copyright text -->
+                <!-- Copyright text -->
                 <p>Copyright © 2026 DocuParse. All rights reserved.</p>
             </div>
 
@@ -196,6 +202,7 @@
                         <li class="question" data-answer="rename">How do I rename a file or folder?</li>
                         <!-- Add more questions here as things improve casey!!!! -->
                     </ul>
+                    <!-- Some text to instruct the user, will be replaced when the user presses a question -->
                     <div class="answer-box">Please choose an option...</div>
 
                 </div>
@@ -205,7 +212,7 @@
         </section>
 
 
-        <!-- Connects to JavaScript file -->
+        <!-- Connects to JavaScript file, needs to be at the bottom of the page so it loads after the HTML -->
         <script src="{{ url_for('static', filename='js/savedDocuementsPage.js') }}" defer></script>
     </body>
 
