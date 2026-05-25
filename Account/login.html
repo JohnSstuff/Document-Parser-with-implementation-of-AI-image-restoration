@@ -1,58 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login</title>
-
-<link rel="stylesheet" href="style.css" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="container">
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1>Login</h1>
+  <div class="header">
+    <h1>Login</h1>
 
-        <div class="top-buttons">
-            <button onclick="location.href='account.html'">Account</button>
-            <button onclick="location.href='settings.html'">Settings</button>
-            <button onclick="location.href='mainmenu.html'">Main Menu</button>
+    <div class="top-buttons">
+      <button onclick="window.location.href='account.html'">Account</button>
+      <button onclick="window.location.href='settings.html'">Settings</button>
+      <button onclick="window.location.href='main.html'">Main Menu</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="left-section">
+      <div class="parse-box" style="height: 350px; background-image:none; color:#333;">
+
+        <div style="display:flex; flex-direction:column; gap:18px; width:320px;">
+
+          <input id="loginUsername" type="text" placeholder="Enter username"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+          <input id="loginPassword" type="password" placeholder="Enter password"
+            style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+          <button onclick="login()" style="
+            background-color:#ffffff;
+            color:#ddc113;
+            border:2px solid #ddc113;
+            padding:12px;
+            border-radius:10px;
+            font-weight:600;
+            cursor:pointer;
+            font-size:16px;
+          ">
+            Login
+          </button>
+
+          <p id="loginMessage" style="text-align:center; font-size:15px; color:#333;"></p>
+
+          <p style="text-align:center; font-size:15px; color:#333;">
+            Don’t have an account?
+            <a href="signup.html" style="color:#ddc113; font-weight:600;">
+              Sign Up
+            </a>
+          </p>
+
         </div>
+
+      </div>
     </div>
 
-
-    <!-- LOGIN BOX -->
-    <div class="parse-box">
-
-        <div style="display:flex; flex-direction:column; gap:15px; width:300px;">
-
-            <input type="text" placeholder="Enter username"
-            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
-
-            <input type="password" placeholder="Enter password"
-            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
-
-            <button style="
-                padding:12px;
-                border:none;
-                background:#ffffff;
-                color:#ddc113;
-                font-weight:bold;
-                border-radius:8px;
-                cursor:pointer;
-            ">
-                Login
-            </button>
-
-        </div>
-
+    <div class="reviews">
+      Login Panel
     </div>
 
+  </div>
 </div>
+
+<script src="applySettings.js"></script>
+
+<script>
+function login() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  const savedUser = JSON.parse(localStorage.getItem("user"));
+
+  if (!username || !password) {
+    message.textContent = "Please enter your username and password.";
+    message.style.color = "red";
+    return;
+  }
+
+  if (!savedUser) {
+    message.textContent = "No account found. Please sign up first.";
+    message.style.color = "red";
+    return;
+  }
+
+  if (username === savedUser.username && password === savedUser.password) {
+    message.textContent = "Login successful.";
+    message.style.color = "green";
+
+    setTimeout(() => {
+      window.location.href = "main.html";
+    }, 800);
+  } else {
+    message.textContent = "Invalid username or password.";
+    message.style.color = "red";
+  }
+}
+</script>
 
 </body>
 </html>

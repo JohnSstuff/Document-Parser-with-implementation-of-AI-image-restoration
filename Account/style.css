@@ -640,3 +640,19 @@ body.text-large .mainTitle,
 body.text-large .site-logo h1 {
     font-size: 52px !important;
 }
+.switchText{
+    margin-top:20px;
+    text-align:center;
+    color:#333;
+    font-size:16px;
+}
+
+.switchText a{
+    color:#ddc113;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.switchText a:hover{
+    text-decoration:underline;
+}

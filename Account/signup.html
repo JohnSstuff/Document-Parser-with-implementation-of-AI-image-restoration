@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="site-logo">
+        <h1 id="titleSignup">Sign Up</h1>
+      </div>
+
+      <div class="top-buttons">
+        <button onclick="window.location.href='login.html'">Login</button>
+        <button onclick="window.location.href='account.html'">Account</button>
+        <button onclick="window.location.href='settings.html'">Settings</button>
+        <button onclick="window.location.href='mainmenu.html'">Main Menu</button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-section">
+        <div class="parse-box" style="height: 420px; background-image: none; color: #333;">
+          
+          <div style="display:flex; flex-direction:column; gap:18px; width:340px;">
+
+            <input type="text" placeholder="Enter username"
+              style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+            <input type="email" placeholder="Enter email"
+              style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+            <input type="password" placeholder="Enter password"
+              style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+            <input type="password" placeholder="Confirm password"
+              style="padding:12px; border-radius:10px; border:2px solid #ddc113; font-size:16px;">
+
+            <button onclick="window.location.href='login.html'" style="
+              background-color:#ffffff;
+              color:#ddc113;
+              border:2px solid #ddc113;
+              padding:12px;
+              border-radius:10px;
+              font-weight:600;
+              cursor:pointer;
+              font-size:16px;
+            ">
+              Sign Up
+            </button>
+
+            <p style="text-align:center; font-size:15px; color:#333;">
+              Already have an account?
+              <a href="login.html" style="color:#ddc113; font-weight:600;">Login</a>
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="reviews">
+        Sign Up Panel
+      </div>
+    </div>
+  </div>
+
+  <script src="applySettings.js"></script>
+</body>
+</html>
