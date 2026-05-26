@@ -1,68 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <!-- Defines the character encoding for the webpage -->
     <meta charset="UTF-8">
+
+    <!-- Title shown on the browser tab -->
     <title>Document Parser</title>
 
-    <!-- Font Awesome (external, NOT url_for) -->
+    <!-- Imports Font Awesome library for icons used throughout the interface -->
+    <!-- External CDN (online library) is used instead of Flask url_for because it is an online library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Flask static CSS -->
+    <!-- Connects the external CSS file from Flask static folder -->
+    <!-- Controls the overall styling and layout of the webpage -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sid_style.css') }}">
+
 </head>
 
 <body>
 
+<!-- Main container wrapping the entire webpage content -->
 <div class="container">
 
+    <!-- Header section containing logo and navigation buttons -->
     <header class="header">
+
+        <!-- Website logo section -->
         <h1 class="site-logo">
+
+            <!-- Clicking the logo redirects user to homepage -->
             <a href="/">
+
+                <!-- Loads the logo image from Flask static folder -->
                 <img src="{{ url_for('static', filename='img/Document_Parser_Logo.jpeg') }}" alt="Logo">
+
             </a>
         </h1>
 
+        <!-- Top navigation button section -->
         <div class="top-buttons">
 
+            <!-- Account navigation button -->
+            <!-- data page stores the route for JavaScript navigation -->
             <button class="nav" data-page="/accounts" id="accountButton">
+
+                <!-- Font Awesome user icon -->
                 <i class="fa-solid fa-user icon"></i> Account
+
             </button>
 
+            <!-- Settings navigation button -->
             <button class="nav" data-page="/settings" id="settingsButton">
+
+                <!-- Font Awesome settings icon -->
                 <i class="fa-solid fa-gear icon"></i> Settings
+
             </button>
 
+            <!-- Main Menu navigation button -->
             <button class="nav" data-page="/sid" id="mainMenuButton">
+
+                <!-- Font Awesome home icon -->
                 <i class="fa-solid fa-house icon"></i> Main Menu
+
             </button>
 
         </div>
     </header>
 
+    <!-- Main content section of the webpage -->
     <div class="main-content">
 
+        <!-- Left side section containing parser and document features -->
         <div class="left-section">
 
+            <!-- Main Parse Document button -->
+            <!-- Redirects user to upload page -->
             <div class="parse-box nav" data-page="/upload" id="parseButton">
+
+                <!-- Extra styling layer for visual effects -->
                 <div class="extra-layer">
+
+                    <!-- Envelope icon representing document upload/parsing -->
                     <i class="fa-solid fa-envelope icon"></i> Parse Document
+
                 </div>
             </div>
 
+            <!-- Additionally, I found the textures from the url, https://www.transparenttextures.com/-->
+
+            <!-- Bottom row section containing saved documents and smaller shortcut boxes -->
             <div class="bottom-row">
 
+                <!-- Saved Documents navigation box -->
                 <div class="saved-box nav" data-page="/savedDocumentsPage" id="savedDocsButton">
+
+                    <!-- Folder icon used for saved files -->
                     <i class="fa-solid fa-folder icon"></i> Saved Documents
+
                 </div>
 
+                <!-- Right-side smaller feature boxes -->
                 <div class="right-small-boxes">
 
+                    <!-- Quick access Account box -->
                     <div class="small-box nav" data-page="/accounts">
+
+                        <!-- User icon -->
                         <i class="fa-solid fa-user icon"></i> Account
+
                     </div>
 
+                    <!-- Language selection box -->
                     <div class="small-box nav" data-page="/language">
+
+                        <!-- Globe icon represents language settings -->
                         <i class="fa-solid fa-globe icon"></i> Language
+
                     </div>
 
                 </div>
@@ -71,24 +126,47 @@
 
         </div>
 
-        <!-- Main Review Panel -->
+        <!-- Customer reviews panel -->
+        <!-- Allows users to navigate to reviews page -->
         <div class="reviews nav" data-page="/reviews">
+
+            <!-- Star icon represents ratings/reviews -->
             <i class="fa-solid fa-star icon"></i> Customer Reviews
+
         </div>
+
+        <!-- AI assistant / Quick Help section -->
+        <!--Additionally, AI-assistant could have been edited/made, so it could answer real time questions from users, and specific ones if need be too-->
 
         <div class="ai-assistant" id="aiAssistant">
 
+            <!-- Small visible assistant label -->
             <span class="ai-icon">Quick Help</span>
 
+            <!-- Hidden help content -->
+            <!-- Initially hidden using inline CSS display:none -->
             <div class="ai-content" style="display: none;">
+
+                <!-- Help center heading -->
                 <h3>Help Center</h3>
+
+                <!-- List of selectable help questions -->
                 <ul>
+
+                    <!-- Frequently asked questions -->
                     <li class="question">How to parse a document?</li>
                     <li class="question">Where are saved files?</li>
                     <li class="question">Change language?</li>
                     <li class="question">Update account info?</li>
+
                 </ul>
+
+                <!-- Area where answers will be dynamically displayed -->
+                 <!-- Even if the Q/A are hardcoded, its dynamic because the questions pop up after the users chooses the question-->
+                  <!-- Displayed dynamically at runtime-->
+
                 <div class="answer-box">Please choose an option...</div>
+
             </div>
 
         </div>
@@ -97,6 +175,8 @@
 
 </div>
 
+<!-- Links the external JavaScript file from Flask static folder -->
+<!-- Handles navigation, interactions, and dynamic behaviour -->
 <script src="{{ url_for('static', filename='js/sid_script.js') }}"></script>
 
 </body>
