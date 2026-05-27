@@ -41,9 +41,10 @@
                 <h1>Your Input</h1>
                 <textarea name="paste text" id="TextPaste">Paste your text here</textarea>
                 <br>
-                <form action="">
-                    <input type="text">
-                    <button id="UploadButton">upload file</button>
+                <form action="/parse" method="POST" enctype="multipart/form-data">
+                    <input type="text" name="text">
+                    <input type="file" name="file" id="select" accept="image/png, image/jpeg">
+                    <button type="submit" id="UploadButton">upload file</button>
                 </form>
             </div>
         </div>
