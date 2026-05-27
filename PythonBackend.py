@@ -8,6 +8,7 @@ from flask import Flask, render_template, request, send_file
 import cv2
 import numpy as np
 import os
+import tempfile
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
@@ -108,7 +109,7 @@ def parse():
 
     #desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     #filePath = os.path.join(desktop, fileName)
-    filePath = fileName
+    filePath = os.path.join(tempfile.gettempdir(), fileName)
 
     pdf = canvas.Canvas(filePath)
     pdf.setTitle(documentTitle)
