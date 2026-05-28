@@ -128,10 +128,10 @@ document.addEventListener("DOMContentLoaded",  function(){
         window.location.href = "/accounts"
     });
 
-    // Redirects user to the upload/parse document page
-    toParseDocument.addEventListener("click", function(){
-        window.location.href = ".upload"
-    })
+     // Redirects user to the upload/parse document page
+      toParseDocument.addEventListener("click", function(){
+        document.getElementById("popup").style.display = "block";
+      })
 
     // Redirects user to the saved documents page
     toSavedDocs.addEventListener("click", function(){

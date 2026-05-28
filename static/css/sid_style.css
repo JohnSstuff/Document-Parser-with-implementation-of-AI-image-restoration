@@ -176,6 +176,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     border-radius: 16px;
     font-size: 26px;
     font-weight: 700;
@@ -308,4 +309,40 @@ body {
 .small-box .icon,
 .reviews .icon {
     color: #ddc113;  /* gold */
+    align-items: center;
+    justify-content: center;
+}
+
+.popupbox
+{
+    display: none;
+    text-align: center;
+    align-items: center;
+    background-color: #ddc113;
+}
+
+input
+{
+    background-color: #ddc113;
+    font-size: x-large;
+    width: 250px;
+}
+
+#select
+{
+    background-color: #ddc113;
+    width: 30px;
+    height: 30px;
+}
+
+#UploadButton {
+    background-color: #ddc113;
+    width: 245px;
+    font-size: x-large;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid #eee;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 12px;
 }
