@@ -129,12 +129,17 @@ document.addEventListener("DOMContentLoaded",  function(){
     });
 
      // Redirects user to the upload/parse document page
-      toParseDocument.addEventListener("click", function(){
-        document.getElementById("popup").style.display = "block";
-      })
+    //   toParseDocument.addEventListener("click", function(){
+    //     window.location.href = "/upload"
+    //   })
 
     // Redirects user to the saved documents page
     toSavedDocs.addEventListener("click", function(){
         window.location.href = "/savedDocuementsPage"
     })
 });
+
+function openForm()
+{
+    document.getElementById("popup").style.display = "block";
+}

@@ -77,23 +77,22 @@
 
             <!-- Main Parse Document button -->
             <!-- Redirects user to upload page -->
-            <div class="parse-box nav" id="parseButton">
+            <div class="parse-box" onclick="openForm()" id="parseButton">
 
                 <!-- Extra styling layer for visual effects -->
                 <div class="extra-layer">
 
                     <!-- Envelope icon representing document upload/parsing -->
                     <i class="fa-solid fa-envelope icon"></i> Parse Document
-
-
-                    <div class="popupbox" id="popup">
-                        <form action="/parse" method="POST" enctype="multipart/form-data">
-                            <input type="text" name="text">
-                            <input type="file" name="file" id="select" accept="image/png, image/jpeg">
-                            <button type="submit" id="UploadButton">upload file</button>
-                        </form>
-                    </div>
                 </div>
+            </div>
+
+            <div class="popupbox" id="popup">
+                <form action="/parse" method="POST" enctype="multipart/form-data">
+                    <input type="text" name="text">
+                        <input type="file" name="file" id="select" accept="image/png, image/jpeg">
+                        <button type="submit" id="UploadButton">upload file</button>
+                </form>
             </div>
 
             <!-- Additionally, I found the textures from the url, https://www.transparenttextures.com/-->
