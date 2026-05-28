@@ -103,8 +103,7 @@ def parse():
 
     fileName = (text + ".pdf")
     documentTitle = "testOutputTitle"
-    title = "title"
-    subTitle = "subtitle"
+    title = "Your Parsed Output"
     textLines = tes.splitlines()
 
     #desktop = os.path.join(os.path.expanduser("~"), "Desktop")
@@ -116,10 +115,6 @@ def parse():
 
     pdf.setFont("Helvetica-Bold", 16)
     pdf.drawCentredString(300, 770, title)
-
-    pdf.setFillColorRGB(0, 0, 255)
-    pdf.setFont("Courier-Bold", 14)
-    pdf.drawCentredString(290, 720, subTitle)
 
     #an actual line at the top of the page
     pdf.line(30, 710, 550, 710)
