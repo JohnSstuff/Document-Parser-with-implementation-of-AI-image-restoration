@@ -319,6 +319,8 @@ body {
     text-align: center;
     align-items: center;
     background-color: #ddc113;
+    position: absolute;
+    z-index: 1;
 }
 
 input

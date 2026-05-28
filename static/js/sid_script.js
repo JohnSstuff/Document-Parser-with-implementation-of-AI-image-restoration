@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded",  function(){
 
     // Redirects user to the saved documents page
     toSavedDocs.addEventListener("click", function(){
-        window.location.href = "/savedDocuementsPage"
+        window.location.href = "/savedDocumentsPage"
     })
 });
 
