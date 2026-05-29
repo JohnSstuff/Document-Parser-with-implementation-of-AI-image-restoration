@@ -37,15 +37,15 @@ conn = getConn()
 #Table created for the saved documents page. Necessary details are in this table
 #Will have to acceptance test this as it takes a file as an input so it'll have 
 #to be involved in the manual testing of the web app
-def savedDocuments():
-    sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
-    "FROM user_details AS us" \
-    " RIGHT JOIN document_details AS dc " \
-    "ON us.uid = dc.jid"
+# def savedDocuments():
+#     sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
+#     "FROM user_details AS us" \
+#     " RIGHT JOIN document_details AS dc " \
+#     "ON us.uid = dc.jid"
 
-    savedDocs = pd.read_sql(sql1, conn)
+#     savedDocs = pd.read_sql(sql1, conn)
 
-    print(savedDocs)
+#     print(savedDocs)
 
 
 #Insert code to check the database for existing passwords and account detail checks. Will do this later
@@ -71,3 +71,59 @@ def loginDetails(email, password):
     print(f"Entered Password: '{password}'")
 
     return user["password"] == password
+
+
+
+
+
+# Save Function for saving documents 
+def saveDocument(file_name, file_path, file_type, file_size):
+
+    connect = getConn()
+    cursor = connect.cursor()
+
+    sql = """
+    INSERT INTO document_details
+    (job_name, date_created, file_path, docu_type, docu_size, ai_restored)
+    VALUES (%s, CURDATE(), %s,%s, %s, %s)
+    """
+
+    values = (
+        file_name,
+        file_path,
+        file_type,
+        file_size,
+        False
+    )
+
+    cursor.execute(sql, values)
+
+    connect.commit()
+
+    cursor.close()
+    connect.close()
+
+
+# Function to GET the documents 
+def getDocuments():
+    connect = getConn()
+    cursor = connect.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT 
+                        jid,
+                        job_name,
+                        file_path,
+                        docu_type,
+                        docu_size,
+                        date_created,
+                        is_favorite
+                   FROM document_details
+                   """)
+    
+    documents = cursor.fetchall()
+
+    cursor.close()
+    connect.close()
+
+    return documents

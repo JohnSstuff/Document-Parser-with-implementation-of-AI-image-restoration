@@ -320,18 +320,37 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // This section will handle the documents and how they function
-    function createDocumentElement(fileName) {
-        const doc = document.createElement("div");
-        doc.className = "DocumentItem";
-        doc.setAttribute("draggable", true);
+    function createDocumentElement(docData) {
 
-        //Recommended by friend for future use when backend working
-        // doc.dataset.filename = fileName
+        // Test log remove later
+        console.log("Creating document:", docData);
+        
+        const fileName = docData.job_name;
+
+        const element = document.createElement("div");
+        
+        element.className = "DocumentItem";
+
+        // To make sure that the document loads as a fav
+        if (docData.is_favorite) {
+            element.classList.add("favorited");
+        }
+
+        element.setAttribute("draggable", true);
+
+        element.dataset.fileName = docData.job_name;
+        element.dataset.filePath = docData.file_path;
+        element.dataset.fileId = docData.jid;
+        element.dataset.fileType = docData.docu_type;
+        element.dataset.fileSize = docData.docu_size;
+        element.dataset.dateCreated = docData.date_created;
 
         // Sets the HTML for the file
-        doc.innerHTML =  `
+        element.innerHTML =  `
             <button class="FavIcon" title="Favorite this File">
-                <i class="fa-regular fa-heart HeartIcon"></i>
+                <i class="${docData.is_favorite ? 'fa-solid' : 'fa-regular'} fa-heart HeartIcon"
+                style="${docData.is_favorite ? 'color:red;' : ''}">
+                </i>
             </button>
 
             <button class="KebabIcon" title="Click to open all file options">
@@ -375,35 +394,82 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             `;
 
-            return doc;
+            return element;
     }
 
     // Adds the file
-    function addDocument(fileName) {
+    function addDocument(doc) {
         removeEmptyState();
-        const docElement = createDocumentElement(fileName);
+        
+        const docElement = createDocumentElement(doc);
 
-        docElement.dataset.fileName = fileName;
+        // docElement.dataset.fileName = doc.job_name;
+        // docElement.dataset.filePath = doc.file_path;
+        // docElement.dataset.fileId = doc.jid;
+        // docElement.dataset.fileType = doc.docu_type;
+        // docElement.dataset.fileSize = doc.docu_size;
+        // docElement.dataset.dateCreated = doc.date_created;
 
         listOfDocuments.appendChild(docElement);
     }
 
     // Makes the heart/fav icon turn red and moves the file to the top of the page
-    function toggleDocumentFavorite(documentItem) {
+    async function toggleDocumentFavorite(documentItem) {
         const heartIcon = documentItem.querySelector(".HeartIcon");
 
-        documentItem.classList.toggle("favorited");
+        // Gte the file id from the dataset
+        const fileId = documentItem.dataset.fileId;
 
-        if (documentItem.classList.contains("favorited")) {
-            heartIcon.classList.remove("fa-regular");
-            heartIcon.classList.add("fa-solid");
-            heartIcon.style.color = "red";
+        // determine new favorite state
+        const willBeFav = !documentItem.classList.contains("favorited");
 
-            listOfDocuments.prepend(documentItem);
-        } else {
-            heartIcon.classList.remove("fa-solid");
-            heartIcon.classList.add("fa-regular");
-            heartIcon.style.color = "";
+        try {
+            // Send update to flask
+            const response = await fetch(`/favoriteDocument/${fileId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    favorite: willBeFav
+                })
+            });
+
+            const data = await response.json();
+
+            // If flask update to fav succeeds
+            if (data.success) {
+                // Update the UI to reflect the fact that the file is now fav
+                documentItem.classList.toggle("favorited");
+
+                if (documentItem.classList.contains("favorited")) {
+                    heartIcon.classList.remove("fa-regular");
+                    heartIcon.classList.add("fa-solid");
+                    heartIcon.style.color = "red";
+
+                    // Move to the top!
+                    listOfDocuments.prepend(documentItem);
+                } else {
+                    heartIcon.classList.remove("fa-solid");
+                    heartIcon.classList.add("fa-regular");
+                    heartIcon.style.color = "";
+                }
+
+            } else {
+                showModal({
+                    title: "Favorite Failed",
+                    message: "Could not update favorite.",
+                    type: "warning"
+                });
+            }
+        } catch(error) {
+            console.error("Favorite Error:", error);
+
+            showModal({
+                title: "Server Error",
+                message: "Could not connect to server.",
+                type: "danger"
+            });
         }
     }
 
@@ -425,26 +491,80 @@ document.addEventListener("DOMContentLoaded", function () {
         input.select();
 
         // To save the new name
-        function saveRename() {
+        async function saveRename() {
             const newName = input.value.trim() || nameOnly;
-            const span = document.createElement("span");
-            span.className = "DocumentName";
-            const fullName = newName + extension;
 
-            // Saves the real name so it is not lost when the name is shortened
-            documentItem.dataset.fileName = fullName;
+            // Keep extension
+            const fullNewName = newName + extension;
 
-            // Displays the formatted name
-            span.textContent = formatFileName(fullName);
-            span.title = fullName;
-            input.replaceWith(span);
+            const fileId = documentItem.dataset.fileId;
+
+            try {
+
+                const response = await fetch(`/renameDocument/${fileId}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        new_name: fullNewName
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+
+                    const span = document.createElement("span");
+                    span.className = "DocumentName";
+
+                    // Update dataset
+                    documentItem.dataset.fileName = fullNewName;
+
+                    // Update UI
+                    span.textContent = formatFileName(fullNewName);
+                    span.title = fullNewName;
+
+                    input.replaceWith(span);
+
+                    showModal({
+                        title: "Rename Successful",
+                        message: `File renamed to "${fullNewName}"`,
+                        type: "success"
+                    });
+
+                } else {
+
+                    showModal({
+                        title: "Rename Failed",
+                        message: data.message || "Could not rename file.",
+                        type: "warning"
+                    });
+
+                    input.focus();
+                }
+
+            } catch(error) {
+
+                console.error("Rename Error:", error);
+
+                showModal({
+                    title: "Server Error",
+                    message: "Could not connect to server.",
+                    type: "danger"
+                });
+            }
         }
+    
+    input.addEventListener("blur", saveRename);
+    input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            input.blur();
+        }
+    });
 
-        input.addEventListener("blur", saveRename);
-        input.addEventListener("keydown", e => {
-            if (e.key === "Enter") input.blur();
-        });
-    }
+
+    } // Why? CHECKTHIS
 
     // Double click option to rename a file
     listOfDocuments.addEventListener("dblclick", function (e) {
@@ -487,7 +607,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // This section will handle the events when a user selects a function (Download, delete etc)
-    listOfDocuments.addEventListener("click", function (e) {
+    listOfDocuments.addEventListener("click", async function (e) {
         // To make sure the click is on a document item, and not the empty state or something else
         const documentItem = e.target.closest(".DocumentItem");
         if (!documentItem) return;
@@ -547,9 +667,46 @@ document.addEventListener("DOMContentLoaded", function () {
                 type: "danger",
                 confirmText: "Delete",
                 showCancel: true,
-                onConfirm: () => {
-                    documentItem.remove();
-                }
+                onConfirm: async () => {
+                    
+                    const fileId = documentItem.dataset.fileId;
+
+                    try {
+                        const response = await fetch(`/deleteDocument/${fileId}`, {
+                            method: "DELETE"
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            documentItem.remove();
+
+                            checkEmpty();
+
+                            showModal({
+                                title: "Deleted",
+                                message: "File delete successfully",
+                                type: "success"
+                            });
+                        } else {
+                            showModal({
+                                title: "Delete Failed",
+                                message: "Could not delete file",
+                                type: "warning"
+                            });
+                        } 
+
+                    } catch(error) {
+
+                            console.error(error);
+
+                            showModal({
+                                title: "Server Error",
+                                message: "Could not connect to server.",
+                                type: "danger"
+                            });
+                        }
+                    }
             });
         }
 
@@ -591,19 +748,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        //(luke) Popup modal for restore dropdown menu option
-        if (e.target.classList.contains("restore"))
-            {
-                if (openMenu)
-                    {
-                        openMenu.classList.add("hidden");
-                        openMenu = null;
-                    }
-                const fileName = documentItem.dataset.fileName;
-
-                showModal({title : "restore", message : 'File Restoration feture coming soon', type : "info"});
-            }
-
         // Popup modal for restor (MAY DELETE OPTION ENTIRELY DEPENDING ON TIME)
         if (e.target.classList.contains("restore")) {
             if (openMenu) {
@@ -635,6 +779,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
+        
+
         // Popup modal for memo
         if (e.target.classList.contains("memo")) {
             if (openMenu) {
@@ -642,13 +788,78 @@ document.addEventListener("DOMContentLoaded", function () {
                 openMenu = null;
             }
 
+            const fileId = documentItem.dataset.fileId;
             const fileName = documentItem.dataset.fileName;
 
+            try {
+
+                // Grab existing memo from flask
+                const response =await fetch(`/getMemo/${fileId}`);
+                const data = await response.json();
+
+                showModal({
+                title: `Memo for ${fileName}`,
+                type: "info",
+
+                showMemo: true,
+                memoText: data.memo || "",
+
+                confirmText: "Save",
+                showCancel: true,
+
+                onConfirm: async () => {
+
+                    try {
+                        const saveResponse = await fetch(`/saveMemo/${fileId}`, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                memo: memoInput.value
+                            })
+                        });
+                    
+                    const saveData = await saveResponse.json();
+
+                    if (saveData.success) {
+
+                        showModal({
+                            title: "Memo Saved",
+                            message: "Your memo was saved successfully.",
+                            type: "success"
+                        });
+
+                    } else {
+
+                        showModal({
+                            title: "Save Failed",
+                            message: "Could not save memo.",
+                            type: "warning"
+                        });
+                    }
+                } catch(error) {
+                    console.error(error);
+
+                    showModal({
+                        title: "Server Error",
+                        message: "Could not connect to server.",
+                        type: "danger"
+                    });
+                }
+            }
+            
+        });
+
+        } catch(error) {
+            console.error(error);
+
             showModal({
-                title: "Add memo",
-                message: `Memo functionality for " ${fileName}" will be avalible soon.`,
+                title: "Error",
+                message: "Could not load memo.",
                 type: "danger"
             });
+        }
         }
 
         // Popup modal for file info
@@ -658,11 +869,35 @@ document.addEventListener("DOMContentLoaded", function () {
                 openMenu = null;
             }
 
-            const fileName = documentItem.dataset.fileName;
+            // Grab the info from the dataset
+            const fileName = documentItem.dataset.fileName; 
+            const fileId = documentItem.dataset.fileId;
+            const fileType = documentItem.dataset.fileType;
+            const fileSize = documentItem.dataset.fileSize;
+            const dateCreated = documentItem.dataset.dateCreated;
 
+            // convert the file size bytes into KB or MB
+            function formatFileSize(bytes) {
+                bytes = Number(bytes);
+
+                if (bytes < 1024) {
+                    return bytes + " B";
+                } else if (bytes < 1024 * 1024) {
+                    return (bytes / 1024).toFixed(2) + " KB";
+                } else {
+                    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+                }
+            }
+            
+            // The popup modal that will display all the info
             showModal({
                 title: "File Info",
-                message: `File Info for " ${fileName}" will be avalible soon.`,
+                message: `The full file Info for " ${fileName}" is: \n\n` +
+                `File Name: ${fileName}\n\n` +
+                `File Type: ${fileType}\n\n` +
+                `File Size: ${formatFileSize(fileSize)}\n\n` +
+                `Date Created: ${dateCreated}\n\n` +
+                `File ID: ${fileId}\n\n` ,
                 type: "info"
             });
         }
@@ -694,7 +929,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // Delete button
-        if (e.target.closest(".DeleteButton")){
+        if (e.target.closest(".DeleteButton")) {
             const fileName = documentItem.dataset.fileName;
 
             showModal({
@@ -703,9 +938,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 type: "danger",
                 confirmText: "Delete",
                 showCancel: true,
-                onConfirm: () => {
-                    documentItem.remove();
-                    checkEmpty();
+
+                onConfirm: async () => {
+                    const fileId = documentItem.dataset.fileId;
+                    try {
+                        const response = await fetch(`/deleteDocument/${fileId}`, {
+                            method: "DELETE"
+                        });
+                        const data = await response.json();
+                        if (data.success) {
+                            documentItem.remove();
+                            checkEmpty();
+                            showModal({
+                                title: "Deleted",
+                                message: "File deleted successfully.",
+                                type: "success"
+                            });
+
+                        } else {
+                            showModal({
+                                title: "Delete Failed",
+                                message: "Could not delete file.",
+                                type: "warning"
+                            });
+                        }
+                    } catch(error) {
+                        console.error("Delete Error:", error);
+                        showModal({
+                            title: "Server Error",
+                            message: "Could not connect to server.",
+                            type: "danger"
+                        });
+                    }
                 }
             });
         }
@@ -809,69 +1073,9 @@ document.addEventListener("DOMContentLoaded", function () {
         "png", "jpg", "jpeg"
     ];
 
-    // Upload button is clicked with files selected
-    uploadBtn.addEventListener("click", function(){
-
-        const files = inputAFile.files;
-
-        // If no files are selected, give an alert popup informing the user
-        if (files.length === 0) {
-            // Opens popup modal to inform the user that no files were selected
-            showModal({
-                title: "Upload Error",
-                message: "No files selected. Please choose files to upload.",
-                type: "warning"
-            });
-            return;
-        }
-
-        // Local varible, to stop duplicate uploads
-        let uploadedAtLeastOne = false;
-
-        // Makes the number of selected files display as a count
-        for (let i = 0; i < files.length; i++) {
-
-            // Ensures the filename varible HAS the selected files name
-            const fileName = files[i].name;
-            // checks the extention text AFTER the dot
-            const extension = fileName.split(".").pop().toLowerCase();
-
-            // If the file extention is NOT in allowed extentions
-            if(!allowedExtensions.includes(extension)) {
-                // Opens the popup modal to inform the user that the file type is not allowed, and to select an appropriate file type
-                showModal({
-                    title: "Upload Error",
-                    message: `File type .${extension} is not allowed. Please select an appropriate file type.`,
-                    type: "warning"
-                });
-
-               // Skip that file from being uploaded
-                continue;
-            }
-
-            // Adds the file
-            addDocument(fileName);
-            uploadedAtLeastOne = true;
-        }
-
-        // If everything works, new file is uploaded and user informed
-        if (uploadedAtLeastOne) {
-            // Opens the popup modal to inform the user that their file(s) were successfully uploaded
-            showModal({
-                title: "Upload Successful",
-                message: "Your file(s) were successfully uploaded!",
-                type: "success"
-            });
-        }
-
-        // Reset file input
-        inputAFile.value = "";
-
-        // Manually resets the file count text
-        fileCountDisplay.textContent = "No files selected";
-
-    });
-
+    // Upload button is clicked with files selected, calls uploadFilesToServer, which uploads the files
+    uploadBtn.addEventListener("click", uploadFilesToServer);
+    
 
 
     // ----------------- Universal Popup Modal JS (Buttons and dropdown menu options) --------------
@@ -884,6 +1088,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalTitle = document.getElementById("modalTitle");
     const modalBox = document.getElementById("modalBox");
     const modalIcon = document.getElementById("modalIcon");
+    // Constant for opening the memo input box (WHere the user can type)
+        const memoInput = document.getElementById("memoInput");
 
     // Helps with setting the modal back to being hidden after an action is taken (Confirm or Cancel or Clicking outside the modal)
     let modalCallback = null;
@@ -895,7 +1101,10 @@ document.addEventListener("DOMContentLoaded", function () {
         type = "info", // Info, success, warning or danger options
         confirmText = "OK",
         showCancel = false,
-        onConfirm = null
+        onConfirm = null,
+
+        showMemo = false,
+        memoText = ""
     })
 
 
@@ -924,6 +1133,19 @@ document.addEventListener("DOMContentLoaded", function () {
         // Toggle the cancel button
         modalCancel.style.display = showCancel ? "inline-block" : "none";
 
+        // Memo display Handling 
+        if (showMemo) {
+            modalMessage.classList.add("hidden");
+
+            memoInput.classList.remove("hidden");
+            memoInput.value = memoText;
+        } else {
+            modalMessage.classList.remove("hidden");
+
+            memoInput.classList.add("hidden");
+            memoInput.value = "";
+        }
+
         modal.classList.remove("hidden");
 
         modalCallback = onConfirm;
@@ -949,6 +1171,8 @@ document.addEventListener("DOMContentLoaded", function () {
             modalCallback = null;
         }
     });
+
+
 
     //------------------ END OF FILE SECTION ----------------
 
@@ -1008,6 +1232,122 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ----------------- Start of DB communication + checks area------------
 
+    // Function to load all of the saved documents from Flask/MYSQL
+    async function loadSavedDocuments() {
+
+        try {
+
+            // Calls the flask route
+            const response = await fetch("/getDocuments");
+
+            // Converts reposnse into JSON
+            const documents = await response.json();
+
+            // Test log remove later
+            console.log(documents);
+
+            // Test log remove later
+            console.log("Documents response:", documents);
+
+            // Clears existing document list
+            listOfDocuments.replaceChildren();
+
+            // If no documents exist, show the empty state
+            if (documents.length === 0) {
+                displayEmptyState();
+                return;
+            }
+
+            // Adds each document to the page, splitting the is faved and those who are not, putting the favs first
+            documents
+                .sort((a, b) => b.is_favorite - a.is_favorite)
+                .forEach(doc => {
+                    addDocument(doc);
+                });
+        } catch (error) {
+            console.error("Error loading documents:", error);
+
+            showModal({
+                title: "Loading Error",
+                message: "Could not load saved documents",
+                type: "warning"
+            });
+        }
+    }
+
+
+    // Function to Upload selected files to flask backend
+    async function uploadFilesToServer() {
+
+        // Gets the selected files from the file input
+        const files = inputAFile.files;
+
+        // Stops the upload if no files are selected
+        if(files.length === 0) {
+            showModal({
+                title: "No Files Selected",
+                message: "Please choose one or more files.",
+                type: "warning"
+            });
+
+            return;
+        }
+
+        // Creates FormData object
+        const formData = new FormData();
+
+        // Adds each selected file
+        for(let i = 0; i < files.length; i++) {
+            formData.append("files", files[i]);
+        };
+
+        try {
+            // Sends files to flask
+            const response = await fetch("/uploadFile", {
+                method: "POST",
+                body: formData
+            });
+
+            // Converts response to JSON
+            const data = await response.json();
+
+            // Upload Success
+            if(data.success) {
+
+                // Reload document list from DB
+                await loadSavedDocuments();
+
+                showModal({
+                title: "Upload Complete",
+                message: "Your files were successfuly uploaded.",
+                type: "success"
+                });
+
+                // Clears selected files
+                inputAFile.value = "";
+
+                // Resets display text
+                fileCountDisplay.textContent = "No files selected";
+
+            } else {
+                showModal({
+                title: "Upload Failed",
+                message: "The files could not be uploaded.",
+                type: "warning"
+                });
+            } 
+        
+        } catch (error) {
+            console.error("Upload Error", error);
+
+            showModal({
+                title: "Server Error",
+                message: "Could not connect to the server.",
+                type: "warning"
+            });
+        }
+        
+    }
  
 
    
@@ -1043,15 +1383,27 @@ document.addEventListener("DOMContentLoaded", function () {
             "Roadmap.pdf", "PerformanceReview.docx", "ExpenseReport.xlsx", "TeamPresentation.pptx",
             "ProductSpecs.pdf", "ClientProposal.docx", "AnnualReport.xlsx", "CompanyOverview.pptx",
         ];
-        testFiles.forEach(file => addDocument(file));
+        testFiles.forEach((file, index) => {
+            addDocument({
+                job_name: file,
+                file_path: "",
+                jid: index,
+                docu_type: file.split(".").pop(),
+                docu_size: 0,
+                date_created: new Date().toISOString()
+            });
+        });
     }
 
     // Uncomment this line to stress test scrolling
-    addTestDocuments();
+    // addTestDocuments();
 
     // addDocument("Test.pdf");
 
     // Comment this out when checking the add test documents bit above
     // checkEmpty();
+
+    // Loads saved documents when the page opens 
+    loadSavedDocuments();
 
 }); 
