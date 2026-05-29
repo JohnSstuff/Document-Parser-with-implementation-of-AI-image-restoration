@@ -32,7 +32,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("sid_html.html")
+    return render_template("language.html")
 
 @app.route("/sid")
 def sid():
@@ -67,9 +67,9 @@ def login():
 def settings():
     return render_template("settings.html")
 
-@app.route('/language')
+@app.route("/language")
 def language():
-    return render_template('language.html')
+    return render_template("language.html")
 
 @app.route("/upload")
 def upload():
