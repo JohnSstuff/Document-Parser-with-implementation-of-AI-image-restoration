@@ -1,5 +1,14 @@
 from flask import Flask, render_template, request, jsonify
 import bcrypt
+import pytesseract
+from PIL import Image
+from reportlab.pdfgen import canvas
+from reportlab.lib import colors
+from flask import Flask, render_template, request, send_file
+import cv2
+import numpy as np
+import os
+import tempfile
 
 # Import for saved Documents
 import os 
@@ -17,13 +26,13 @@ app = Flask(__name__)
 #immporting CORS so the port from the database being requested doesn't get blocked by the browser
 from flask_cors import CORS
 #importing the Database Manager then calling the user login funtion
-from DBManager import loginDetails 
+#from DBManager import loginDetails 
 
 CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("login.html")
+    return render_template("sid_html.html")
 
 @app.route("/sid")
 def sid():

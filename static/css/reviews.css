@@ -61,7 +61,7 @@ body {
 .reviews-header h2 {
     font-size: 24px;
     font-weight: 800;
-    color: #ddc113;
+    color: black;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -117,6 +117,7 @@ body {
 /* Layout */
 
 .reviews-main {
+    font-family: sans-serif;
     display: flex;
     gap: 30px;
     align-items: stretch;
@@ -161,6 +162,7 @@ body {
 /* Mode Title */
 
 .form-mode-title {
+    font-family: "Segoe UI", sans-serif;
     font-size: 20px;
     font-weight: 800;
     color: #ddc113;
@@ -179,7 +181,7 @@ body {
     border: 2px solid #ddc113;
     border-radius: 10px;
     padding: 10px;
-    font-family: inherit;
+    font-family: sans-serif;
 }
 
 .review-form.question-mode input,
@@ -358,4 +360,13 @@ body {
         position: static;
         transform: none;
     }
+}
+
+/* font family for other elements so we don't have to assign the font family for each individual element */
+h1, h2, h3{
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+p{
+    font-family: sans-serif;
 }

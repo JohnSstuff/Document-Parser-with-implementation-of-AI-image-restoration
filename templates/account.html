@@ -1,84 +1,174 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <meta charset="UTF-8">
+    <title>Account</title>
+
+    <!-- Flask static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
-  <div class="container">
+<div class="container">
 
-    <div class="header">
-      <div class="site-logo">
-        <h1 id="titleAccount">Account</h1>
-      </div>
+    <header class="header">
 
-      <div class="top-buttons">
-        <button onclick="window.location.href='/sid'">
-          <span class="icon">⬅</span><span id="backBtn">Back</span>
-        </button>
-        <button onclick="window.location.href='/account'">
-          <span class="icon">👤</span><span id="navAccount">Account</span>
-        </button>
-        <button onclick="window.location.href='/settings'">
-          <span class="icon">⚙</span><span id="navSettings">Settings</span>
-        </button>
-        <button onclick="window.location.href='/sid'">
-          <span class="icon">🏠</span><span id="navMain">Main Menu</span>
-        </button>
-      </div>
-    </div>
+        <h1 class="site-logo" id="titleAccount">
+            Account
+        </h1>
+
+        <div class="top-buttons">
+
+            <button class="nav" onclick="location.href='/sid'">
+                <span id="backBtn">Back</span>
+            </button>
+
+            <button class="nav" onclick="location.href='/account'" id="accountButton">
+                <span id="navAccount">Account</span>
+            </button>
+
+            <button class="nav" onclick="location.href='/settings'" id="settingsButton">
+                <span id="navSettings">Settings</span>
+            </button>
+
+            <button class="nav" onclick="location.href='/sid'" id="mainMenuButton">
+                <span id="navMain">Main Menu</span>
+            </button>
+
+        </div>
+
+    </header>
 
     <div class="main-content">
-      <div class="left-section">
 
-        <div class="parse-box">
-          <span class="icon">👤</span>Account Details
+        <div class="left-section">
+
+            <div class="parse-box">
+                Account Details
+            </div>
+
+            <div class="bottom-row">
+
+                <div class="saved-box" style="
+                    width: 100%;
+                    height: auto;
+                    padding: 30px;
+                    display: block;
+                ">
+
+                    <div class="row" style="
+                        display: flex;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    ">
+
+                        <span class="label" id="lblEmail" style="
+                            min-width: 140px;
+                            margin-right: 20px;
+                        ">
+                            Email
+                        </span>
+
+                        <input
+                            type="text"
+                            placeholder="Enter email"
+                            style="flex: 1;"
+                        >
+
+                    </div>
+
+                    <div class="row" style="
+                        display: flex;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    ">
+
+                        <span class="label" id="lblAddress" style="
+                            min-width: 140px;
+                            margin-right: 20px;
+                        ">
+                            Address
+                        </span>
+
+                        <input
+                            type="text"
+                            placeholder="Enter address"
+                            style="flex: 1;"
+                        >
+
+                    </div>
+
+                    <div class="row" style="
+                        display: flex;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    ">
+
+                        <span class="label" id="lblPhone" style="
+                            min-width: 140px;
+                            margin-right: 20px;
+                        ">
+                            Phone
+                        </span>
+
+                        <input
+                            id="phone"
+                            type="text"
+                            placeholder="Enter phone number"
+                            maxlength="11"
+                            style="flex: 1;"
+                        >
+
+                    </div>
+
+                    <div class="row" style="
+                        display: flex;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    ">
+
+                        <span class="label" id="lblPassword" style="
+                            min-width: 140px;
+                            margin-right: 20px;
+                        ">
+                            Password
+                        </span>
+
+                        <input
+                            type="password"
+                            placeholder="Change password"
+                            style="flex: 1;"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="bottom-row">
-          <div class="saved-box" style="width: 100%; height: auto; padding: 30px; display: block;">
-            
-            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
-              <span class="label" id="lblEmail" style="min-width:140px; margin-right:20px;">Email</span>
-              <input type="text" placeholder="Enter email" style="flex:1;" />
-            </div>
-
-            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
-              <span class="label" id="lblAddress" style="min-width:140px; margin-right:20px;">Address</span>
-              <input type="text" placeholder="Enter address" style="flex:1;" />
-            </div>
-
-            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
-              <span class="label" id="lblPhone" style="min-width:140px; margin-right:20px;">Phone</span>
-              <input id="phone" type="text" placeholder="Enter phone number" maxlength="11" style="flex:1;" />
-            </div>
-
-            <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
-              <span class="label" id="lblPassword" style="min-width:140px; margin-right:20px;">Password</span>
-              <input type="password" placeholder="Change password" style="flex:1;" />
-            </div>
-
-          </div>
+        <div class="reviews">
+            Account Panel
         </div>
-      </div>
 
-      <div class="reviews">
-        <span class="icon">🛡</span>Account Panel
-      </div>
     </div>
-  </div>
 
-  <script>
-    const phone = document.getElementById("phone");
-    if (phone) {
-      phone.addEventListener("input", function () {
+</div>
+
+<script>
+const phone = document.getElementById("phone");
+
+if (phone) {
+    phone.addEventListener("input", function () {
         this.value = this.value.replace(/[^0-9]/g, "");
-      });
-    }
-  </script>
+    });
+}
+</script>
 
-  <script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+<script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+
 </body>
+</html>
