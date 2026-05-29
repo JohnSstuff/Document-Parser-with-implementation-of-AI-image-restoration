@@ -16,7 +16,7 @@ from werkzeug.utils import secure_filename
 from flask import send_from_directory
 
 # TRIPPLE CHECK THIS ONE AS THIS MAY CAUSE ISSUES WITH RUNNING FLASK
-from DBManager import loginDetails, saveDocument, getDocuments, getConn
+# from DBManager import loginDetails, saveDocument, getDocuments, getConn
 
 
 # To run the Flask application, use the following command in your terminal:
@@ -66,6 +66,10 @@ def login():
 @app.route("/settings")
 def settings():
     return render_template("settings.html")
+
+@app.route('/language')
+def language():
+    return render_template('language.html')
 
 @app.route("/upload")
 def upload():
