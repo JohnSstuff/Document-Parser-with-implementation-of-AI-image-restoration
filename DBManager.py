@@ -50,25 +50,25 @@
 
 
 #Insert code to check the database for existing passwords and account detail checks. Will do this later
-#def loginDetails(email, password):
-    #login table SQL (user details pretty much and just a test to see if the table merged with all the relevant information)
-    #sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
-    #" FROM user_details AS us"
-    #loginPage = pd.read_sql(sql2, conn)
-    #print(loginPage)
-    # connect = getConn()
-    # cursor = connect.cursor(dictionary=True)
+def loginDetails(email, password):
+    # login table SQL (user details pretty much and just a test to see if the table merged with all the relevant information)
+    # sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
+    # " FROM user_details AS us"
+    # loginPage = pd.read_sql(sql2, conn)
+    # print(loginPage)
+    connect = getConn()
+    cursor = connect.cursor(dictionary=True)
 
-    # cursor.execute("SELECT * FROM user_details WHERE email = %s", (email,))
-    # user = cursor.fetchone()
+    cursor.execute("SELECT * FROM user_details WHERE email = %s", (email,))
+    user = cursor.fetchone()
 
-    # cursor.close()
-    # connect.close()
+    cursor.close()
+    connect.close()
 
-    # if not user:
-    #     return False
+    if not user:
+        return False
     
-    # print(f"DB password: '{user['password']}'")
-    # print(f"Entered Password: '{password}'")
+    print(f"DB password: '{user['password']}'")
+    print(f"Entered Password: '{password}'")
 
-    # return user["password"] == password
+    return user["password"] == password

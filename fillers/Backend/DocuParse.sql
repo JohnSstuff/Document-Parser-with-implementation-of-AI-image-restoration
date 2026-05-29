@@ -9,6 +9,7 @@ CREATE TABLE user_details (
     last_name VARCHAR(200) NOT NULL,
     email VARCHAR(200) NOT NULL UNIQUE,
     password VARCHAR(100),
+    salt VARCHAR(36) NOT NULL,
     DOB DATE NOT NULL,
     phone_no VARCHAR(20) NOT NULL,
     address VARCHAR(100),
@@ -41,10 +42,15 @@ CREATE TABLE document_details (
     
 );
 
-INSERT INTO user_details(uid, first_name, last_name, email, password, DOB, phone_no, address, zip, country)
+INSERT INTO user_details(uid, first_name, last_name, email, password, salt,  DOB, phone_no, address, zip, country)
 VALUES
-('0001', 'Lemon', 'Gravinson', 'test@email.com', 'SleepingBabyLions', '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada');
+('0001', 'Lemon', 'Gravinson', 'test@email.com', 'SleepingBabyLions', '65738626497425674569hdtewblkjgt567s,', '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada');
 
-INSERT INTO document_details(jid, job_name, date_created, docu_data, docu_type, docu_size, ai_restored, docu_memo)
-VALUES
-('0001', 'plank', 2026-03-22, test.docx, 'word document', '12.9KB', FALSE, 'This is a test');
+UPDATE user_details
+SET salt = UUID(),
+    password = SHA2(CONCAT(password, salt), 256);
+-- Note: this only works if salt is set first in the same statement,
+-- which MySQL doesn't guarantee. Safer to do it in two steps:
+
+UPDATE user_details SET salt = UUID();
+UPDATE user_details SET password = SHA2(CONCAT(password, salt), 256);
