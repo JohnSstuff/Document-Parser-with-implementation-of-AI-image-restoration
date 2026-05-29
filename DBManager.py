@@ -16,6 +16,7 @@
 #This connection is mine(js2377) for the time being we're running this locally off of my machine
 #Basic setup so the Manager can connect and grab info from the database
 
+#commented out so Markers can still use the flask environment without having to connect to the database.
 # def getConn():
 #     return conct.connect(
 #         database = 'docuparse', 
