@@ -531,9 +531,9 @@ body {
     padding: 6px 10px;
     border-radius: 6px;
     width: 80%;
-    border: 2px solid black;
-    background-color: #e57373;
-    color: black;
+    /* border: 2px solid black; */
+    background-color: #ddc113;
+    color: white;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -888,6 +888,34 @@ body {
 .ModalConfirm.danger:hover {
     background: #b71c1c;
 }
+
+/* Makes the white space in the popup modals work */
+#modalMessage {
+    white-space: pre-line;
+}
+
+/* Style for the textarea that users will type their memo  */
+.MemoInput {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Focus effect */
+.MemoInput:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 2px(74, 144, 226, 0.2);
+}
+
 
 /* Fade in effect! Very important for the modal box! */
 @keyframes fadeIn {

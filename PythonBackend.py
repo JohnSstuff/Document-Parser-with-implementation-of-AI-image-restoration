@@ -11,6 +11,15 @@ import os
 import tempfile
 import DBManager
 
+# Import for saved Documents
+import os 
+from werkzeug.utils import secure_filename
+from flask import send_from_directory
+
+# TRIPPLE CHECK THIS ONE AS THIS MAY CAUSE ISSUES WITH RUNNING FLASK
+# from DBManager import loginDetails, saveDocument, getDocuments, getConn
+
+
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
 app = Flask(__name__)
@@ -24,7 +33,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("login.html")
+    return render_template("language.html")
 
 @app.route("/sid")
 def sid():
@@ -39,7 +48,7 @@ def savedDoc():
     return render_template("savedDocumentsPage.html")
 
 #added the POST call here because the return statement originally in this part of the code was unreachable
-@app.route("/login", methods=["POST"])
+@app.route("/login", methods=["PUT"])
 def login():
     #gets the input from the login boxes and matches the details with whats already in the database.
     try:
@@ -60,6 +69,10 @@ def login():
 def settings():
     return render_template("settings.html")
 
+@app.route("/language")
+def language():
+    return render_template("language.html")
+
 @app.route("/upload")
 def upload():
     return render_template("UploadPage.html")
@@ -73,77 +86,236 @@ def reviews():
 def mainmenu():
     return render_template("main.html")
 
-@app.route("/parse", methods = ["POST"])
-def parse():
 
-    f = request.files['file']
-    f.save(f.filename)
 
-    text = request.form["text"]
-    img = cv2.imread(f.filename)
 
-    #UPSCALING
+# Saved documents page functions
 
-    ##img = cv2.resize(
-        #img,
-        #None,
-        #fx=4,
-        #fy=4,
-        #interpolation=cv2.INTER_CUBIC
-    #)
 
-    ## Commented out after initially trying to insert more pipeline for a better parsing for maxed blurred out projects.
+# Saved Documents Upload Route
+UPLOAD_FOLDER = "uploads"
 
-    thresh = cv2.fastNlMeansDenoisingColored(img, None, 10, 10, 7, 21)
-    sharpen_kernel = np.array([[-1, -1, -1], [-1, 9, -1], [-1, -1, -1]])
-    sharpen = cv2.filter2D(thresh, -1, sharpen_kernel)
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-    tes = pytesseract.image_to_string(sharpen)
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-    #cv2.imshow('sharpen', sharpen)
-    #cv2.waitKey()
+# Route to grab the files from the uploads folder
+@app.route("/uploadFile", methods=["POST"])
+def uploadFile():
 
-    fileName = (text + ".pdf")
-    documentTitle = "testOutputTitle"
-    title = "Your Parsed Output"
-    textLines = tes.splitlines()
-
-    #desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-    #filePath = os.path.join(desktop, fileName)
-    filePath = os.path.join(tempfile.gettempdir(), fileName)
-
-    pdf = canvas.Canvas(filePath)
-    pdf.setTitle(documentTitle)
-
-    pdf.setFont("Helvetica-Bold", 16)
-    pdf.drawCentredString(300, 770, title)
-
-    #an actual line at the top of the page
-    pdf.line(30, 710, 550, 710)
-
-    text = pdf.beginText(5, 680)
-    text.setFont("Courier", 12)
-    text.setFillColor(colors.black)
-
-    for line in textLines:
-        text.textLine(line)
-
-    pdf.drawText(text)
-
-    pdf.save()
-
-    #from flask import send_file
-
-    os.remove(f.filename)
+    if "files" not in request.files:
+        return jsonify({"success": False})
     
-    return send_file(
-    filePath,
-    mimetype='application/pdf',
-    as_attachment=True,
-    download_name=fileName
-)
+    uploaded_files = request.files.getlist("files")
+
+    saved_files = []
+
+    for file in uploaded_files:
+
+        if file.filename == "":
+            continue
+ 
+        filename = secure_filename(file.filename)
+
+        save_path = os.path.join(app.config["UPLOAD_FOLDER"], filename)
+
+        file.save(save_path)
+
+        DBManager.saveDocument(
+            filename,
+            save_path,
+            filename.split(".")[-1],
+            os.path.getsize(save_path)
+        )
+
+        saved_files.append(filename)
+
+    return jsonify({
+        "success": True,
+        "files": saved_files
+    })
+
+# Function to grab the documents 
+@app.route("/getDocuments")
+def get_documents():
+
+    documents = DBManager.getDocuments()
+
+    return jsonify(documents)
+
+# Function to make favoriting a document persistant
+@app.route("/favoriteDocument/<int:file_id>", methods=["POST"])
+def favoriteDocument(file_id):
+
+    data = request.get_json()
+
+    is_favorite = data["favorite"]
+
+    connect = DBManager.getConn()
+    cursor = connect.cursor()
+
+    cursor.execute("""
+                    UPDATE document_details
+                   SET is_favorite = %s
+                   WHERE jid = %s
+                   """, (is_favorite, file_id))
+    
+    connect.commit()
+
+    cursor.close()
+    connect.close()
+
+    return jsonify({"success": True})
+
+# Function to delete items
+@app.route("/deleteDocument/<int:jid>", methods=["DELETE"])
+def deleteDocument(jid):
+
+    connection = DBManager.getConn()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute(
+        "SELECT file_path FROM document_details WHERE jid = %s",
+        (jid,)
+    )
+
+    document = cursor.fetchone()
+
+    if not document:
+        return jsonify({"success": False})
+    
+    file_path = document["file_path"]
+
+    # Delete the physical file
+    if os.path.exists(file_path):
+        os.remove(file_path)
+
+    # Delete DB record
+    cursor.execute(
+        "DELETE FROM document_details WHERE jid = %s",
+        (jid,)
+    )
+
+    connection.commit()
+
+    cursor.close()
+    connection.close()
+
+    return jsonify({"success": True})
+
+# Function to rename files perminantly
+@app.route("/renameDocument/<int:file_id>", methods=["PUT"])
+def rename_document(file_id):
+
+    data = request.get_json()
+
+    new_name = data.get("new_name")
+
+    if not new_name:
+        return jsonify({
+            "success": False,
+            "message": "No new filename provided."
+        }), 400
+
+    try: 
+        connection = DBManager.getConn()
+        cursor = connection.cursor(dictionary=True)
+        # Get existing file infomation
+        cursor.execute(""" 
+                       SELECT job_name, file_path
+                       FROM document_details
+                       WHERE jid = %s
+                       """, (file_id,))
+        
+        file_record = cursor.fetchone()
+
+        if not file_record:
+            return jsonify({
+            "success": False,
+            "message": "No new filename provided."
+        }), 404
+
+        old_name = file_record["job_name"]
+        old_path = file_record["file_path"]
+
+        # Create a new path
+        folder = os.path.dirname(old_path)
+        new_path = os.path.join(folder, new_name)
+
+        # Rename the physcial file
+        os.rename(old_path, new_path)
+
+        # Update the db
+        cursor.execute(""" 
+                       UPDATE document_details
+                       SET job_name = %s,
+                       file_path = %s
+                       WHERE jid = %s
+                       """, (new_name, new_path, file_id))
+        
+        connection.commit()
+
+        cursor.close()
+
+        return jsonify({
+            "success": True
+        })
+
+    except Exception as e:
+
+        print("Rename Error:", e)
+
+        return jsonify({
+            "success": False,
+            "message": str(e)
+        }), 500
+
+# Function to grab the exising memo
+@app.route("/getMemo/<int:file_id>", methods=["GET"])
+def get_memo(file_id):
+
+    conn = DBManager.getConn()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute(
+        "SELECT docu_memo FROM document_details WHERE jid = %s",
+        (file_id,)
+    )
+
+    result = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return jsonify({
+        "memo" : result["docu_memo"] if result else ""
+    })
+
+# Function to save the memo
+@app.route("/saveMemo/<int:file_id>", methods=["POST"])
+def save_memo(file_id):
+
+    data = request.get_json()
+
+    memo = data.get("memo", "")
+
+    conn = DBManager.getConn()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "UPDATE document_details SET docu_memo = %s WHERE jid = %s",
+        (memo, file_id)
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return jsonify({
+        "success" : True
+    })
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
-    app.run(port=5000)
+    app.run(debug=True, port=5000)

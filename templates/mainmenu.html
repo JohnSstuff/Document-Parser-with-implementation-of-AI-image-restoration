@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Main Menu</title>
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 
@@ -16,13 +17,30 @@
 <h1 class="mainTitle" id="titleMain">Main Menu</h1>
 
 <div class="menuPanel">
+
   <div class="menuButtons">
-    <a class="menuBtn" href="/accounts"><span id="btnGoAccount">Go to Account</span></a>
-    <a class="menuBtn" href="/settings"><span id="btnGoSettings">Go to Settings</span></a>
-    <a class="menuBtn" href="/login"><span id="btnLogout">Logout</span></a>
+
+    <a class="menuBtn" href="/account">
+      <span id="btnGoAccount">Go to Account</span>
+    </a>
+
+    <a class="menuBtn" href="/settings">
+      <span id="btnGoSettings">Go to Settings</span>
+    </a>
+
+    <a class="menuBtn" href="/language">
+      <span id="btnGoLanguage">Language</span>
+    </a>
+
+    <a class="menuBtn" href="/login">
+      <span id="btnLogout">Logout</span>
+    </a>
+
   </div>
+
 </div>
 
 <script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+
 </body>
 </html>

@@ -44,9 +44,12 @@ def savedDocuments():
     " RIGHT JOIN document_details AS dc " \
     "ON us.uid = dc.jid"
 
-    savedDocs = pd.read_sql(sql1, conn)
 
-    print(savedDocs)
+#savedDocs = pd.read_sql(sql1, conn)
+
+#savedDocs = pd.read_sql(sql1, conn)
+
+#print(savedDocs)
 
 
 #Login details function that matches the email and password to what is stored in the database
@@ -83,3 +86,60 @@ def loginDetails(email, password):
     #If both encrypted passwords match then the login attempt will be successful
     matchpw = hashlib.sha256((password + user["salt"]).encode("utf-8")).hexdigest()
     return matchpw == user["password"]
+    # return user["password"] == password
+
+
+
+
+
+# Save Function for saving documents 
+def saveDocument(file_name, file_path, file_type, file_size):
+
+    connect = getConn()
+    cursor = connect.cursor()
+
+    sql = """
+    INSERT INTO document_details
+    (job_name, date_created, file_path, docu_type, docu_size, ai_restored)
+    VALUES (%s, CURDATE(), %s,%s, %s, %s)
+    """
+
+    values = (
+        file_name,
+        file_path,
+        file_type,
+        file_size,
+        False
+    )
+
+    cursor.execute(sql, values)
+
+    connect.commit()
+
+    cursor.close()
+    connect.close()
+
+
+# Function to GET the documents 
+def getDocuments():
+    connect = getConn()
+    cursor = connect.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT 
+                        jid,
+                        job_name,
+                        file_path,
+                        docu_type,
+                        docu_size,
+                        date_created,
+                        is_favorite
+                   FROM document_details
+                   """)
+    
+    documents = cursor.fetchall()
+
+    cursor.close()
+    connect.close()
+
+    return documents

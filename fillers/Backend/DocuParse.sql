@@ -38,16 +38,15 @@ CREATE TABLE parsed_jobs (
 
 /*Entity created for the saved documents page. Saves documents as individual entities on their own.*/
 CREATE TABLE document_details (
-    jid INT PRIMARY KEY,
+    jid INT AUTO_INCREMENT PRIMARY KEY,
     job_name TEXT NOT NULL,
     date_created DATE NOT NULL,
-    docu_data LONGBLOB,
-    docu_type VARCHAR(6) NOT NULL,
+    file_path TEXT NOT NULL,
+    docu_type VARCHAR(20) NOT NULL,
     docu_size INT NOT NULL, 
     ai_restored BOOLEAN NOT NULL,
     docu_memo TEXT,
-    FOREIGN KEY(jid) REFERENCES parsed_jobs(jid)
-    
+    is_favorite BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 /*Dummy prompt to test that the user can log in. Encrypting the plaintext password and adding salt to it to try and prevent rainbow table attacks*/
@@ -57,3 +56,12 @@ SELECT '0001', 'Lemon', 'Gravinson', 'test@email.com',
     salt_val,
     '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada'
 FROM (SELECT UUID() AS salt_val) AS tmp;
+
+INSERT INTO user_details(uid, first_name, last_name, email, password, DOB, phone_no, address, zip, country)
+VALUES
+('0001', 'Lemon', 'Gravinson', 'test@email.com', 'SleepingBabyLions', '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada');
+
+-- INSERT INTO document_details(jid, job_name, date_created, docu_data, docu_type, docu_size, ai_restored, docu_memo)
+-- VALUES
+-- ('0001', 'plank', 2026-03-22, test.docx, 'word document', '12.9KB', FALSE, 'This is a test');
+
