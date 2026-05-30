@@ -77,7 +77,7 @@
 
             <!-- Main Parse Document button -->
             <!-- Redirects user to upload page -->
-            <div class="parse-box" onclick="openForm()" id="parseButton">
+            <div class="parse-box" onclick="openPopup()" id="parseButton">
 
                 <!-- Extra styling layer for visual effects -->
                 <div class="extra-layer">
@@ -88,10 +88,14 @@
             </div>
 
             <div class="popupbox" id="popup">
+                <button onclick="closePopup()" id="closebuttn">X</button>
+                <br>
                 <form action="/parse" method="POST" enctype="multipart/form-data">
                     <input type="text" name="text">
-                        <input type="file" name="file" id="select" accept="image/png, image/jpeg">
-                        <button type="submit" id="UploadButton">upload file</button>
+                    <input type="file" name="file" id="select" accept="image/png, image/jpeg">
+                    <br>
+                    <br>
+                    <button type="submit" id="UploadButton">upload file</button>
                 </form>
             </div>
 
@@ -120,7 +124,7 @@
                     </div>
 
                     <!-- Language selection box -->
-                    <div class="small-box nav" onclick="location.href='/language'">
+                    <div class="small-box" onclick="location.href='/language'">
 
                         <!-- Globe icon represents language settings -->
                         <i class="fa-solid fa-globe icon"></i> Language
