@@ -22,7 +22,7 @@ def getConn():
         database = 'docuparse', 
         host = "127.0.0.1",
         user = "root",
-        password = "BigDave123$",
+        password = "1234",
         port = "3306"
 )
     
@@ -38,15 +38,11 @@ print(test)
 #Table created for the saved documents page. Necessary details are in this table
 #Will have to acceptance test this as it takes a file as an input so it'll have 
 #to be involved in the manual testing of the web app
-# def savedDocuments():
-#     sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
-#     "FROM user_details AS us" \
-#     " RIGHT JOIN document_details AS dc " \
-#     "ON us.uid = dc.jid"
-
-# #     savedDocs = pd.read_sql(sql1, conn)
-
-#     print(savedDocs)
+def savedDocuments():
+    sql1 = "SELECT us.uid, us.first_name, us.last_name, dc.docu_data " \
+    "FROM user_details AS us" \
+    " RIGHT JOIN document_details AS dc " \
+    "ON us.uid = dc.jid"
 
 
 #Insert code to check the database for existing passwords and account detail checks. Will do this later

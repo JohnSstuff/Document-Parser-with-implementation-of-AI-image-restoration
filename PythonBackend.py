@@ -10,6 +10,7 @@ import numpy as np
 import os
 import tempfile
 import mimetypes
+import DBManager
 
 # Import for saved Documents
 import os 
@@ -17,7 +18,7 @@ from werkzeug.utils import secure_filename
 from flask import send_from_directory
 
 # TRIPPLE CHECK THIS ONE AS THIS MAY CAUSE ISSUES WITH RUNNING FLASK
-from DBManager import loginDetails, saveDocument, getDocuments, getConn
+# from DBManager import loginDetails, saveDocument, getDocuments, getConn
 
 
 # To run the Flask application, use the following command in your terminal:
@@ -33,7 +34,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("sid_html.html")
+    return render_template("language.html")
 
 @app.route("/sid")
 def sid():
@@ -50,15 +51,16 @@ def savedDoc():
 #added the POST call here because the return statement originally in this part of the code was unreachable
 @app.route("/login", methods=["PUT"])
 def login():
+    #gets the input from the login boxes and matches the details with whats already in the database.
     try:
         data = request.get_json()
-        username = data['email']
+        email = data['email']
         password = data['password']
-
-        if loginDetails(username, password):
+        if DBManager.loginDetails(email, password):
             return jsonify({"success": True})
         else:
             return jsonify({"success": False})
+    #Helpful debugging if statement that helped me understand why previous login attempts didn't work
     except Exception as e:
         app.logger.exception("Login failed")
         return jsonify({'error': str(e)}), 500
@@ -67,6 +69,10 @@ def login():
 @app.route("/settings")
 def settings():
     return render_template("settings.html")
+
+@app.route("/language")
+def language():
+    return render_template("language.html")
 
 @app.route("/upload")
 def upload():
@@ -116,7 +122,7 @@ def uploadFile():
 
         file.save(save_path)
 
-        saveDocument(
+        DBManager.saveDocument(
             filename,
             save_path,
             filename.split(".")[-1],
@@ -134,7 +140,7 @@ def uploadFile():
 @app.route("/getDocuments")
 def get_documents():
 
-    documents = getDocuments()
+    documents = DBManager.getDocuments()
 
     return jsonify(documents)
 
@@ -146,7 +152,7 @@ def favoriteDocument(file_id):
 
     is_favorite = data["favorite"]
 
-    connect = getConn()
+    connect = DBManager.getConn()
     cursor = connect.cursor()
 
     cursor.execute("""
@@ -166,7 +172,7 @@ def favoriteDocument(file_id):
 @app.route("/deleteDocument/<int:jid>", methods=["DELETE"])
 def deleteDocument(jid):
 
-    connection = getConn()
+    connection = DBManager.getConn()
     cursor = connection.cursor(dictionary=True)
 
     cursor.execute(
@@ -213,7 +219,7 @@ def rename_document(file_id):
         }), 400
 
     try: 
-        connection = getConn()
+        connection = DBManager.getConn()
         cursor = connection.cursor(dictionary=True)
         # Get existing file infomation
         cursor.execute(""" 
@@ -269,7 +275,7 @@ def rename_document(file_id):
 @app.route("/getMemo/<int:file_id>", methods=["GET"])
 def get_memo(file_id):
 
-    conn = getConn()
+    conn = DBManager.getConn()
     cursor = conn.cursor(dictionary=True)
 
     cursor.execute(
@@ -294,7 +300,7 @@ def save_memo(file_id):
 
     memo = data.get("memo", "")
 
-    conn = getConn()
+    conn = DBManager.getConn()
     cursor = conn.cursor()
 
     cursor.execute(
