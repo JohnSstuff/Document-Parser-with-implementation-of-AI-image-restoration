@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Stores IDs of answer boxes currently opened
         let openAnswerBoxes = new Set();
     
-        // Mode Switching Section - Handles switching between:
+        // Mode Switching Section, Handles switching between:
         //Review Mode & Question Mode
     
         function updateFormUI() {
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // If the form is currently in question mode
             if (formMode === "question") {
     
-                // Adds question-mode styling
+                // Adds question-mode style
                 reviewForm.classList.add("question-mode");
     
                 // Hides the star rating section
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
             } else {
     
-                // Removes question-mode styling
+                // Removes question-mode style
                 reviewForm.classList.remove("question-mode");
     
                 // Shows the star rating section
@@ -83,13 +83,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     
-        // Switches form into question mode when Ask button is clicked
+        // Switches form into question mode when "Ask a Question" button is clicked
         askBtn.addEventListener("click", () => {
             formMode = "question";
             updateFormUI();
         });
     
-        // Switches form into review mode when Review button is clicked
+        // Switches form into review mode when "Write a Review" button is clicked
         reviewBtn.addEventListener("click", () => {
             formMode = "review";
             updateFormUI();
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
         // Local Storage Functions (Used to save and retrieve reviews)
     
-        // Retrieves reviews from browser local storage
+        // Retrieves reviews from browsers local storage
         function getReviews() {
             return JSON.parse(localStorage.getItem("reviews")) || [];
         }
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return stars;
         }
     
-        // Interactive Star Input - Supports:
+        // Interactive Star Input, Supports:
         // Left click = full star & Right click = half star
         
     
@@ -176,6 +176,9 @@ document.addEventListener("DOMContentLoaded", function () {
             // Creates 5 stars dynamically
             for (let i = 1; i <= 5; i++) {
     
+                /* SVG element was very important as it is basically a graphic or shape 
+                that is drawn directly in the webpage using code rather than having to use an image file */
+
                 // Creates SVG element
                 const star = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     
@@ -226,13 +229,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     
-        // Reviews Summary Section - Calculates:
+        // Reviews Summary Section, Calculates:
         // Average rating, Review count & Rating distribution
         
     
         function renderSummary(reviews) {
     
-            // Only include entries marked as reviews
+            // Only includes entries that are marked as reviews
             const onlyReviews = reviews.filter(r => r.type === "review");
     
             // Counts total reviews
@@ -369,7 +372,7 @@ document.addEventListener("DOMContentLoaded", function () {
             renderSummary(reviews);
         }
     
-        //Global Click Handlers - Handles:
+        //Global Click Handlers, Handles:
         // Opening answer boxes & Submitting answers
     
         document.addEventListener("click", function (e) {
@@ -442,7 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     
-        // Main Submit Section - Handles:
+        // Main Submit Section, Handles:
         // Review submission & Question submission
         
     

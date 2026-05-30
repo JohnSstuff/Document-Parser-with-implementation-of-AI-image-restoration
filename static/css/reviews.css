@@ -1,3 +1,4 @@
+/* Main page background */
 body {
     background: linear-gradient(to bottom, #ffffff 0%, #f8f3df 40%, #e6c77a 100%);
     min-height: 100vh;
@@ -6,7 +7,7 @@ body {
     padding: 40px;
 }
 
-/* Container */
+/* Main container */
 
 .container {
     background: #ffffff;
@@ -15,13 +16,14 @@ body {
     padding: 30px;
 }
 
+/* Reviews page layout */
 #reviewsPage {
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-/* Header */
+/* Header section */
 
 .reviews-header {
     display: flex;
@@ -32,17 +34,20 @@ body {
     position: relative;
 }
 
+/* Logo container */
 .reviews-header .logo {
     display: flex;
     align-items: center;
 }
 
+/* Logo link */
 .reviews-header .logo a {
     display: flex;
     align-items: center;
     text-decoration: none;
 }
 
+/* Logo image */
 .reviews-header .logo img {
     height: 65px;
     width: auto;
@@ -54,10 +59,12 @@ body {
     transition: 0.25s ease;
 }
 
+/* Logo hover effect */
 .reviews-header .logo img:hover {
     transform: scale(1.05);
 }
 
+/* Reviews page title */
 .reviews-header h2 {
     font-size: 24px;
     font-weight: 800;
@@ -67,7 +74,7 @@ body {
     transform: translateX(-50%);
 }
 
-/* Header Buttons */
+/* Header buttons */
 
 .header-actions button {
     background-color: #ddc113;
@@ -80,17 +87,19 @@ body {
     transition: 0.25s ease;
 }
 
+/* Button hover effect */
 .header-actions button:hover {
     transform: translateY(-2px);
 }
 
+/* Active button */
 .header-actions button.active {
     background: #333;
     color: #fff;
     transform: scale(1.05);
 }
 
-/* Summary */
+/* Review summary section */
 
 .reviews-summary {
     display: flex;
@@ -103,18 +112,20 @@ body {
     gap: 30px;
 }
 
+/* Average rating number */
 .average h1 {
     font-size: 48px;
     margin: 0;
     color: #ddc113;
 }
 
+/* Average rating text */
 .average p {
     margin: 5px 0 0;
     color: #666;
 }
 
-/* Layout */
+/* Main page layout */
 
 .reviews-main {
     font-family: sans-serif;
@@ -123,6 +134,7 @@ body {
     align-items: stretch;
 }
 
+/* Left and right sections */
 .left-panel,
 .right-panel {
     flex: 1;
@@ -130,23 +142,25 @@ body {
     flex-direction: column;
 }
 
-/* Right Scroll */
+/* Scrollable reviews section */
 .right-panel {
     max-height: 600px;
     overflow-y: auto;
     padding-right: 10px;
 }
 
+/* Scrollbar width */
 .right-panel::-webkit-scrollbar {
     width: 6px;
 }
 
+/* Scrollbar colour */
 .right-panel::-webkit-scrollbar-thumb {
     background: #ddc113;
     border-radius: 10px;
 }
 
-/* Form */
+/* Review form */
 
 .review-form {
     background: #f5f9ff;
@@ -159,7 +173,7 @@ body {
     flex: 1;
 }
 
-/* Mode Title */
+/* Form title */
 
 .form-mode-title {
     font-family: "Segoe UI", sans-serif;
@@ -168,13 +182,13 @@ body {
     color: #ddc113;
 }
 
-/* Question Mode */
+/* Question mode styling */
 .review-form.question-mode {
     border: 2px solid #4a90e2;
     background: #eef6ff;
 }
 
-/* Inputs */
+/* Form inputs */
 .review-form input,
 .review-form textarea,
 .review-form select {
@@ -184,12 +198,13 @@ body {
     font-family: sans-serif;
 }
 
+/* Inputs used in question mode */
 .review-form.question-mode input,
 .review-form.question-mode textarea {
     border-color: #4a90e2;
 }
 
-/* Button */
+/* Submit button */
 
 #submitReview {
     background: #ddc113;
@@ -201,11 +216,12 @@ body {
     cursor: pointer;
 }
 
+/* Submit button hover effect */
 #submitReview:hover {
     transform: translateY(-2px);
 }
 
-/* Stars */
+/* Star icons */
 
 .star {
     width: 20px;
@@ -213,23 +229,24 @@ body {
     fill: #e0e0e0;
 }
 
-/* Full Star */
+/* Filled star */
 .star.filled {
     fill: #ddc113;
 }
 
-/* Half Star */
+/* Half-filled star */
 .star.half {
     fill: url(#halfGradient);
 }
 
+/* Star rating container */
 .star-input {
     display: flex;
     gap: 6px;
     align-items: center;
 }
 
-/* Reviews */
+/* Review cards */
 
 .review-card {
     background: #f5f9ff;
@@ -240,40 +257,45 @@ body {
     transition: 0.25s ease;
 }
 
+/* Review card hover effect */
 .review-card:hover {
     transform: translateY(-3px);
 }
 
+/* Review card header */
 .review-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+/* Reviewer's name */
 .review-name {
     font-weight: 600;
     color: #333;
 }
 
+/* Review rating stars */
 .review-rating {
     display: flex;
     gap: 4px;
 }
 
-/* Question Card */
+/* Question card */
 
 .question-card {
     border: 2px dashed #4a90e2;
     background: #eef6ff;
 }
 
+/* Question label */
 .question-label {
     font-size: 14px;
     font-weight: 700;
     color: #4a90e2;
 }
 
-/* Answers */
+/* Answers section */
 
 .answers {
     margin-top: 10px;
@@ -281,11 +303,13 @@ body {
     border-left: 3px solid #4a90e2;
 }
 
+/* Individual answer */
 .answer {
     margin-top: 6px;
     font-size: 14px;
 }
 
+/* Answer button */
 .answer-btn {
     margin-top: 10px;
     background: #4a90e2;
@@ -296,6 +320,7 @@ body {
     cursor: pointer;
 }
 
+/* Answer form */
 .answer-box {
     margin-top: 10px;
     display: flex;
@@ -303,6 +328,7 @@ body {
     gap: 6px;
 }
 
+/* Answer input fields */
 .answer-box input,
 .answer-box textarea {
     border: 2px solid #4a90e2;
@@ -310,6 +336,7 @@ body {
     padding: 6px;
 }
 
+/* Submit answer button */
 .submit-answer {
     background: #4a90e2;
     color: white;
@@ -319,7 +346,7 @@ body {
     cursor: pointer;
 }
 
-/* Empty State */
+/* Empty reviews message */
 
 .reviews-empty {
     background: #f5f9ff;
@@ -335,17 +362,19 @@ body {
     text-align: center;
 }
 
+/* Empty message heading */
 .reviews-empty p {
     font-size: 20px;
     font-weight: 700;
 }
 
+/* Empty message description */
 .reviews-empty span {
     font-size: 14px;
     color: #777;
 }
 
-/* Mobile */
+/* Mobile layout */
 
 @media (max-width: 900px) {
     .reviews-main {
