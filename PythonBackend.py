@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 import os
 import tempfile
+import DBManager
 
 # To run the Flask application, use the following command in your terminal:
 #python -m flask --app PythonBackend run
@@ -23,7 +24,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("sid_html.html")
+    return render_template("login.html")
 
 @app.route("/sid")
 def sid():
@@ -40,15 +41,16 @@ def savedDoc():
 #added the POST call here because the return statement originally in this part of the code was unreachable
 @app.route("/login", methods=["POST"])
 def login():
+    #gets the input from the login boxes and matches the details with whats already in the database.
     try:
         data = request.get_json()
-        username = data['email']
+        email = data['email']
         password = data['password']
-
-        if loginDetails(username, password):
+        if DBManager.loginDetails(email, password):
             return jsonify({"success": True})
         else:
             return jsonify({"success": False})
+    #Helpful debugging if statement that helped me understand why previous login attempts didn't work
     except Exception as e:
         app.logger.exception("Login failed")
         return jsonify({'error': str(e)}), 500
