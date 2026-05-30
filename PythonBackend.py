@@ -321,7 +321,7 @@ def save_memo(file_id):
 @app.route("/downloadDocument/<int:file_id>", methods=["GET"])
 def download_document(file_id):
 
-    connection = getConn()
+    connection = DBManager.getConn()
     cursor = connection.cursor(dictionary=True)
 
     cursor.execute("""
@@ -359,7 +359,7 @@ def download_document(file_id):
 @app.route("/previewDocument/<int:file_id>")
 def preview_document(file_id):
 
-    connection = getConn()
+    connection = DBManager.getConn()
     cursor = connection.cursor(dictionary=True)
 
     cursor.execute("""
