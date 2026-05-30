@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Language</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sid_style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <h1 class="site-logo">
+            Language
+        </h1>
+
+        <div class="top-buttons">
+
+            <button class="nav" data-page="/sid" id="backButton">
+                <i class="fa-solid fa-arrow-left icon"></i> Back
+            </button>
+
+            <button class="nav" data-page="/accounts" id="accountButton">
+                <i class="fa-solid fa-user icon"></i> Account
+            </button>
+
+            <button class="nav" data-page="/settings" id="settingsButton">
+                <i class="fa-solid fa-gear icon"></i> Settings
+            </button>
+
+            <button class="nav" data-page="/sid" id="mainMenuButton">
+                <i class="fa-solid fa-house icon"></i> Main Menu
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="main-content">
+
+        <div class="left-section">
+
+            <div class="parse-box">
+                Select Language
+            </div>
+
+            <div class="bottom-row">
+
+                <div class="saved-box" style="width:100%; padding:30px;">
+
+                    <div class="row" style="display:flex; align-items:flex-start; margin-bottom:20px;">
+
+                        <span class="label" id="labelLanguage" style="min-width:140px;">
+                            Language
+                        </span>
+
+                        <div class="langPicker" style="flex:1;">
+
+                            <button type="button"
+                                    id="langBtn"
+                                    class="small-box"
+                                    style="width:100%; justify-content:flex-start; padding-left:15px;">
+
+                                <span id="langBtnText">English</span>
+
+                            </button>
+
+                            <div id="langDropdown" class="langDropdown hidden">
+
+                                <input id="langSearch"
+                                       class="langSearch"
+                                       type="text"
+                                       placeholder="Search language...">
+
+                                <div id="langList" class="langList"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="reviews">
+            Language Settings
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/sid_script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+body {
+    background: linear-gradient(to bottom, #ffffff 0%, #f8f3df 40%, #e6c77a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Container */
+
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 1400px;
+    padding: 30px;
+}
+
+#reviewsPage {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Header */
+
+.reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    position: relative;
+}
+
+.reviews-header .logo {
+    display: flex;
+    align-items: center;
+}
+
+.reviews-header .logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.reviews-header .logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+    border: 2px solid #ddc113;
+    border-radius: 10px;
+    padding: 4px;
+    background: #f5f9ff;
+    transition: 0.25s ease;
+}
+
+.reviews-header .logo img:hover {
+    transform: scale(1.05);
+}
+
+.reviews-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: black;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Header Buttons */
+
+.header-actions button {
+    background-color: #ddc113;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.header-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.header-actions button.active {
+    background: #333;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Summary */
+
+.reviews-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f9ff;
+    border: 2px solid #ddc113;
+    border-radius: 16px;
+    padding: 20px;
+    gap: 30px;
+}
+
+.average h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #ddc113;
+}
+
+.average p {
+    margin: 5px 0 0;
+    color: #666;
+}
+
+/* Layout */
+
+.reviews-main {
+    font-family: sans-serif;
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.left-panel,
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Right Scroll */
+.right-panel {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.right-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.right-panel::-webkit-scrollbar-thumb {
+    background: #ddc113;
+    border-radius: 10px;
+}
+
+/* Form */
+
+.review-form {
+    background: #f5f9ff;
+    border: 2px solid #ddc113;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Mode Title */
+
+.form-mode-title {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ddc113;
+}
+
+/* Question Mode */
+.review-form.question-mode {
+    border: 2px solid #4a90e2;
+    background: #eef6ff;
+}
+
+/* Inputs */
+.review-form input,
+.review-form textarea,
+.review-form select {
+    border: 2px solid #ddc113;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: sans-serif;
+}
+
+.review-form.question-mode input,
+.review-form.question-mode textarea {
+    border-color: #4a90e2;
+}
+
+/* Button */
+
+#submitReview {
+    background: #ddc113;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#submitReview:hover {
+    transform: translateY(-2px);
+}
+
+/* Stars */
+
+.star {
+    width: 20px;
+    height: 20px;
+    fill: #e0e0e0;
+}
+
+/* Full Star */
+.star.filled {
+    fill: #ddc113;
+}
+
+/* Half Star */
+.star.half {
+    fill: url(#halfGradient);
+}
+
+.star-input {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Reviews */
+
+.review-card {
+    background: #f5f9ff;
+    border: 2px solid #ddc113;
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 15px;
+    transition: 0.25s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-3px);
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.review-rating {
+    display: flex;
+    gap: 4px;
+}
+
+/* Question Card */
+
+.question-card {
+    border: 2px dashed #4a90e2;
+    background: #eef6ff;
+}
+
+.question-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a90e2;
+}
+
+/* Answers */
+
+.answers {
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 3px solid #4a90e2;
+}
+
+.answer {
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.answer-btn {
+    margin-top: 10px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.answer-box {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.answer-box input,
+.answer-box textarea {
+    border: 2px solid #4a90e2;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+.submit-answer {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Empty State */
+
+.reviews-empty {
+    background: #f5f9ff;
+    border: 2px dashed #ddc113;
+    border-radius: 16px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.reviews-empty p {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.reviews-empty span {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+    .reviews-main {
+        flex-direction: column;
+    }
+
+    .right-panel {
+        max-height: none;
+    }
+
+    .reviews-header h2 {
+        position: static;
+        transform: none;
+    }
+}
+
+/* font family for other elements so we don't have to assign the font family for each individual element */
+h1, h2, h3{
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+/*Set the paragraphs to the same font as the other web pages to make it look more uniform throughout*/
+p{
+    font-family: sans-serif;
+}

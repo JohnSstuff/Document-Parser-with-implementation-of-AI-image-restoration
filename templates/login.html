@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Login</h1>
+
+        <div class="top-buttons">
+            <button onclick="location.href='/accounts'">Account</button>
+            <button onclick="location.href='/settings'">Settings</button>
+            <button onclick="location.href='/sid'">Main Menu</button>
+        </div>
+    </div>
+
+
+    <!-- LOGIN BOX -->
+    <div class="parse-box" id="loginPage">
+
+        <div style="display:flex; flex-direction:column; gap:15px; width:300px;">
+
+            <input type="text" id="username" placeholder="Enter username"
+            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+
+            <input type="password" id="password" placeholder="Enter password"
+            style="padding:12px; border-radius:8px; border:2px solid #ddc113;">
+
+            <button style="
+                padding:12px;
+                border:none;
+                background:#ffffff;
+                color:#ddc113;
+                font-weight:bold;
+                border-radius:8px;
+                cursor:pointer;
+            "
+            type = "submit" id="loginButton">
+                Login
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Display Modal (Appears when any file option btn is pressed) -->
+ <!-- Added the modal box from Casey's saved documents file so I can show the user visually if the're login credentials were correct.-->
+
+<div id="confirmModal" class="ModalOverlay hidden" >
+    <div id="modalBox" class="ModalBox">
+        <div class="ModalHeader">
+            <i id="modalIcon" class="fa-solid fa-circle-info"></i>
+            <h3 id="modalTitle">Title</h3>
+        </div>
+        <p id="modalMessage">Temp Message - Real one will appear here</p>
+        <div class="ModalActions">
+            <button id="modalConfirm" class="ModalConfirm">OK</button>
+        </div>
+    </div>
+</div>
+
+<script src="static/js/login.js"></script>
+</body>
+</html>

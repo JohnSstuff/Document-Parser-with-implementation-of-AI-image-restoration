@@ -1,0 +1,32 @@
+Bug fixing
+Minor bug when renaming hids filter menu but only after hitting dropdown menu option (Happens with everything, check z index?)
+File movements not working as intended 
+
+Everything I need to do:
+
+Favourite (Done!)
+Rename (Done!)
+Delete (Done!)
+File info (Done!)
+
+Download
+
+
+Add memo
+Preview
+
+
+
+
+Leave folders (Just make it so that a popup appears)
+Update ER diagram
+Add the container CSS
+
+DB stuff
+
+(Add this in the technical report AND a readme juuuuuust in case)
+SQL PASSWORD BigDave123$ (USE THIS ON LINE 24 AND REPLACE 1234 BUT DO NOT COMMIT THAT CODE THIS JUST MAKES IT SO YOU CAN ACCESS FLASK LIVE SERVER)
+
+Login deets:
+test@email.com
+SleepingBabyLions
