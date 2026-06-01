@@ -346,18 +346,18 @@ body {
     height: 100vh;
     width: 100vw;
     z-index: 9998;
+    justify-content: center;
 }
 
 .popupbox
 {
-    text-align: center;
-    align-items: center;
     background-color: #ddc113;
-    position: absolute;
+    position: relative;
     z-index: 9999;
     height: 150px;
-    margin-top: 150px;
-    margin-left: 350px;
+    width: 450px;
+    margin: auto;
+    margin-top: 300px;
     border-radius: 12px;
     border: 2px solid #ffffff;
 
