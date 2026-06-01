@@ -1,0 +1,14 @@
+required pip installs:
+flask
+bcrypt
+pytesseract
+pillow
+reportlab
+opencv-python
+numpy
+os
+tempfile
+mimetypes
+
+you will also need to install tesseract ocr directly and add it to your file path https://tesseract-ocr.github.io/tessdoc/Installation.html is the installation link
+you may want to comment out the db mannager file as to make it function you need to install mysql and set up a password in orddr to connect to the database and replace the password with your own(the project is capeable of working without it however saved documents and login may not function as intended and you may refer to the demo video in order to see proper function if this is the case)
