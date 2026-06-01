@@ -87,16 +87,18 @@
                 </div>
             </div>
 
-            <div class="popupbox" id="popup">
-                <button onclick="closePopup()" id="closebuttn">X</button>
-                <br>
-                <form action="/parse" method="POST" enctype="multipart/form-data">
-                    <input type="text" name="text">
-                    <input type="file" name="file" id="select" accept="image/png, image/jpeg">
+            <div class="popupBackground" id="popupBack">
+                <div class="popupbox" id="popup">
+                    <button onclick="closePopup()" id="closebuttn">X</button>
                     <br>
-                    <br>
-                    <button type="submit" id="UploadButton">upload file</button>
-                </form>
+                    <form action="/parse" method="POST" enctype="multipart/form-data">
+                        <input type="text" name="text">
+                        <input type="file" name="file" id="select" accept="image/png, image/jpeg">
+                        <br>
+                        <br>
+                        <button type="submit" id="UploadButton">upload file</button>
+                    </form>
+                </div>
             </div>
 
             <!-- Additionally, I found the textures from the url, https://www.transparenttextures.com/-->

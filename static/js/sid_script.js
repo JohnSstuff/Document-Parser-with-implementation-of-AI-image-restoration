@@ -141,10 +141,10 @@ document.addEventListener("DOMContentLoaded",  function(){
 
 function openPopup()
 {
-    document.getElementById("popup").style.display = "block";
+    document.getElementById("popupBack").style.display = "block";
 }
 
 function closePopup()
 {
-    document.getElementById("popup").style.display = "none";
+    document.getElementById("popupBack").style.display = "none";
 }

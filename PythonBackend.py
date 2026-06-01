@@ -9,6 +9,8 @@ import cv2
 import numpy as np
 import os
 import tempfile
+import mimetypes
+import DBManager
 
 # Import for saved Documents
 import os 
@@ -49,15 +51,16 @@ def savedDoc():
 #added the POST call here because the return statement originally in this part of the code was unreachable
 @app.route("/login", methods=["PUT"])
 def login():
+    #gets the input from the login boxes and matches the details with whats already in the database.
     try:
         data = request.get_json()
-        username = data['email']
+        email = data['email']
         password = data['password']
-
-        if loginDetails(username, password):
+        if DBManager.loginDetails(email, password):
             return jsonify({"success": True})
         else:
             return jsonify({"success": False})
+    #Helpful debugging if statement that helped me understand why previous login attempts didn't work
     except Exception as e:
         app.logger.exception("Login failed")
         return jsonify({'error': str(e)}), 500
@@ -119,7 +122,7 @@ def uploadFile():
 
         file.save(save_path)
 
-        saveDocument(
+        DBManager.saveDocument(
             filename,
             save_path,
             filename.split(".")[-1],
@@ -137,7 +140,7 @@ def uploadFile():
 @app.route("/getDocuments")
 def get_documents():
 
-    documents = getDocuments()
+    documents = DBManager.getDocuments()
 
     return jsonify(documents)
 
@@ -149,7 +152,7 @@ def favoriteDocument(file_id):
 
     is_favorite = data["favorite"]
 
-    connect = getConn()
+    connect = DBManager.getConn()
     cursor = connect.cursor()
 
     cursor.execute("""
@@ -169,7 +172,7 @@ def favoriteDocument(file_id):
 @app.route("/deleteDocument/<int:jid>", methods=["DELETE"])
 def deleteDocument(jid):
 
-    connection = getConn()
+    connection = DBManager.getConn()
     cursor = connection.cursor(dictionary=True)
 
     cursor.execute(
@@ -216,7 +219,7 @@ def rename_document(file_id):
         }), 400
 
     try: 
-        connection = getConn()
+        connection = DBManager.getConn()
         cursor = connection.cursor(dictionary=True)
         # Get existing file infomation
         cursor.execute(""" 
@@ -272,7 +275,7 @@ def rename_document(file_id):
 @app.route("/getMemo/<int:file_id>", methods=["GET"])
 def get_memo(file_id):
 
-    conn = getConn()
+    conn = DBManager.getConn()
     cursor = conn.cursor(dictionary=True)
 
     cursor.execute(
@@ -297,7 +300,7 @@ def save_memo(file_id):
 
     memo = data.get("memo", "")
 
-    conn = getConn()
+    conn = DBManager.getConn()
     cursor = conn.cursor()
 
     cursor.execute(
@@ -313,6 +316,91 @@ def save_memo(file_id):
     return jsonify({
         "success" : True
     })
+
+# Function to download a file
+@app.route("/downloadDocument/<int:file_id>", methods=["GET"])
+def download_document(file_id):
+
+    connection = DBManager.getConn()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("""
+                    SELECT job_name, file_path
+                   FROM document_details
+                   WHERE jid = %s
+                   """, (file_id,))
+    
+    document = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if not document:
+        return jsonify({
+            "success": False,
+            "message": "Document not found"
+        }), 404
+    
+    file_path = document["file_path"]
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "success": False,
+            "message": "File does not exist on server"
+        }), 404
+    
+    return send_file(
+        file_path,
+        as_attachment=True,
+        download_name=document["job_name"]
+    )
+
+# Function to allow for previews of files (Will only work for PDF's or Images, will need to display a popup modal for all other files)
+@app.route("/previewDocument/<int:file_id>")
+def preview_document(file_id):
+
+    connection = DBManager.getConn()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT job_name, file_path
+                   FROM document_details
+                   WHERE jid = %s
+                   """,(file_id,))
+    
+    document = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if not document:
+        return jsonify({
+            "success" : False,
+            "message": "Document not found"
+        }), 404
+    
+    file_path = document["file_path"]
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "success": False,
+            "message" : "File does not exist"
+        }), 404
+    
+
+    mime_type, _ = mimetypes.guess_type(file_path)
+
+    print("Preview file:", file_path)
+    print("Mime type:", mime_type)
+
+    print("Preview request:")
+    print("Path:", file_path)
+    print("Exists:", os.path.exists(file_path))
+
+    return send_file(file_path)
+
+# , mimetype=mime_type, as_attachment=False
+
 
 
 if __name__ == "__main__":

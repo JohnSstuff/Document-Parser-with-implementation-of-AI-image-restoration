@@ -16,9 +16,13 @@ const modalConfirmButton = document.getElementById("modalConfirm");
 function loginHandler(e) {
     e.preventDefault();
 
+    //setting local variables to get the username and password entered by the user
     const email = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
+    //converting inputs to json, communicating the content with the API 
+    //which gets information from the database manager that holds the information 
+    //required to match the input to the database
     fetch("/login", {
         method: "POST",
         headers: {
@@ -34,6 +38,7 @@ function loginHandler(e) {
     })
     .then(function(data) {
 
+        //if the input matches whats in the database, upon logging in the user will be redirected to the main page
         if (data.success) {
 
             // Redirect after successful login
@@ -41,7 +46,7 @@ function loginHandler(e) {
 
         } else {
 
-            // Failed login popup
+            // Failed login popup shows a modal box telling you that your entered credentials may be wrong
             showModal(
                 "Login Failed",
                 "Incorrect email or password. Please try again."

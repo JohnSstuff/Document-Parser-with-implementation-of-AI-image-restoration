@@ -366,7 +366,7 @@ body {
 h1, h2, h3{
     font-family: "Segoe UI", Arial, sans-serif;
 }
-
+/*Set the paragraphs to the same font as the other web pages to make it look more uniform throughout*/
 p{
     font-family: sans-serif;
 }
