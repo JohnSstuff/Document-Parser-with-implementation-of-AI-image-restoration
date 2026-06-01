@@ -235,8 +235,12 @@
 
         </section>
 
-        <!-- Connects to JavaScript file, needs to be at the bottom of the page so it loads after the HTML -->
+        <!-- Global accessibility and language settings -->
+        <script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+
+        <!-- Saved Documents page JavaScript -->
         <script src="{{ url_for('static', filename='js/savedDocuementsPage.js') }}" defer></script>
+
     </body>
 
 </html>

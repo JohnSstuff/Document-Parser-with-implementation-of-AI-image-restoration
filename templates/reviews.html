@@ -172,10 +172,11 @@
 
     </div>
 
-    <!-- Connects external JavaScript file -->
-    <!-- Handles dynamic behaviour such as reviews, ratings, questions, and form interactions -->
-    <script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+<!-- Apply accessibility and language settings -->
+<script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
+
+<!-- Reviews page JavaScript -->
+<script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
 
 </body>
-
 </html>
