@@ -1,9 +1,9 @@
 
-#importing pandas so we can manage information
+#importing pandas so we can look at table data
 import pandas as pd
 from pandas import DataFrame
 import mysql.connector as conct
-import bcrypt
+import hashlib
 
 from flask import Flask
 
@@ -45,29 +45,48 @@ def savedDocuments():
     "ON us.uid = dc.jid"
 
 
-#Insert code to check the database for existing passwords and account detail checks. Will do this later
+#savedDocs = pd.read_sql(sql1, conn)
+
+#savedDocs = pd.read_sql(sql1, conn)
+
+#print(savedDocs)
+
+
+#Login details function that matches the email and password to what is stored in the database
 def loginDetails(email, password):
-    # login table SQL (user details pretty much and just a test to see if the table merged with all the relevant information)
-    sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
-    " FROM user_details AS us"
-    loginPage = pd.read_sql(sql2, conn)
-    print(loginPage)
+    # login table SQL (grabbing elements from user details to get the details of the user. 
+    # Printing this out in a table to make sure the Insertion of the dummy prompt worked)
+    # sql2 = "SELECT us.uid, us.first_name, us.last_name, email, us.password" \
+    # " FROM user_details AS us"
+    # loginPage = pd.read_sql(sql2, conn)
+    # print(loginPage)
+
+    #Connects to the database and the cursor which stores the data as a dictionary rather than a standard tuple
+    #read as "email: test@email.com", "password: <encoded sha2 password>"
     connect = getConn()
     cursor = connect.cursor(dictionary=True)
 
+    #fetching the email from the database
     cursor.execute("SELECT * FROM user_details WHERE email = %s", (email,))
     user = cursor.fetchone()
 
+    #closing the connection and the cursor just for cleanup
     cursor.close()
     connect.close()
 
     if not user:
         return False
     
-    print(f"DB password: '{user['password']}'")
-    print(f"Entered Password: '{password}'")
+    #Code for the password verification before adding sha2 encryption to the database
+    #print(f"DB password: '{user['password']}'")
+    #print(f"Entered Password: '{password}'")
+    #return user["password"] == password
 
-    return user["password"] == password
+    #used hashlib to hash the other inputted password and concatenated it with the users salt using sha-256 then matched it with the hashed password in the database
+    #If both encrypted passwords match then the login attempt will be successful
+    matchpw = hashlib.sha256((password + user["salt"]).encode("utf-8")).hexdigest()
+    return matchpw == user["password"]
+    # return user["password"] == password
 
 
 

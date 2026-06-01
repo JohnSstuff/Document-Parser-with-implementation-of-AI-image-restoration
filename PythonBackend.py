@@ -9,7 +9,6 @@ import cv2
 import numpy as np
 import os
 import tempfile
-import mimetypes
 import DBManager
 
 # Import for saved Documents
@@ -34,7 +33,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("login.html")
+    return render_template("language.html")
 
 @app.route("/sid")
 def sid():
@@ -88,75 +87,7 @@ def mainmenu():
     return render_template("main.html")
 
 
-@app.route("/parse", methods = ["POST"])
-def parse():
 
-    f = request.files['file']
-    f.save(f.filename)
-
-    text = request.form["text"]
-    img = cv2.imread(f.filename)
-
-    #UPSCALING
-
-    ##img = cv2.resize(
-        #img,
-        #None,
-        #fx=4,
-        #fy=4,
-        #interpolation=cv2.INTER_CUBIC
-    #)
-
-    ## Commented out after initially trying to insert more pipeline for a better parsing for maxed blurred out projects.
-
-    thresh = cv2.fastNlMeansDenoisingColored(img, None, 10, 10, 7, 21)
-    sharpen_kernel = np.array([[-1, -1, -1], [-1, 9, -1], [-1, -1, -1]])
-    sharpen = cv2.filter2D(thresh, -1, sharpen_kernel)
-
-    tes = pytesseract.image_to_string(sharpen)
-
-    #cv2.imshow('sharpen', sharpen)
-    #cv2.waitKey()
-
-    fileName = (text + ".pdf")
-    documentTitle = "testOutputTitle"
-    title = "Your Parsed Output"
-    textLines = tes.splitlines()
-
-    #desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-    #filePath = os.path.join(desktop, fileName)
-    filePath = os.path.join(tempfile.gettempdir(), fileName)
-
-    pdf = canvas.Canvas(filePath)
-    pdf.setTitle(documentTitle)
-
-    pdf.setFont("Helvetica-Bold", 16)
-    pdf.drawCentredString(300, 770, title)
-
-    #an actual line at the top of the page
-    pdf.line(30, 710, 550, 710)
-
-    text = pdf.beginText(5, 680)
-    text.setFont("Courier", 12)
-    text.setFillColor(colors.black)
-
-    for line in textLines:
-        text.textLine(line)
-
-    pdf.drawText(text)
-
-    pdf.save()
-
-    #from flask import send_file
-
-    os.remove(f.filename)
-    
-    return send_file(
-    filePath,
-    mimetype='application/pdf',
-    as_attachment=True,
-    download_name=fileName
-)
 
 # Saved documents page functions
 
@@ -384,91 +315,6 @@ def save_memo(file_id):
     return jsonify({
         "success" : True
     })
-
-# Function to download a file
-@app.route("/downloadDocument/<int:file_id>", methods=["GET"])
-def download_document(file_id):
-
-    connection = DBManager.getConn()
-    cursor = connection.cursor(dictionary=True)
-
-    cursor.execute("""
-                    SELECT job_name, file_path
-                   FROM document_details
-                   WHERE jid = %s
-                   """, (file_id,))
-    
-    document = cursor.fetchone()
-
-    cursor.close()
-    connection.close()
-
-    if not document:
-        return jsonify({
-            "success": False,
-            "message": "Document not found"
-        }), 404
-    
-    file_path = document["file_path"]
-
-    if not os.path.exists(file_path):
-        return jsonify({
-            "success": False,
-            "message": "File does not exist on server"
-        }), 404
-    
-    return send_file(
-        file_path,
-        as_attachment=True,
-        download_name=document["job_name"]
-    )
-
-# Function to allow for previews of files (Will only work for PDF's or Images, will need to display a popup modal for all other files)
-@app.route("/previewDocument/<int:file_id>")
-def preview_document(file_id):
-
-    connection = DBManager.getConn()
-    cursor = connection.cursor(dictionary=True)
-
-    cursor.execute("""
-                   SELECT job_name, file_path
-                   FROM document_details
-                   WHERE jid = %s
-                   """,(file_id,))
-    
-    document = cursor.fetchone()
-
-    cursor.close()
-    connection.close()
-
-    if not document:
-        return jsonify({
-            "success" : False,
-            "message": "Document not found"
-        }), 404
-    
-    file_path = document["file_path"]
-
-    if not os.path.exists(file_path):
-        return jsonify({
-            "success": False,
-            "message" : "File does not exist"
-        }), 404
-    
-
-    mime_type, _ = mimetypes.guess_type(file_path)
-
-    print("Preview file:", file_path)
-    print("Mime type:", mime_type)
-
-    print("Preview request:")
-    print("Path:", file_path)
-    print("Exists:", os.path.exists(file_path))
-
-    return send_file(file_path)
-
-# , mimetype=mime_type, as_attachment=False
-
 
 
 if __name__ == "__main__":
