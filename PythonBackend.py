@@ -33,7 +33,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("language.html")
+    return render_template("login.html")
 
 @app.route("/sid")
 def sid():
@@ -48,7 +48,7 @@ def savedDoc():
     return render_template("savedDocumentsPage.html")
 
 #added the POST call here because the return statement originally in this part of the code was unreachable
-@app.route("/login", methods=["PUT"])
+@app.route("/login", methods=["POST"])
 def login():
     #gets the input from the login boxes and matches the details with whats already in the database.
     try:

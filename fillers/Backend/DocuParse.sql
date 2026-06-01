@@ -61,7 +61,3 @@ INSERT INTO user_details(uid, first_name, last_name, email, password, DOB, phone
 VALUES
 ('0001', 'Lemon', 'Gravinson', 'test@email.com', 'SleepingBabyLions', '1998-02-23', '01332 676767', '13 Zestethalon road, adesville', 'AV3 7ZS', 'Lemonada');
 
--- INSERT INTO document_details(jid, job_name, date_created, docu_data, docu_type, docu_size, ai_restored, docu_memo)
--- VALUES
--- ('0001', 'plank', 2026-03-22, test.docx, 'word document', '12.9KB', FALSE, 'This is a test');
-
