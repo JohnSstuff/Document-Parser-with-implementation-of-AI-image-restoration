@@ -10,6 +10,7 @@
          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     </head>
 
+    <!-- add class="container" later if it works for page consitancy, check both in body and in new big div -->
     <body>
 
         <!-- This section will contain the header bar -->
@@ -17,15 +18,18 @@
             <div class="LeftHeader">
 
                 <!-- logo that acts as a home page button -->
-                <!-- <div class="Logo"> -->
-                    <!-- Logo for the page -->
-                    <!-- <img src="/../WebPageImages/Document_Parser_Logo.jpeg" alt="Logo for the page" title="This is the logo for the page"> -->
-                <!-- </div> -->
+                <div class="Logo">
+                    <!-- Logo for the page (Taken from Sids reviews page)-->
+                    <a href="/sid">
+                        <!-- Displays the system logo -->
+                        <img src="static/img/Document_Parser_Logo.jpeg" alt="Logo" title="This is the logo for the page, click to go back to homepage">
+                    </a>
+                </div>
+            </div>
 
-                 <div class="PageTitle">
+            <div class="PageTitle">
                     <h1>Saved Documents</h1>
                  </div>
-            </div>
 
             <!-- Manages the right side of the header -->
             <div class="RightHeader">
@@ -85,25 +89,26 @@
                                 <div class="FilterGroup">
                                     <!-- Adds a title to the group -->
                                     <div class="FilterTitle">Text-Based</div>
-                                    <label><input type="checkbox" value="Word"> Word</label>
+                                    <label><input type="checkbox" value="docx"> Word</label>
                                     <label><input type="checkbox" value="PDF"> PDF</label>
-                                    <label><input type="checkbox" value="Notepad"> Notepad</label>
+                                    <label><input type="checkbox" value="txt"> Notepad</label>
                                 </div>
 
                                 <!-- Breaks up the filter options -->
                                 <div class="FilterGroup">
                                     <!-- Adds a title to the group -->
                                     <div class="FilterTitle">Data & Presentations</div>
-                                    <label><input type="checkbox" value="PowerPoint"> PowerPoint</label>
-                                    <label><input type="checkbox" value="Excel"> Excel</label>
+                                    <label><input type="checkbox" value="pptx"> PowerPoint</label>
+                                    <label><input type="checkbox" value="xlsx"> Excel</label>
                                 </div>
 
                                 <!-- Breaks up the filter options -->
                                 <div class="FilterGroup">
                                     <!-- Adds a title to the group -->
                                     <div class="FilterTitle">Emails & Images</div>
-                                    <label><input type="checkbox" value="EML"> EML</label>
+                                    <label><input type="checkbox" value="eml"> EML</label>
                                     <label><input type="checkbox" value="jpeg"> JPEG</label>
+                                    <label><input type="checkbox" value="jpg"> JPG</label>
                                     <label><input type="checkbox" value="png"> PNG</label>
                                 </div>
                             </div>
@@ -140,7 +145,7 @@
 
                         <!-- Bottom most recyicle bin -->
                         <div class="FolderBottom">
-                            <div class="RecycleBin" title="Click to access the recyle bin">
+                            <div id="RecycleBinBtn" class="RecycleBin" title="Click to access the recyle bin">
                                 <i class="fa-solid fa-trash-can"></i>
                                 <span>Recycle Bin</span>
                             </div>
@@ -165,6 +170,22 @@
 
                         <!-- Text area for the memo popup, this will only be used then -->
                         <textarea id="memoInput" class="MemoInput hidden" placeholder="Write your memo here"></textarea>
+
+                        <!-- Hidden div to allow for previews of PDF's and Images, wont work for other files -->
+                        <div id="previewContainer" class="hidden">
+                            <iframe
+                                id="previewFrame"
+                                width="100%"
+                                height="600"
+                                style="border:none;">
+                            </iframe>
+
+                            <img
+                                id="previewImage"
+                                class="hidden"
+                                style="max-width:100%; max-height:500px;">
+
+                        </div>
 
                         <div class="ModalActions">
                             <button id="modalCancel" class="ModalCancel">Cancel</button>
@@ -213,7 +234,6 @@
             </div>
 
         </section>
-
 
         <!-- Connects to JavaScript file, needs to be at the bottom of the page so it loads after the HTML -->
         <script src="{{ url_for('static', filename='js/savedDocuementsPage.js') }}" defer></script>

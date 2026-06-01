@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const folderList = document.querySelector(".FolderList");
     const filterBtn = document.getElementById("FilterButton");
     const filterDropdown = document.querySelector(".FilterDropdown");
+    const searchBar = document.getElementById("SearchBar");
+    const searchButton = document.getElementById("SearchButton");
+    const filterCheckboxes = filterDropdown.querySelectorAll('input[type="checkbox"]');
 
     let openMenu = null; // Global variable to track the currently open menu
 
@@ -42,6 +45,72 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!filterDropdown.contains(event.target) && !filterBtn.contains(event.target)) {
             filterDropdown.classList.remove("show");
         }  
+    });
+
+    // To allow for the searching and filtering of documents
+    function filterDocuments() {
+        const searchText = searchBar.value.toLowerCase().trim();
+
+        const selectedFilters = [...filterCheckboxes]
+            .filter(cb => cb.checked)
+            .map(cb => cb.value.toLowerCase());
+        
+        const documents = listOfDocuments.querySelectorAll(".DocumentItem");
+
+        documents.forEach(doc => {
+
+            const fileName = doc.dataset.fileName.toLowerCase();
+            const fileType = doc.dataset.fileType.toLowerCase();
+
+            // This section allows for the filtering to work with the current filter options on display
+            let normalizedType = fileType;
+
+            if (["doc", "docx"].includes(fileType)) {
+                normalizedType = "word";
+            }
+            else if (["xls", "xlsx"].includes(fileType)) {
+                normalizedType = "excel";
+            }
+            else if (["ppt", "pptx"].includes(fileType)) {
+                normalizedType = "powerpoint";
+            }
+            else if (["jgp", "jpeg", "png"].includes(fileType)) {
+                normalizedType = "image";
+            }
+            // End of section for making filtering options work
+
+
+            const matchesSearch = fileName.includes(searchText);
+
+            const matchesFilter = selectedFilters.length === 0 || selectedFilters.includes(fileType);
+
+            if (matchesSearch && matchesFilter) {
+                doc.style.display = "";
+            } else {
+                doc.style.display = "none";
+            }
+        });
+
+        // Checks if nothing is dispkyaing
+        checkFilteredEmpty();
+    }
+
+    // Makes the search button operate
+    searchButton.addEventListener("click", filterDocuments);
+
+    // Makes the search update as the user types
+    searchBar.addEventListener("input", filterDocuments);
+
+    // Lets the user hit the enter key to search
+    searchBar.addEventListener("keypress", function(e){
+        if (e.key === "Enter") {
+            filterDocuments();
+        }
+    });
+
+    // Allows the filter buttons to instantly begin filtering what the user sees
+    filterCheckboxes.forEach(cb => {
+        cb.addEventListener("change", filterDocuments);
     });
 
     // ---------------Folders Section --------------------
@@ -81,7 +150,27 @@ document.addEventListener("DOMContentLoaded", function () {
         folderCount++;
         const newFolder = createFolder(`Folder ${folderCount}`);
         folderList.appendChild(newFolder)
+
+        // Temp popup modal to let the user know this feature is incomplete, this would be finished if I had more time and technical knowlege
+        showModal({
+            title: "Feature Incomplete",
+            message: "My apologies, this feature is not fully operational. This feature would have allowed the user to save files to specific folders to make organisation easier. You can currently create, rename, reorder, fav and delete the folders, but cannot open or access them. This feature will be added in future versions of this website.",
+            type: "info"
+        });
     });
+
+    // This gives the recycle bin button a modal popup like with the folder creation above, this is TEMPORARY and only here as I did not have time to complete this feature
+    const recycleBinBtn = document.getElementById("RecycleBinBtn");
+
+    if(recycleBinBtn){
+        recycleBinBtn.addEventListener("click", function() {
+            showModal({
+                title: "Feature Incomplete",
+                message:"My apologies, this feature is not fully implemnted due to time constraints. This button would have let you open a new page, where all files that had been deleted would be stored for 30 days before being removed completely. The user would have been able to restore the files to their original location, or delete them fully before the end of the 30 days. This feature will be implemented in future versions of the website.",
+                type: "info"
+            });
+        });
+    }
 
     // Makes the rename folder button change the name
     function enableFolderRename(nameElement){
@@ -301,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function displayEmptyState() {
         const emptyDoc = document.createElement("div");
         emptyDoc.className = "EmptyDocumentList";
-        emptyDoc.innerHTML = "<p>No documents uploaded yet. Please use the upload button to add your documents here.</p>";
+        emptyDoc.innerHTML = "<p>Either no documents uploaded yet, or no documents match your search/filter. Please use the upload button to add your documents here, or widen your search/filtering.</p>";
         listOfDocuments.appendChild(emptyDoc);
     }
 
@@ -316,6 +405,22 @@ document.addEventListener("DOMContentLoaded", function () {
         const items = listOfDocuments.querySelectorAll(".DocumentItem");
         if (items.length === 0) {
             displayEmptyState();
+        }
+    }
+
+    // Checks if the search/filtering hasnt turned up any results
+    function checkFilteredEmpty() {
+        const visibleDocs = [...listOfDocuments.querySelectorAll(".DocumentItems")]
+            .filter(doc => doc.style.display !== "none");
+
+        const existingEmpty = listOfDocuments.querySelector(".EmptyDocumentList");
+
+        if (visibleDocs.lentgh ===0) {
+            if (!existingEmpty) {
+                displayEmptyState();
+            }
+        } else {
+            removeEmptyState();
         }
     }
 
@@ -711,7 +816,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // John code from 583 ->620
-        // Created Alert boxes as dummy prompts right now, they'll be given more purpose later
         // Preview will be used to look at the document that you are either going to parse/save
         if (e.target.classList.contains("preview")){
             if(openMenu){
@@ -720,13 +824,37 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const fileName = documentItem.dataset.fileName;
+            const fileId = documentItem.dataset.fileId;
+            const fileType = documentItem.dataset.fileType.toLowerCase();
 
+            const previewUrl = `/previewDocument/${fileId}`;
+
+            const imageTypes = [
+                "png", "jpg", "jpeg"
+            ];
+
+            const pdfTypes = ["pdf"];
+
+            // If not a pdf or an image, have this warning popup
+            if(!imageTypes.includes(fileType) && !pdfTypes.includes(fileType)) {
+                showModal({
+                    title: "Preview not avalible",
+                    message: "You can only preview PDF's or Images in the browser. All other types of files cannot be previewed.",
+                    type: "warning"
+                });
+                return;
+            }
+
+
+            // Opens popup modal with a preview of the file, can only show PDF's or Images
             showModal({
-                title: "Preview",
-                message: `Preview for "${fileName}" will be available soon`,
-                /* confirmText: "Delete",
-                showCancel: true */
-                type: "info"
+                title: `Preview of ${fileName}`,
+                message: `This is a preview of ${fileName}`,
+                type: "info",
+
+                showPreview: true,
+                previewUrl: previewUrl,
+                isImage: imageTypes.includes(fileType)
             });
         }
 
@@ -740,11 +868,20 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const fileName = documentItem.dataset.fileName;
+            const fileId = documentItem.dataset.fileId;
 
+            // Opens the popup modal to confirm the download, and then starts the download if confirmed (Not fully implemented yet, need help with this)
             showModal({
-                title: "Download",
-                message: `Preview for "${fileName}" will be available soon`,
-                type: "info"
+                title: `Download ${fileName}`,
+                message: `Are you sure you want to download ${fileName}?`,
+                type: "info",
+
+                confirmText: "Download",
+                showCancel: true,
+
+                onConfirm: () => {
+                    window.location.href = `/downloadDocument/${fileId}`;
+                }
             });
         }
 
@@ -907,24 +1044,56 @@ document.addEventListener("DOMContentLoaded", function () {
         // Preview Button
         if (e.target.closest(".PreviewButton")){
             const fileName = documentItem.dataset.fileName;
-            // Opens popup modal with a preview of the file (Not fully implemented yet, need help with this)
+            const fileId = documentItem.dataset.fileId;
+            const fileType = documentItem.dataset.fileType.toLowerCase();
+
+            const previewUrl = `/previewDocument/${fileId}`;
+
+            const imageTypes = [
+                "png", "jpg", "jpeg"
+            ];
+
+            const pdfTypes = ["pdf"];
+
+            // If not a pdf or an image, have this warning popup
+            if(!imageTypes.includes(fileType) && !pdfTypes.includes(fileType)) {
+                showModal({
+                    title: "Preview not avalible",
+                    message: "You can only preview PDF's or Images in the browser. All other types of files cannot be previewed.",
+                    type: "warning"
+                });
+                return;
+            }
+
+            // Opens popup modal with a preview of the file, can only show PDF's or Images
             showModal({
                 title: `Preview of ${fileName}`,
-                message: `This is a preview of ${fileName} in spirit, not in reality. This feature is not fully implemented yet!`,
+                message: `This is a preview of ${fileName}`,
                 type: "info",
+
+                showPreview: true,
+                previewUrl: previewUrl,
+                isImage: imageTypes.includes(fileType)
             });
         }
 
-        // Download button - NOT FULLY IMPLMENTED NEED HELP HERE
+        // Download button
         if (e.target.closest(".DownloadButton")){
             const fileName = documentItem.dataset.fileName;
+            const fileId = documentItem.dataset.fileId;
+
             // Opens the popup modal to confirm the download, and then starts the download if confirmed (Not fully implemented yet, need help with this)
             showModal({
                 title: `Download ${fileName}`,
                 message: `Are you sure you want to download ${fileName}?`,
                 type: "info",
 
-                // Download code will go here
+                confirmText: "Download",
+                showCancel: true,
+
+                onConfirm: () => {
+                    window.location.href = `/downloadDocument/${fileId}`;
+                }
             });
         }
 
@@ -1080,7 +1249,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ----------------- Universal Popup Modal JS (Buttons and dropdown menu options) --------------
 
-    // These all grab the elements used or needed by the popup modls 
+    // These all grab the elements used or needed by the popup models 
     const modal = document.getElementById("confirmModal");
     const modalConfirm = document.getElementById("modalConfirm");
     const modalCancel = document.getElementById("modalCancel");
@@ -1088,8 +1257,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalTitle = document.getElementById("modalTitle");
     const modalBox = document.getElementById("modalBox");
     const modalIcon = document.getElementById("modalIcon");
+
     // Constant for opening the memo input box (WHere the user can type)
-        const memoInput = document.getElementById("memoInput");
+    const memoInput = document.getElementById("memoInput");
+    console.log("memoInput:", memoInput);
+
+    // Constants for previewing PDF and Image files
+    const previewContainer = document.getElementById("previewContainer");
+    const previewFrame = document.getElementById("previewFrame");
+    const previewImage = document.getElementById("previewImage");
 
     // Helps with setting the modal back to being hidden after an action is taken (Confirm or Cancel or Clicking outside the modal)
     let modalCallback = null;
@@ -1103,13 +1279,15 @@ document.addEventListener("DOMContentLoaded", function () {
         showCancel = false,
         onConfirm = null,
 
+        // These are for the memo popup
         showMemo = false,
-        memoText = ""
-    })
+        memoText = "",
 
-
-    // CHECKTHIS
-    {
+        // These are for file previews
+        showPreview = false,
+        previewUrl = "",
+        isImage = false
+    })  {
         // Modal popup safety check (Modal popus no longer appearing fsr)
         if (!modal || !modalBox || !modalConfirm || !modalIcon) {
             console.error("Modal elements missing");
@@ -1144,6 +1322,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
             memoInput.classList.add("hidden");
             memoInput.value = "";
+        }
+
+        // Preview display handling
+        if (showPreview) {
+
+            previewFrame.src = "";
+            previewImage.removeAttribute("src");
+
+            previewImage.onload = () => console.log("Image loaded");
+            previewImage.onerror = (e) => console.error("Image failed", e);
+
+            previewFrame.onload = () => console.log("PDF iframe loaded");
+            previewFrame.onerror = (e) => console.error("PDF iframe failed", e);
+
+            previewContainer.classList.remove("hidden");
+
+            // Test log remove later
+            console.log("Image preview URL:", previewUrl);
+            console.log("showPreview =", showPreview);
+            console.log("isImage =", isImage);
+            console.log("previewUrl =", previewUrl);
+
+            // If found to be an image, only show the image section of the preview container and hide the URL preview
+            if (isImage) {
+                previewImage.src = previewUrl;
+                previewImage.classList.remove("hidden");
+
+                previewFrame.classList.add("hidden");
+
+            } else {
+                // If found to be a PDF, only show the url section of the preview container and hide the image preview
+                previewImage.classList.add("hidden");
+                previewImage.removeAttribute("src");
+
+                previewFrame.classList.remove("hidden");
+                previewFrame.src = previewUrl + "#toolbar=0";
+
+                console.log("PDF URL:", previewFrame.src);
+            } 
+        } else {
+            // Makes sure the preview container remains hidden if the preview is neither an image nor a pdf
+            previewContainer.classList.add("hidden");
+
+            previewFrame.src = "";
+            previewImage.src = "";
         }
 
         modal.classList.remove("hidden");
@@ -1361,15 +1584,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // -------------- Test adding section ----------------
 
-    // Test Add folders
-
-    // ["Projects", "Invoices", "Reports", "Test1", "tEST2"].forEach(name => {
-
+    // Test Add folders, uncomment to display them
+    // ["Projects", "Invoices", "Reports", "Dancing Queen", "Dance Dance Revolution"].forEach(name => {
     //     folderList.appendChild(createFolder(name));
-
     // });
-
- 
 
     // Test add files
     function addTestDocuments() {
@@ -1395,13 +1613,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Uncomment this line to stress test scrolling
+    // Uncomment this line to fill the documents section with fake folders
     // addTestDocuments();
 
+    // Adds a specific fake test document
     // addDocument("Test.pdf");
 
-    // Comment this out when checking the add test documents bit above
-    // checkEmpty();
+    // Comment this out when checking the add test documents bit above, makes sure 
+    checkEmpty();
 
     // Loads saved documents when the page opens 
     loadSavedDocuments();

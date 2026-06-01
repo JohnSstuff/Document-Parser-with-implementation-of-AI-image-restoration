@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 import os
 import tempfile
+import mimetypes
 import DBManager
 
 # Import for saved Documents
@@ -33,7 +34,7 @@ CORS(app)
 
 @app.route("/")
 def home():
-    return render_template("language.html")
+    return render_template("login.html")
 
 @app.route("/sid")
 def sid():
@@ -315,6 +316,91 @@ def save_memo(file_id):
     return jsonify({
         "success" : True
     })
+
+# Function to download a file
+@app.route("/downloadDocument/<int:file_id>", methods=["GET"])
+def download_document(file_id):
+
+    connection = DBManager.getConn()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("""
+                    SELECT job_name, file_path
+                   FROM document_details
+                   WHERE jid = %s
+                   """, (file_id,))
+    
+    document = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if not document:
+        return jsonify({
+            "success": False,
+            "message": "Document not found"
+        }), 404
+    
+    file_path = document["file_path"]
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "success": False,
+            "message": "File does not exist on server"
+        }), 404
+    
+    return send_file(
+        file_path,
+        as_attachment=True,
+        download_name=document["job_name"]
+    )
+
+# Function to allow for previews of files (Will only work for PDF's or Images, will need to display a popup modal for all other files)
+@app.route("/previewDocument/<int:file_id>")
+def preview_document(file_id):
+
+    connection = DBManager.getConn()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT job_name, file_path
+                   FROM document_details
+                   WHERE jid = %s
+                   """,(file_id,))
+    
+    document = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if not document:
+        return jsonify({
+            "success" : False,
+            "message": "Document not found"
+        }), 404
+    
+    file_path = document["file_path"]
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "success": False,
+            "message" : "File does not exist"
+        }), 404
+    
+
+    mime_type, _ = mimetypes.guess_type(file_path)
+
+    print("Preview file:", file_path)
+    print("Mime type:", mime_type)
+
+    print("Preview request:")
+    print("Path:", file_path)
+    print("Exists:", os.path.exists(file_path))
+
+    return send_file(file_path)
+
+# , mimetype=mime_type, as_attachment=False
+
 
 
 if __name__ == "__main__":

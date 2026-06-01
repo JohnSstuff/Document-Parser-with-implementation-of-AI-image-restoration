@@ -30,6 +30,18 @@ body {
     display: none !important;
 }
 
+/* ------------Container CSS from Sids page --------------- */
+/* This will be used to make everything look the same as everyone elses page */
+.container {
+    background: linear-gradient(to bottom,#ffffff 0%,#f8f3df 40%,#e6c77a 100%);
+    width: 95%;
+    max-width: 1400px;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+
 /* ----------------- Header Bar Styles ----------------- */
 
 /* Sets the overall style and height of the  header bar */
@@ -777,9 +789,24 @@ body {
     background: white;
     padding: 24px 28px;
     border-radius: 12px;
-    width: 320px;
+
+    width: 30vw;
+    min-width: 320px;
+    max-width: 500px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     animation: fadeIn 0.2s ease;
+
+     clip-path: inset(0 round 12px);
+}
+
+/* Helps make the preview box wider and more legible */
+.ModalBox.preview-mode {
+    width: 80vw;
+    max-width: 1200px;
 }
 
 .ModalHeader {
@@ -787,6 +814,11 @@ body {
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
+}
+
+#modalTitle {
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .DangerIcon {
@@ -892,6 +924,8 @@ body {
 /* Makes the white space in the popup modals work */
 #modalMessage {
     white-space: pre-line;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 /* Style for the textarea that users will type their memo  */
@@ -913,7 +947,20 @@ body {
 /* Focus effect */
 .MemoInput:focus {
     border-color: #4a90e2;
-    box-shadow: 0 0 0 2px(74, 144, 226, 0.2);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* preview Container styling */
+#previewContainer {
+    /* max-height: 70vh; */
+    overflow-y: auto;
+}
+
+/* preview frame styling */
+#previewFrame {
+    width: 100%;
+    height: 70vh;
+    border: none;
 }
 
 
@@ -931,7 +978,6 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    /* background-color: darkcyan; */
 }
 
 .LeftFooter {
@@ -953,14 +999,21 @@ body {
 }
 
 /* Manages the logo image dimentions */
-/* .Logo img {
-    height: 40px;
+.Logo img {
+    height: 65px;
     width: auto;
-} */
+    object-fit: contain;
+    border: 2px solid #ddc113;
+    background: #f5f9ff;
+    transition: 0.25s ease;
+    
+    border-radius: 10px;
+    padding: 4px;
+}
 
-/* .PageTitle {
-
-} */
+.Logo img:hover{
+    transform: scale(1.05);
+}
 
 /* [][][][][][][][][][][ AI ASSISTANCE STYLES  ][][][][][][][][][] */
 
@@ -1111,34 +1164,37 @@ body {
     }
 
     .HeaderBar {
+        display: grid;
         grid-template-columns: auto 1fr;
-        /* grid-template-rows: auto auto; */
-        text-align: center;    
+        grid-template-areas: 
+        "logo title"
+        "nav nav";
+        gap: 10px;
     }
 
     .LeftHeader {
-        justify-content: center;
+        grid-area: logo;
     }
  
-    .RightHeader {
-        justify-self: center;
-        width: 100%;
+    .PageTitle {
+        grid-area: title;
+        text-align: right;
     }
 
-    /* Makes the top buttons display in a 2x2 grid when the page is small */
+    .RightHeader {
+        grid-area: nav;
+        justify-self: center;
+    }  
+
+  
     .top-buttons {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
-        width: 100%;
-        max-width: 500px;
     }
 
     /* Makes the top buttons fit nicer */
     .top-buttons button {
-        width: 100%;
-        justify-content: center;
-        /* margin-left: 0; */
+        font-size: 14px;
+        padding: 8px 12px;
     }
     
 
