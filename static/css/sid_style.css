@@ -320,14 +320,42 @@ body {
     justify-content: center;
 }
 
-.popupbox
+.popupBackground
 {
     display: none;
+    position: fixed;
+    background-color: #494844c0;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: 9998;
+}
+
+.popupbox
+{
     text-align: center;
     align-items: center;
     background-color: #ddc113;
     position: absolute;
-    z-index: 1;
+    z-index: 9999;
+    height: 150px;
+    margin-top: 150px;
+    margin-left: 350px;
+    border-radius: 12px;
+    border: 2px solid #ffffff;
+
+}
+
+#closebuttn
+{
+    background-color: crimson;
+    border-radius: 12px;
+    border: 2px solid #ffffff;
+    width: 30px;
+    position: absolute;
+    right: 1px;
+    top: 1px;
 }
 
 input
@@ -339,7 +367,7 @@ input
 #select
 {
     background-color: #ddc113;
-    width: 30px;
+    width: 150px;
     height: 30px;
 }
 

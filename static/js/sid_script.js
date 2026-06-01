@@ -139,7 +139,12 @@ document.addEventListener("DOMContentLoaded",  function(){
     })
 });
 
-function openForm()
+function openPopup()
 {
-    document.getElementById("popup").style.display = "block";
+    document.getElementById("popupBack").style.display = "block";
+}
+
+function closePopup()
+{
+    document.getElementById("popupBack").style.display = "none";
 }
