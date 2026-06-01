@@ -53,15 +53,23 @@
 
             <div class="popupBackground" id="popupBack">
                 <div class="popupbox" id="popup">
+
                     <button onclick="closePopup()" id="closebuttn">X</button>
+
                     <br>
 
                     <form action="/parse" method="POST" enctype="multipart/form-data">
                         <input type="text" name="text">
                         <input type="file" name="file" id="select" accept="image/png, image/jpeg">
-                        <br><br>
-                        <button type="submit" id="UploadButton">upload file</button>
+
+                        <br>
+                        <br>
+
+                        <button type="submit" id="UploadButton">
+                            Upload file
+                        </button>
                     </form>
+
                 </div>
             </div>
 
@@ -100,6 +108,7 @@
             <span class="ai-icon">Quick Help</span>
 
             <div class="ai-content" style="display: none;">
+
                 <h3>Help Center</h3>
 
                 <ul>
@@ -109,7 +118,10 @@
                     <li class="question">Update account info?</li>
                 </ul>
 
-                <div class="answer-box">Please choose an option...</div>
+                <div class="answer-box">
+                    Please choose an option...
+                </div>
+
             </div>
 
         </div>
