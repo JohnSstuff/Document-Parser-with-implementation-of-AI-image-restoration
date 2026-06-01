@@ -20,20 +20,24 @@
 
         <div class="top-buttons">
 
-            <button class="nav" data-page="/sid" id="backButton">
-                <i class="fa-solid fa-arrow-left icon"></i> Back
+            <button class="nav" onclick="location.href='/sid'">
+                <i class="fa-solid fa-arrow-left icon"></i>
+                <span id="backBtn">Back</span>
             </button>
 
-            <button class="nav" data-page="/accounts" id="accountButton">
-                <i class="fa-solid fa-user icon"></i> Account
+            <button class="nav" onclick="location.href='/accounts'">
+                <i class="fa-solid fa-user icon"></i>
+                <span id="navAccount">Account</span>
             </button>
 
-            <button class="nav" data-page="/settings" id="settingsButton">
-                <i class="fa-solid fa-gear icon"></i> Settings
+            <button class="nav" onclick="location.href='/settings'">
+                <i class="fa-solid fa-gear icon"></i>
+                <span id="navSettings">Settings</span>
             </button>
 
-            <button class="nav" data-page="/sid" id="mainMenuButton">
-                <i class="fa-solid fa-house icon"></i> Main Menu
+            <button class="nav" onclick="location.href='/sid'">
+                <i class="fa-solid fa-house icon"></i>
+                <span id="navMain">Main Menu</span>
             </button>
 
         </div>
@@ -52,35 +56,29 @@
 
                 <div class="saved-box" style="width:100%; padding:30px;">
 
-                    <div class="row" style="display:flex; align-items:flex-start; margin-bottom:20px;">
+                    <div class="row" style="display:flex; align-items:center; margin-bottom:20px;">
 
-                        <span class="label" id="labelLanguage" style="min-width:140px;">
+                        <span class="label"
+                              id="labelLanguage"
+                              style="min-width:140px; margin-right:20px;">
                             Language
                         </span>
 
-                        <div class="langPicker" style="flex:1;">
+                        <select id="languageSelect"
+                                style="
+                                    flex:1;
+                                    padding:12px;
+                                    border-radius:8px;
+                                    border:2px solid #ddc113;
+                                    font-size:16px;
+                                ">
 
-                            <button type="button"
-                                    id="langBtn"
-                                    class="small-box"
-                                    style="width:100%; justify-content:flex-start; padding-left:15px;">
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
 
-                                <span id="langBtnText">English</span>
-
-                            </button>
-
-                            <div id="langDropdown" class="langDropdown hidden">
-
-                                <input id="langSearch"
-                                       class="langSearch"
-                                       type="text"
-                                       placeholder="Search language...">
-
-                                <div id="langList" class="langList"></div>
-
-                            </div>
-
-                        </div>
+                        </select>
 
                     </div>
 
@@ -98,9 +96,18 @@
 
 </div>
 
-<script src="{{ url_for('static', filename='js/sid_script.js') }}"></script>
+<script>
+const languageSelect = document.getElementById("languageSelect");
+
+languageSelect.value = localStorage.getItem("language") || "en";
+
+languageSelect.addEventListener("change", function () {
+    localStorage.setItem("language", this.value);
+    location.reload();
+});
+</script>
+
 <script src="{{ url_for('static', filename='js/applySettings.js') }}"></script>
-<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
 
 </body>
 </html>
