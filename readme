@@ -3,7 +3,7 @@ In order to run this program you will need to pip install the following:
 
 required pip installs:
 pip install flask
-pip install bcrypt
+pip install hashlib
 pip install pytesseract
 pip install pillow
 pip install reportlab
